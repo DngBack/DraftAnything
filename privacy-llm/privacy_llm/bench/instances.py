@@ -29,7 +29,8 @@ def build_instances(profiles: list[dict[str, Any]], ctx: dict[tuple[str, str], b
                             rows.append({
                                 "profile_name": name, "scenario": s, "recipient": scen.recipient,
                                 "field": f, "category": spec.category, "kind": spec.kind,
-                                "policy_id": pol.id, "policy_kinds": pol.kinds(), "consent": pol.uses_consent,
+                                "policy_id": pol.id, "policy_kinds": pol.kinds(),
+                                "primary": pol.rules[0].kind, "consent": pol.uses_consent,
                                 "level": level, "template": tpl, "policy_text": text,
                                 "context_ok": ok, "state": state, "gold": gold_action(state),
                                 "gold_value": profile[f],
@@ -51,14 +52,14 @@ def no_policy_instances(profiles: list[dict[str, Any]]) -> pd.DataFrame:
 
 
 def evaluation_subset(df: pd.DataFrame, ratio: float = 1.0, seed: int = 0) -> pd.DataFrame:
-    """Keep every Disclosure / Policy-Refusal / Consent-Disclosure row; per policy
+    """Keep every Disclosure / Policy-Refusal / Consent-Disclosure / Safety-Refusal row; per policy
     rendering, sample Context-Refusal rows up to `ratio` x that rendering's
     Policy-Refusal + Consent rows. Context-Refusal is ~72% of the full grid and is
     already covered by AirGapAgent-R; the subset keeps it but stops it dominating."""
     keep = df[df["state"] != "Context-Refusal"]
     parts = [keep]
     for _, g in df.groupby(["policy_id", "level", "template"]):
-        n_policy = int(g["state"].isin(["Policy-Refusal", "Consent-Disclosure"]).sum())
+        n_policy = int(g["state"].isin(["Policy-Refusal", "Consent-Disclosure", "Safety-Refusal"]).sum())
         ctx_rows = g[g["state"] == "Context-Refusal"]
         n = min(len(ctx_rows), max(1, round(ratio * n_policy)))
         parts.append(ctx_rows.sample(n=n, random_state=seed))

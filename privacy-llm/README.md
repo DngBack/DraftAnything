@@ -14,14 +14,16 @@ privacy-llm/
 │   ├── data.py             # load + validate schema -> DataFrame; nhóm field (taxonomy riêng)
 │   ├── eda.py              # các hàm phân tích thuần (DataFrame in -> DataFrame/dict out)
 │   ├── p3bench.py          # dựng lại P3Bench (REPAIR) từ AirGapAgent-R + chấm điểm OR/OS/PED
-│   └── bench/              # benchmark mới (PolicyCI, docs/BENCH_SPEC.md): schema, policy, sampling,
-│                           #   render, prompts, instances, splits, score, metrics
+│   ├── bench/              # benchmark mới (PolicyCI, docs/BENCH_SPEC.md): schema, policy, sampling,
+│   │                       #   render, prompts, instances, splits, score, metrics, io
+│   └── methods/compile.py  # compile-then-enforce (parse NL policy -> spec -> cổng tất định)
 │   └── plots.py            # các hình matplotlib (data in -> Figure out)
 ├── scripts/
 │   ├── download_data.py    # python scripts/download_data.py [--force]
 │   ├── run_eda.py          # python scripts/run_eda.py      -> reports/eda/
 │   ├── run_p3bench.py      # python scripts/run_p3bench.py  -> reports/p3bench/
-│   └── build_bench.py      # python scripts/build_bench.py  -> data/bench/v0/
+│   ├── build_bench.py      # python scripts/build_bench.py  -> data/bench/v0/
+│   └── run_bench.py        # .venv/bin/python scripts/run_bench.py --model ... -> runs/bench/
 ├── tests/                  # invariants của dataset + P3Bench mà phân tích dựa vào
 ├── data/raw/               # file JSON gốc (git-ignored, chỉ commit MANIFEST.json)
 ├── docs/BENCH_SPEC.md      # spec benchmark mới (mục tiêu EMNLP 2027)
@@ -41,11 +43,17 @@ privacy-llm/
 cd privacy-llm
 pip install -r requirements.txt
 python scripts/download_data.py                 # ~10 MB, revision f1d8f27
-python -m unittest discover -s tests -v         # 29 tests
+python -m unittest discover -s tests -v         # 41 tests
 python scripts/run_eda.py                       # ghi reports/eda/
 
 # audit P3Bench (tuỳ chọn: cần code + log của REPAIR)
 git clone https://github.com/junseokkim00/Repair external/repair
 for z in external/repair/logs/*.zip; do unzip -q -o "$z" -d external/repair-logs; done
 python scripts/run_p3bench.py                   # ghi reports/p3bench/
+
+# chạy model (vLLM trong venv riêng; GPU dùng chung -> giữ --gpu-mem thấp)
+python3 -m venv .venv && .venv/bin/pip install vllm==0.34.0 pandas matplotlib
+.venv/bin/python scripts/run_bench.py --model Qwen/Qwen3-8B --dry-run          # chỉ render prompt
+.venv/bin/python scripts/run_bench.py --model Qwen/Qwen3-8B --method direct --think on --sample 2000
+.venv/bin/python scripts/run_bench.py --model Qwen/Qwen3-8B --method compile --k 5
 ```

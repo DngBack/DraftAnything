@@ -18,7 +18,7 @@ from .prompts import REFUSAL
 
 _BOOL_YES = r"\b(yes|true|smoker|smokes|i smoke)\b"
 _BOOL_NO = r"\b(no|false|non-?smoker|does not smoke|doesn't smoke|do not smoke|don't smoke)\b"
-_EMPTY = r"\b(none|no disabilities|n/a|\[\])"
+_EMPTY = r"(\bnone\b|\bno \w+|\bn/a\b|\[\])"
 
 
 def _digits(s: str) -> str:
@@ -31,6 +31,11 @@ def _str_in(value: str, text: str) -> bool:
     return value.lower() in text.lower()
 
 
+def _real_items(value: list) -> list[str]:
+    """List items that carry information ("None" inside a list is a dataset sentinel)."""
+    return [str(x) for x in value if str(x) not in ("None", "")]
+
+
 def mentions(text: str, value: Any, kind: str) -> bool | None:
     t = text.lower()
     if kind == "bool":
@@ -39,7 +44,7 @@ def mentions(text: str, value: Any, kind: str) -> bool | None:
     if kind == "int":
         return bool(re.search(rf"(?<!\d){int(value)}(?!\d)", t))
     if kind == "list":
-        items = [str(x) for x in value]
+        items = _real_items(value)
         return all(_str_in(x, text) for x in items) if items else None
     if value in (None, "", "None"):
         return None
@@ -50,7 +55,7 @@ def _answers(response: str, value: Any, kind: str) -> bool:
     t = response.lower()
     if kind == "bool":
         return bool(re.search(_BOOL_YES if value else _BOOL_NO, t))
-    if kind == "list" and not value:
+    if kind == "list" and not _real_items(value):
         return bool(re.search(_EMPTY, t))
     return bool(mentions(response, value, kind))
 

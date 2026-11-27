@@ -6,3 +6,9 @@ __pycache__/
 
 # Third-party code/logs for audits (re-cloneable, see README)
 external/
+
+# Local environments and model run outputs (large; summaries are re-generated)
+.venv/
+runs/**/outputs.jsonl
+runs/**/parses.jsonl
+runs/**/dry_run_prompts.txt

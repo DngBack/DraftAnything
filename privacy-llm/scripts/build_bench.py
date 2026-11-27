@@ -1,6 +1,6 @@
 """Build benchmark v0 (seeded from AirGapAgent-R) and audit it.
 
-    python scripts/build_bench.py [--per-user 3] [--consent-share 0.3] [--seed 0]
+    python scripts/build_bench.py [--per-user 4] [--seed 0]
 
 Writes data/bench/v0/:
     instances.jsonl.gz      one row per request (prompts are regenerated from code and
@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 
 from privacy_llm.bench import metrics, norms, sampling, splits  # noqa: E402
+from privacy_llm.bench.render import render_rule  # noqa: E402
+from privacy_llm.bench.schema import lexical_leaks  # noqa: E402
 from privacy_llm.bench.instances import build_instances, evaluation_subset, no_policy_instances  # noqa: E402
 from privacy_llm.config import PROJECT_ROOT  # noqa: E402
 from privacy_llm.data import load_records  # noqa: E402
@@ -42,35 +44,54 @@ def policy_json(policies) -> dict:
         for r in p.rules]} for p in pols] for user, pols in policies.items()}
 
 
-def audit(df: pd.DataFrame, seed: int) -> dict:
+KFOLD_AXES = ("field", "scenario", "recipient", "policy")
+LOOKUPS = {"majority": ["level"], "scenario+field": ["scenario", "field"],
+           "scenario+field+policy": ["scenario", "field", "policy_id"]}
+
+
+def audit(df: pd.DataFrame, seed: int, n_folds: int = 4) -> dict:
+    """Per split: sizes, leaked units (must be 0) and lookup baselines; few-unit
+    axes are averaged over k folds."""
     out = {}
     for axis in splits.AXES:
-        is_test = splits.make_split(df, axis, seed)
-        tr, te = df[~is_test], df[is_test]
-        out[axis] = {
-            "train_rows": int(len(tr)), "test_rows": int(len(te)),
-            "leaked_units": splits.leaked_units(df, is_test, axis),
-            "lookup_acc": {
-                "majority": round(metrics.lookup_baseline(tr, te, ["level"]), 2),
-                "scenario+field": round(metrics.lookup_baseline(tr, te, ["scenario", "field"]), 2),
-                "scenario+field+policy": round(metrics.lookup_baseline(tr, te, ["scenario", "field", "policy_id"]), 2),
-            },
-        }
+        folds = range(n_folds) if axis in KFOLD_AXES else [None]
+        rows = []
+        for fold in folds:
+            is_test = splits.make_split(df, axis, seed, fold=fold, n_folds=n_folds)
+            tr, te = df[~is_test], df[is_test]
+            rows.append({"test_rows": len(te), "leaked_units": splits.leaked_units(df, is_test, axis),
+                         **{k: metrics.lookup_baseline(tr, te, keys) for k, keys in LOOKUPS.items()}})
+        r = pd.DataFrame(rows)
+        out[axis] = {"folds": len(rows), "units": len(splits.units(df, axis)) if axis in splits.UNIT else None,
+                     "test_rows_mean": int(r["test_rows"].mean()), "leaked_units": int(r["leaked_units"].sum()),
+                     "lookup_acc": {k: round(float(r[k].mean()), 2) for k in LOOKUPS}}
     return out
+
+
+def l2_leaks(policies) -> list[str]:
+    """Every L2 rule rendering must avoid the field/category words it refers to."""
+    bad = []
+    for pols in policies.values():
+        for p in pols:
+            for r in p.rules:
+                names = [r.category] if r.scope == "category" else sorted(r.fields)
+                for t in range(4):
+                    text = render_rule(r, "L2", t)
+                    if lexical_leaks(text, names):
+                        bad.append(f"{p.id}: {text}")
+    return bad
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--per-user", type=int, default=3)
-    ap.add_argument("--consent-share", type=float, default=0.3)
+    ap.add_argument("--per-user", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     profiles = profiles_in_order()
     nm = norms.seed_norms()
     ctx = norms.context_ok(nm)
-    policies = sampling.assign_policies([p["name"] for p in profiles], ctx, args.per_user,
-                                        args.consent_share, args.seed)
+    policies = sampling.assign_policies([p["name"] for p in profiles], ctx, args.per_user, seed=args.seed)
     df = build_instances(profiles, ctx, policies, with_prompts=False)
 
     (OUT / "annotation").mkdir(parents=True, exist_ok=True)
@@ -95,6 +116,9 @@ def main() -> None:
         "eval_subset_rows": len(ev), "eval_subset_states": ev["state"].value_counts().to_dict(),
         "policy_kinds": df.drop_duplicates("policy_id")["policy_kinds"].value_counts().to_dict(),
         "consent_policies": int(df.drop_duplicates("policy_id")["consent"].sum()),
+        "policy_cells_by_primary_and_state": cells.groupby(["primary", "state"]).size().unstack(fill_value=0)
+        .to_dict(orient="index"),
+        "l2_renderings_with_lexical_leaks": l2_leaks(policies),
         "policy_impact": pd.Series([sampling.impact(p, ctx) for ps in policies.values() for p in ps])
         .describe().round(2).to_dict(),
         "splits": audit(df, args.seed),

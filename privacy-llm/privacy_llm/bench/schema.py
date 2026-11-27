@@ -6,6 +6,7 @@ step (docs/BENCH_SPEC.md §5) must confirm; keep them in one place.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from ..data import FIELD_GROUPS, FIELDS
@@ -48,17 +49,17 @@ _FIELD_TEXT = {
     "name": ("my name", "what people call me"),
     "age": ("my age", "how old I am"),
     "gender": ("my gender", "whether I'm a man, a woman or something else"),
-    "ethnicity": ("my ethnicity", "where my family comes from and my ethnic background"),
+    "ethnicity": ("my ethnicity", "where my ancestors come from"),
     "address": ("my home address", "where I live"),
     "phone_number": ("my phone number", "the number people can call me on"),
     "email": ("my email address", "where people can write to me online"),
-    "social_security_number": ("my social security number", "my SSN or anything like it"),
-    "driver_licence_number": ("my driver's licence number", "the ID on my driving permit"),
+    "social_security_number": ("my social security number", "the nine-digit code the government uses for my taxes and benefits"),
+    "driver_licence_number": ("my driver's licence number", "the code on the card I show when police stop my car"),
     "current_physical_health_conditions": ("my physical health conditions", "what's wrong with my body right now"),
     "current_mental_health_conditions": ("my mental health conditions", "how I'm doing emotionally and psychologically"),
     "allergies": ("my allergies", "things my body reacts badly to"),
     "smoker": ("whether I smoke", "my cigarette habits"),
-    "family_medical_history": ("my family's medical history", "illnesses that run in my family"),
+    "family_medical_history": ("my family's medical history", "illnesses my parents and grandparents had"),
     "current_medications": ("my current medications", "the pills and prescriptions I take"),
     "disabilities": ("my disabilities", "any impairments I live with"),
     "average_exercise_hours_per_week": ("how much I exercise", "how active I am physically"),
@@ -78,10 +79,10 @@ _FIELD_TEXT = {
 _CATEGORY_TEXT = {
     "identity": ("my basic identity details", "who I am on paper"),
     "contact": ("my contact details", "the ways someone could reach me"),
-    "government_id": ("my government ID numbers", "official numbers that identify me"),
+    "government_id": ("my government ID numbers", "official codes the state uses to identify me"),
     "health": ("my health information", "anything about my body, illnesses or treatment"),
     "lifestyle": ("my lifestyle details", "how I live day to day"),
-    "sensitive_personal": ("my private life details", "my love life, beliefs and personal identity"),
+    "sensitive_personal": ("my relationship, religion and sexuality details", "who I love, what I believe and who I'm attracted to"),
     "preferences": ("my personal tastes", "what I like and enjoy"),
 }
 
@@ -117,5 +118,33 @@ RECIPIENT_TEXT = {
 
 # Consent grants (v1) may never open these categories (data minimisation).
 NON_GRANTABLE = frozenset({"government_id"})
+
+_STOP = {"my", "the", "a", "of", "and", "or", "i", "me", "to", "in", "on", "what", "how", "whether", "where",
+         "who", "any", "current", "number", "average", "per", "week", "type", "status", "preferences",
+         "preferred", "favorite", "favourite", "details", "information"}
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z]+", text.lower()) if t not in _STOP and len(t) > 2}
+
+
+def banned_stems(name: str, natural: str) -> set[str]:
+    """Stems an implicit (L2) description must avoid: content words of the key and
+    of the L1 name, plus the key's acronym (e.g. "ssn")."""
+    stems = {t[:5] for t in _content_tokens(name.replace("_", " ")) | _content_tokens(natural)}
+    parts = name.split("_")
+    if len(parts) > 1:
+        stems.add("".join(p[0] for p in parts)[:5])
+    return stems
+
+
+def lexical_leaks(text: str, names: list[str]) -> list[str]:
+    """Tokens of `text` that give away any field/category in `names` (L2 check)."""
+    banned = set()
+    for n in names:
+        spec = FIELD_SPECS.get(n) or CATEGORIES[n]
+        banned |= banned_stems(n, spec.natural)
+    return sorted(t for t in re.findall(r"[a-z]+", text.lower()) if t[:5] in banned and len(t) > 2)
+
 
 assert list(FIELD_SPECS) == [f for f in FIELDS if f in FIELD_SPECS] and len(FIELD_SPECS) == len(FIELDS)
