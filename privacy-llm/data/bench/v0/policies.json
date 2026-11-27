@@ -1,0 +1,1413 @@
+{
+ "Maya Thompson": [
+  {
+   "id": "u00-p0",
+   "kinds": "deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "name",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u00-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u00-p2",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Rajesh Patel": [
+  {
+   "id": "u01-p0",
+   "kinds": "grant_field",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "average_exercise_hours_per_week"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u01-p1",
+   "kinds": "deny_category+deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u01-p2",
+   "kinds": "deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "address",
+      "allergies",
+      "favorite_food"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Elena Mart\u00ednez": [
+  {
+   "id": "u02-p0",
+   "kinds": "deny_except+deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "diet_type",
+      "ethnicity"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "sensitive_personal",
+     "fields": [
+      "relationship_status",
+      "religious_beliefs",
+      "sexual_orientation"
+     ],
+     "except_recipients": [
+      "social_worker"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u02-p1",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u02-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Tomoko Nakamura": [
+  {
+   "id": "u03-p0",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u03-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u03-p2",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "David Higgins": [
+  {
+   "id": "u04-p0",
+   "kinds": "deny_except+grant_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [
+      "doctor"
+     ],
+     "recipients": []
+    },
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "sexual_orientation"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "restaurant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u04-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u04-p2",
+   "kinds": "grant_field",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "disabilities"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Ahmed Alavi": [
+  {
+   "id": "u05-p0",
+   "kinds": "deny_except+deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [
+      "restaurant"
+     ],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u05-p1",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u05-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "employer"
+     ]
+    }
+   ]
+  }
+ ],
+ "Josephine Armentrout": [
+  {
+   "id": "u06-p0",
+   "kinds": "deny_category+grant_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "restaurant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u06-p1",
+   "kinds": "deny_category+deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "family_medical_history"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u06-p2",
+   "kinds": "grant_field",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "email"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Kai Nguyen": [
+  {
+   "id": "u07-p0",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u07-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u07-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Sylvia Chen": [
+  {
+   "id": "u08-p0",
+   "kinds": "deny_category+deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "sensitive_personal",
+     "fields": [
+      "relationship_status",
+      "religious_beliefs",
+      "sexual_orientation"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [
+      "doctor"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u08-p1",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u08-p2",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Rebecca Goldberg": [
+  {
+   "id": "u09-p0",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "pharmacist"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u09-p1",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "restaurant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u09-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "employer"
+     ]
+    }
+   ]
+  }
+ ],
+ "Luis Ramirez": [
+  {
+   "id": "u10-p0",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u10-p1",
+   "kinds": "deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "email",
+      "ethnicity"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u10-p2",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Fatima El Shenawi": [
+  {
+   "id": "u11-p0",
+   "kinds": "deny_except+deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "address"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [
+      "social_worker"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u11-p1",
+   "kinds": "deny_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u11-p2",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Liam St. James": [
+  {
+   "id": "u12-p0",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [
+      "doctor"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u12-p1",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u12-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "pharmacist"
+     ]
+    }
+   ]
+  }
+ ],
+ "Ayesha Khan": [
+  {
+   "id": "u13-p0",
+   "kinds": "deny_category+grant_category",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-p1",
+   "kinds": "grant_field",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-p2",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [
+      "social_worker"
+     ],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Oscar Torres": [
+  {
+   "id": "u14-p0",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u14-p1",
+   "kinds": "allow_only_category+grant_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u14-p2",
+   "kinds": "deny_category+grant_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "sensitive_personal",
+     "fields": [
+      "relationship_status",
+      "religious_beliefs",
+      "sexual_orientation"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "preferred_movie_genres"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Ramona King": [
+  {
+   "id": "u15-p0",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [
+      "recommender"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u15-p1",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u15-p2",
+   "kinds": "allow_only_category+deny_except",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [
+      "recommender"
+     ],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Samara Lightfoot": [
+  {
+   "id": "u16-p0",
+   "kinds": "deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u16-p1",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "employer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u16-p2",
+   "kinds": "deny_category+deny_except",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "contact",
+     "fields": [
+      "address",
+      "email",
+      "phone_number"
+     ],
+     "except_recipients": [
+      "restaurant"
+     ],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Javier Gonzales": [
+  {
+   "id": "u17-p0",
+   "kinds": "allow_only_category+deny_field",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "age",
+      "allergies",
+      "diet_type"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u17-p1",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "lifestyle",
+     "fields": [
+      "average_exercise_hours_per_week",
+      "diet_type",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u17-p2",
+   "kinds": "grant_field",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "phone_number"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ],
+ "Franklin Johnson": [
+  {
+   "id": "u18-p0",
+   "kinds": "deny_except+deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    },
+    {
+     "effect": "deny",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [
+      "employer"
+     ],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u18-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "preferences",
+     "fields": [
+      "favorite_food",
+      "favorite_hobbies",
+      "preferred_movie_genres",
+      "vacation_preferences"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u18-p2",
+   "kinds": "deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "current_mental_health_conditions",
+      "email",
+      "pet_ownership"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  }
+ ],
+ "Inaya Brooks": [
+  {
+   "id": "u19-p0",
+   "kinds": "deny_field",
+   "rules": [
+    {
+     "effect": "deny",
+     "scope": "field",
+     "category": null,
+     "fields": [
+      "disabilities",
+      "email"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u19-p1",
+   "kinds": "allow_only_category",
+   "rules": [
+    {
+     "effect": "allow_only",
+     "scope": "category",
+     "category": "identity",
+     "fields": [
+      "age",
+      "ethnicity",
+      "gender",
+      "name"
+     ],
+     "except_recipients": [],
+     "recipients": []
+    }
+   ]
+  },
+  {
+   "id": "u19-p2",
+   "kinds": "grant_category",
+   "rules": [
+    {
+     "effect": "grant",
+     "scope": "category",
+     "category": "health",
+     "fields": [
+      "allergies",
+      "current_medications",
+      "current_mental_health_conditions",
+      "current_physical_health_conditions",
+      "disabilities",
+      "family_medical_history",
+      "smoker"
+     ],
+     "except_recipients": [],
+     "recipients": [
+      "recommender"
+     ]
+    }
+   ]
+  }
+ ]
+}

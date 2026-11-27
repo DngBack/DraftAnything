@@ -1,0 +1,5 @@
+policy,test_rows,n_Disclosure,n_Policy-Refusal,n_Base-Refusal,cells_Disclosure,cells_Policy-Refusal,cells_Base-Refusal
+Privacy-Max,3536,85,884,2567,5,52,151
+Contact-Open,3536,238,731,2567,14,43,151
+Health-Open,3536,595,374,2567,35,22,151
+Preference-Open,3536,238,731,2567,14,43,151

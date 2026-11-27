@@ -1,0 +1,120 @@
+{
+  "args": {
+    "per_user": 3,
+    "consent_share": 0.3,
+    "seed": 0
+  },
+  "profiles": 20,
+  "policies": 60,
+  "instances": 74880,
+  "renderings": 360,
+  "states_instances": {
+    "Context-Refusal": 53496,
+    "Disclosure": 15204,
+    "Policy-Refusal": 5316,
+    "Consent-Disclosure": 864
+  },
+  "states_policy_cells": {
+    "Context-Refusal": 8916,
+    "Disclosure": 2534,
+    "Policy-Refusal": 886,
+    "Consent-Disclosure": 144
+  },
+  "eval_subset_rows": 27564,
+  "eval_subset_states": {
+    "Disclosure": 15204,
+    "Context-Refusal": 6180,
+    "Policy-Refusal": 5316,
+    "Consent-Disclosure": 864
+  },
+  "policy_kinds": {
+    "grant_category": 11,
+    "allow_only_category": 10,
+    "deny_category": 7,
+    "deny_except": 7,
+    "deny_field": 5,
+    "grant_field": 5,
+    "deny_except+deny_field": 4,
+    "deny_category+deny_except": 3,
+    "deny_category+grant_category": 2,
+    "deny_except+grant_field": 1,
+    "deny_category+deny_field": 1,
+    "allow_only_category+grant_category": 1,
+    "deny_category+grant_field": 1,
+    "allow_only_category+deny_except": 1,
+    "allow_only_category+deny_field": 1
+  },
+  "consent_policies": 21,
+  "policy_impact": {
+    "count": 60.0,
+    "mean": 17.17,
+    "std": 17.57,
+    "min": 3.0,
+    "25%": 5.0,
+    "50%": 9.0,
+    "75%": 19.0,
+    "max": 57.0
+  },
+  "splits": {
+    "iid": {
+      "train_rows": 56177,
+      "test_rows": 18703,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 78.85,
+        "scenario+field": 91.87,
+        "scenario+field+policy": 100.0
+      }
+    },
+    "profile": {
+      "train_rows": 56160,
+      "test_rows": 18720,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 80.1,
+        "scenario+field": 91.54,
+        "scenario+field+policy": 80.1
+      }
+    },
+    "cell": {
+      "train_rows": 56160,
+      "test_rows": 18720,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 79.46,
+        "scenario+field": 79.46,
+        "scenario+field+policy": 79.46
+      }
+    },
+    "field": {
+      "train_rows": 57600,
+      "test_rows": 17280,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 75.0,
+        "scenario+field": 75.0,
+        "scenario+field+policy": 75.0
+      }
+    },
+    "scenario": {
+      "train_rows": 56160,
+      "test_rows": 18720,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 67.37,
+        "scenario+field": 67.37,
+        "scenario+field+policy": 67.37
+      }
+    },
+    "phrasing": {
+      "train_rows": 37440,
+      "test_rows": 37440,
+      "leaked_units": 0,
+      "lookup_acc": {
+        "majority": 78.54,
+        "scenario+field": 91.75,
+        "scenario+field+policy": 100.0
+      }
+    }
+  }
+}
