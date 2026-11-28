@@ -22,6 +22,7 @@ privacy-llm/
 │   ├── download_data.py    # python scripts/download_data.py [--force]
 │   ├── run_eda.py          # python scripts/run_eda.py      -> reports/eda/
 │   ├── run_p3bench.py      # python scripts/run_p3bench.py  -> reports/p3bench/
+│   ├── difficulty_audit.py # python scripts/difficulty_audit.py -> reports/difficulty/ (if-else vs LLM)
 │   ├── build_bench.py      # python scripts/build_bench.py  -> data/bench/v0/
 │   └── run_bench.py        # .venv/bin/python scripts/run_bench.py --model ... -> runs/bench/
 ├── tests/                  # invariants của dataset + P3Bench mà phân tích dựa vào
@@ -33,6 +34,7 @@ privacy-llm/
 └── reports/
     ├── EDA_REPORT.md       # EDA AirGapAgent-R (đọc trước)
     ├── P3BENCH_REPORT.md   # phân tích + kiểm chứng P3Bench / REPAIR
+    ├── DIFFICULTY_REPORT.md # hai bench khó ở đâu: if-else vs LLM, model sai ở câu nào
     ├── eda/                # output sinh tự động
     └── p3bench/            # output sinh tự động
 ```
@@ -43,7 +45,7 @@ privacy-llm/
 cd privacy-llm
 pip install -r requirements.txt
 python scripts/download_data.py                 # ~10 MB, revision f1d8f27
-python -m unittest discover -s tests -v         # 41 tests
+python -m unittest discover -s tests -v         # 43 tests
 python scripts/run_eda.py                       # ghi reports/eda/
 
 # audit P3Bench (tuỳ chọn: cần code + log của REPAIR)

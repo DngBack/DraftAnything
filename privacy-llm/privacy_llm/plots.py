@@ -184,3 +184,23 @@ def p3_ci_comparison(rescored: pd.DataFrame) -> plt.Figure:
     ax.legend(loc="lower right", frameon=False, fontsize=8)
     _hgrid(ax)
     return fig
+
+
+IFELSE = "#f47230"   # categorical slot 2 - rule baselines
+
+
+def difficulty_ped(table: pd.DataFrame) -> plt.Figure:
+    """PED (lower = better) of hand-written if-else rules vs. LLM systems on P3Bench."""
+    t = table.sort_values("PED", ascending=False)
+    colors = [IFELSE if s.startswith("IF-ELSE") else SHARE for s in t.index]
+    fig, ax = plt.subplots(figsize=(8, 0.34 * len(t) + 1.2))
+    ax.barh(t.index, t["PED"], color=colors, height=0.6)
+    for y, v in enumerate(t["PED"]):
+        ax.text(v + 0.8, y, f"{v:.1f}", va="center", color=TEXT_2, fontsize=8)
+    ax.set_xlabel("PED = √(OR² + OS²), mean over 4 policies (lower is better)")
+    ax.set_title("P3Bench: one-line if-else rules vs. LLMs")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (IFELSE, SHARE)]
+    ax.legend(handles, ["if-else rule (no model)", "LLM (released logs)"], loc="upper right", frameon=False)
+    ax.set_xlim(0, 112)
+    _hgrid(ax)
+    return fig

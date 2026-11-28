@@ -1,0 +1,4 @@
+model,traces_with_claim,misread_pct
+Qwen2.5-3B,6769,29.2
+Qwen2.5-7B,10494,16.0
+gemma-3-4b,7858,13.8
