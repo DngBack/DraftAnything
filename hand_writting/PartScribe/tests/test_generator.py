@@ -101,6 +101,51 @@ class Content(unittest.TestCase):
                 if m >= 0:
                     self.assertTrue(any(m in enc.nfd_marks[cid(x)].tolist() for x in seen))
 
+    def test_nfd_sum_one_token_shares_factors(self):
+        enc = ContentEncoder(None, 'nfd_sum', dim=16, depth=0, heads=4)
+        enc.norm = torch.nn.Identity()     # additivity holds before the output LayerNorm
+        self.assertEqual(enc.n_slots, 1)
+        out = enc(['ễ', 'e'])
+        self.assertEqual(out['tokens'].shape, (2, 1, 16))
+        # ễ - e == (circumflex + tilde tokens), the same difference as ê + ẽ - 2e
+        tok = lambda c: enc([c])['tokens'][0, 0]
+        d1 = tok('ễ') - tok('e')
+        d2 = (tok('ê') - tok('e')) + (tok('ẽ') - tok('e'))
+        self.assertTrue(torch.allclose(d1, d2, atol=1e-5))
+
+    def test_glyph_mode(self):
+        g = torch.randint(0, 256, (3, len(CHARS), 96, 96), dtype=torch.uint8)
+        table = {'glyphs': g, 'chars': ''.join(CHARS)}
+        enc = ContentEncoder(table, 'glyph', dim=32, depth=0, heads=4).eval()
+        out = enc(['ab', 'ễa'], font_choice=torch.tensor([1, 1]))
+        self.assertEqual(out['tokens'].shape, (2, 2, 32))
+        # unique-gather == per-position encoding (GroupNorm is per sample)
+        a_direct = enc.glyph_enc(g[1, enc.index['a']].float().div(255)[None, None])[0]
+        from partscribe.layers import sinusoid
+        pos = sinusoid(torch.arange(2), 32)
+        self.assertTrue(torch.allclose(enc.norm(a_direct + pos[0]), out['tokens'][0, 0], atol=1e-5))
+        self.assertTrue(torch.allclose(enc.norm(a_direct + pos[1]), out['tokens'][1, 1], atol=1e-5))
+        # different reference font -> different token
+        out0 = enc(['ab'], font_choice=torch.tensor([0]))
+        self.assertFalse(torch.allclose(out0['tokens'][0, 0], out['tokens'][0, 0]))
+        # glyphs travel with the state dict: a model built without a table loads them
+        enc2 = ContentEncoder(None, 'glyph', dim=32, depth=0, heads=4, glyph_fonts=3)
+        enc2.load_state_dict(enc.state_dict())
+        self.assertTrue(torch.equal(enc2.glyphs, g))
+
+    def test_glyph_generator_trains_with_font_aug(self):
+        g = torch.randint(0, 256, (2, len(CHARS), 96, 96), dtype=torch.uint8)
+        cfg = Config(content='glyph', glyph_fonts=2, **SMALL)
+        m = PartScribe(cfg, {'glyphs': g, 'chars': ''.join(CHARS)}).to(DEV).train()
+        self.assertEqual(m.n_fonts, 2)
+        for blk in m.dit.blocks:          # gates start at 0 (no gradient to content at init, by design)
+            torch.nn.init.ones_(blk.gate_c)
+        torch.nn.init.normal_(m.dit.final.weight, std=0.02)   # zero-init output layer, same reason
+        b = fake_batch()
+        loss, parts = m.loss(b['z0'], b['lat_w'], b['texts'], b['support'], b['support_w'], b['writers'], b['support_text'])
+        loss.backward()
+        self.assertGreater(m.content.glyph_enc.stem[0].weight.grad.abs().sum().item(), 0)
+
     def test_layout_gradient_reaches_widths(self):
         w = torch.tensor([[2.0, 3.0, 5.0]], requires_grad=True)
         c, ww = char_layout(fit_widths(w, torch.tensor([20.0])))
@@ -156,6 +201,65 @@ class Denoiser(unittest.TestCase):
         v1 = self._call(b['z0'], b['lat_w'], b, drop_c=drop)
         v2 = self._call(b['z0'], b['lat_w'], b2, drop_c=drop)
         self.assertTrue(torch.allclose(v1, v2, atol=1e-5), 'dropped content must not reach the output')
+
+
+class Align2D(unittest.TestCase):
+    """C3 / Phase 4.1: per-component 2D placement prior."""
+
+    def _model(self):
+        torch.manual_seed(0)
+        m = PartScribe(Config(content='nfd', align2d=True, **SMALL)).to(DEV)
+        for blk in m.dit.blocks:
+            torch.nn.init.normal_(blk.gate_c, std=0.5)
+            torch.nn.init.normal_(blk.ada[-1].weight, std=0.02)
+        torch.nn.init.normal_(m.dit.final.weight, std=0.02)
+        return m
+
+    def _call(self, m, b):
+        c, s, widths = m.condition(b['texts'], b['support'], b['support_w'])
+        lay = char_layout(fit_widths(widths, b['lat_w']))
+        f = torch.zeros(len(b['texts']), dtype=torch.bool, device=DEV)
+        return m.dit(b['z0'], torch.full((len(f),), 0.5, device=DEV), b['lat_w'], s['g'], c, lay,
+                     s['memory'], s['memory_mask'], f, f)
+
+    def test_init_matches_1d_prior(self):
+        m = self._model()
+        b = fake_batch()
+        c, s, widths = m.condition(b['texts'], b['support'], b['support_w'])
+        centres, ww = char_layout(fit_widths(widths, b['lat_w']))
+        tc = c['token_char']
+        kc, kw = torch.gather(centres, 1, tc), torch.gather(ww, 1, tc)
+        mu_x, sx, mu_y, prec = m.dit.place(c['tokens'], s['g'], kc, kw, 8)
+        self.assertTrue(torch.allclose(mu_x, kc) and torch.allclose(sx, kw / 2))
+        self.assertTrue(torch.allclose(mu_y, torch.full_like(mu_y, 4.0)))
+        self.assertLess(prec.max().item(), 0.02)
+
+    def test_vertical_prior_changes_output_and_gets_gradient(self):
+        m = self._model()
+        b = fake_batch()
+        v0 = self._call(m, b)
+        with torch.no_grad():
+            m.dit.place.net[-1].bias.copy_(torch.tensor([0.0, 3.0, 0.0, 2.0]))   # sharp, near the bottom row
+        v1 = self._call(m, b)
+        self.assertGreater((v0 - v1).abs().max().item(), 1e-4)
+        v1.pow(2).mean().backward()
+        self.assertGreater(m.dit.place.net[-1].weight.grad.abs().sum().item(), 0)   # zero-init last layer: grad lands here first
+
+    def test_padding_invariance_align2d(self):
+        m = self._model()
+        with torch.no_grad():
+            m.dit.place.net[-1].bias.copy_(torch.tensor([0.3, -1.0, 0.2, 1.0]))
+        b = fake_batch()
+        z_pad = torch.cat([b['z0'], torch.randn(*b['z0'].shape[:3], 8, device=DEV)], -1)
+        v1, v2 = self._call(m, b), self._call(m, dict(b, z0=z_pad))
+        for i, w in enumerate(b['lat_w'].long().tolist()):
+            w = (w // 2) * 2
+            self.assertTrue(torch.allclose(v1[i, ..., :w], v2[i, ..., :w], atol=1e-4))
+
+    def test_old_checkpoint_config_loads(self):
+        m = PartScribe(Config(content='nfd', **SMALL))
+        self.assertIsNone(m.dit.place)
+        PartScribe(Config(content='nfd', **SMALL)).load_state_dict(m.state_dict())
 
 
 class EndToEnd(unittest.TestCase):

@@ -16,6 +16,15 @@ generator never sees glyph pixels or Unicode parts, only these tokens.
   * 'char': one learned embedding per character (internal baseline, stage 3).
     A held-out character keeps its random initial embedding, which is the
     honest behaviour of an atomic-character model.
+  * 'nfd_sum': additive NFD baseline (plan 261126_01, Phase 2.2): the same
+    factors as 'nfd', summed into ONE token per character. Tests whether
+    keeping the components as separate tokens matters.
+  * 'glyph': visual-archetype baseline on the same backbone (VATr-style, plan
+    261126_01, Phase 2.1): a GlyphCNN encodes the font glyph image of each
+    character into one token. Held-out characters' font glyphs are visible,
+    as the protocol allows (report_04 section 2.3). 32 train-split reference
+    fonts are stored in the model (persistent buffer); training picks one at
+    random per word, sampling uses font 0.
 """
 import hashlib
 
@@ -56,6 +65,56 @@ def build_content_table(tokenizer, glyphs, chars, font_indices, style_ref='n', d
             'n_codes': int(tokenizer.fsq.n_codes)}
 
 
+def build_glyph_table(bank_path='data/glyphs_v1.npz', n_fonts=32, seed=0):
+    """Reference glyphs for mode 'glyph': the same 32 train-split fonts as the parts content table
+    (scripts/build_content_table.py: seeded permutation of the train fonts), chars in ContentEncoder order."""
+    from .fonts import load_glyph_bank
+    glyphs, chars, fonts = load_glyph_bank(bank_path)
+    train = [f['index'] for f in fonts if f['split'] == 'train']
+    order = np.random.default_rng(seed).permutation(len(train))
+    picked = [train[i] for i in order[:n_fonts]]
+    want = [c for c in ALPHABET if not c.isspace()]
+    cidx = [chars.index(c) for c in want]
+    g = torch.from_numpy(np.ascontiguousarray(glyphs[picked][:, cidx]))        # (F, C, S, S) uint8, ink high
+    by_index = {f['index']: f for f in fonts}
+    h = hashlib.sha256(g.numpy().tobytes()).hexdigest()
+    return {'glyphs': g, 'chars': ''.join(want), 'fonts': picked,
+            'font_files': [by_index[i]['file'] for i in picked], 'digest': h}
+
+
+class _ResDown(nn.Module):
+    def __init__(self, cin, cout):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv2d(cin, cout, 3, 2, 1), nn.GroupNorm(8, cout), nn.SiLU(),
+                                 nn.Conv2d(cout, cout, 3, 1, 1), nn.GroupNorm(8, cout))
+        self.skip = nn.Conv2d(cin, cout, 1, 2)
+
+    def forward(self, x):
+        return F.silu(self.net(x) + self.skip(x))
+
+
+class GlyphCNN(nn.Module):
+    """Glyph image -> one content vector (VATr-pp plan 261117_03 GlyphCNN, scaled to 96 px).
+
+    CoordConv input, GroupNorm (per-sample, so embeddings do not depend on the batch), stride-1 stem
+    (keeps the gap between stacked marks), spatial layout kept to the end (flatten head, no global pool)."""
+
+    def __init__(self, dim, size=96, ch=(32, 64, 128, 256, 256)):
+        super().__init__()
+        self.stem = nn.Sequential(nn.Conv2d(3, ch[0], 3, 1, 1), nn.GroupNorm(8, ch[0]), nn.SiLU())
+        self.down = nn.Sequential(*[_ResDown(ch[k], ch[k + 1]) for k in range(len(ch) - 1)])
+        s = size // 2 ** (len(ch) - 1)
+        self.head = nn.Sequential(nn.Conv2d(ch[-1], 32, 1), nn.GroupNorm(8, 32), nn.SiLU(), nn.Flatten(),
+                                  nn.Linear(32 * s * s, dim))
+
+    def forward(self, x):
+        b, _, h, w = x.shape
+        ys, xs = torch.linspace(-1, 1, h, device=x.device), torch.linspace(-1, 1, w, device=x.device)
+        yy, xx = torch.meshgrid(ys, xs, indexing='ij')
+        x = torch.cat([x, xx.expand(b, 1, h, w).to(x.dtype), yy.expand(b, 1, h, w).to(x.dtype)], 1)
+        return self.head(self.down(self.stem(x)))
+
+
 def table_digest(table):
     h = hashlib.sha256()
     for k in ('codes', 'where', 'valid'):
@@ -78,9 +137,9 @@ class ContextBlock(nn.Module):
 class ContentEncoder(nn.Module):
     """texts -> (tokens, token_char, token_mask, char_feats, char_mask)."""
 
-    def __init__(self, table=None, mode='parts', dim=384, depth=4, heads=6, max_chars=48):
+    def __init__(self, table=None, mode='parts', dim=384, depth=4, heads=6, max_chars=48, glyph_fonts=32, glyph_size=96):
         super().__init__()
-        assert mode in ('parts', 'char', 'nfd')
+        assert mode in ('parts', 'char', 'nfd', 'nfd_sum', 'glyph')
         self.mode, self.dim, self.max_chars = mode, dim, max_chars
         if mode == 'parts':
             assert table is not None
@@ -91,7 +150,7 @@ class ContentEncoder(nn.Module):
             self.code_emb = nn.Embedding(table['n_codes'], dim)
             self.where_mlp = nn.Sequential(nn.Linear(5, dim), nn.SiLU(), nn.Linear(dim, dim))
             self.n_slots = table['codes'].shape[-1]
-        elif mode == 'nfd':
+        elif mode in ('nfd', 'nfd_sum'):
             self.table_chars = ''.join(c for c in ALPHABET if not c.isspace())
             letters, ids, upper, marks = [], [], [], []
             for c in self.table_chars:
@@ -112,7 +171,17 @@ class ContentEncoder(nn.Module):
             self.case_emb = nn.Embedding(2, dim)
             self.mark_emb = nn.Embedding(len(MARK_NAMES), dim)
             self.role_emb = nn.Embedding(3, dim)                                               # letter / modifier / tone
-            self.n_slots = 3
+            self.n_slots = 3 if mode == 'nfd' else 1
+        elif mode == 'glyph':
+            self.table_chars = ''.join(c for c in ALPHABET if not c.isspace())
+            if table is not None:
+                assert table['chars'] == self.table_chars
+                g = table['glyphs']
+            else:   # filled by load_state_dict (the glyphs are saved with the model)
+                g = torch.zeros(glyph_fonts, len(self.table_chars), glyph_size, glyph_size, dtype=torch.uint8)
+            self.register_buffer('glyphs', g.to(torch.uint8))                                 # (F, C, S, S)
+            self.glyph_enc = GlyphCNN(dim, g.shape[-1])
+            self.n_slots = 1
         else:
             self.table_chars = ''.join(c for c in ALPHABET if not c.isspace())
             self.char_emb = nn.Embedding(len(self.table_chars), dim)
@@ -151,6 +220,20 @@ class ContentEncoder(nn.Module):
             mtok = self.mark_emb(mk.clamp(min=0)) + self.role_emb(self.mark_role[mk.clamp(min=0)])
             tok = torch.cat([letter[:, :, None], mtok], 2)                                    # (B, Lc, 3, d)
             slot_ok = torch.cat([torch.ones_like(mk[..., :1], dtype=torch.bool), mk >= 0], 2)
+        elif self.mode == 'nfd_sum':
+            letter = self.letter_emb(self.nfd_letter[safe]) + self.case_emb(self.nfd_upper[safe]) + self.role_emb.weight[0]
+            mk = self.nfd_marks[safe]
+            mtok = self.mark_emb(mk.clamp(min=0)) + self.role_emb(self.mark_role[mk.clamp(min=0)])
+            tok = (letter + (mtok * (mk >= 0)[..., None]).sum(2))[:, :, None]                 # (B, Lc, 1, d)
+            slot_ok = torch.ones(b, lc, 1, dtype=torch.bool, device=dev)
+        elif self.mode == 'glyph':
+            fi = torch.zeros(b, dtype=torch.long, device=dev) if font_choice is None else font_choice.to(dev)
+            key = fi[:, None] * len(self.table_chars) + safe                                  # (B, Lc)
+            uniq, inv = key.unique(return_inverse=True)                                       # one CNN pass per glyph
+            img = self.glyphs.flatten(0, 1)[uniq].float().div(255)[:, None]
+            emb = self.glyph_enc(img.to(self.space.dtype))
+            tok = emb[inv][:, :, None]
+            slot_ok = torch.ones(b, lc, 1, dtype=torch.bool, device=dev)
         else:
             tok = self.char_emb(safe)[:, :, None]
             slot_ok = torch.ones(b, lc, 1, dtype=torch.bool, device=dev)

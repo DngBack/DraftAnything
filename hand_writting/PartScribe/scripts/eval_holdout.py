@@ -12,6 +12,7 @@ are scored too (upper bound).
 """
 import argparse
 import json
+import os
 import random
 import sys
 from collections import defaultdict
@@ -93,20 +94,34 @@ def summarise(records, key='gen', n_boot=1000, seed=0):
 
 
 def run(a):
+    if a.split == 'test':
+        assert os.environ.get('PARTSCRIBE_OPEN_TEST') == '1', 'test split is sealed (plan 01 §5.11)'
     dev = 'cuda'
     rng = random.Random(a.seed)
     full = load_vn(a.vn_manifest, a.vn_data, a.split, apply_holdout=False)
     clean = load_vn(a.vn_manifest, a.vn_data, a.split, apply_holdout=True)
-    st = torch.load(a.ckpt, map_location='cpu', weights_only=False)
-    cfg = Config(**st['meta']['config'])
-    table = torch.load(a.table, map_location='cpu', weights_only=False) if cfg.content == 'parts' else None
-    model = PartScribe(cfg, table).to(dev).eval()
-    model.load_state_dict(st['model'] if a.raw else st['ema'])
-    vae, vstate = load_vae(a.vae, dev)
+    if a.backend == 'vatr':     # VATr++ native checkpoint, same targets/supports/OCR (plan 261126_01 Phase 2.3)
+        from partscribe.vatr_backend import STYLE_W, VATrBackend
+        vatr = VATrBackend(a.ckpt, dev)
+        st = {'step': vatr.step, 'meta': {'support_width': STYLE_W, 'args': {'n_support': vatr.n_support}}}
+        content_name, supports = 'vatr', vatr.supports
+    elif a.backend == 'constant':   # CONSTANT public ViHTGen checkpoint: REFERENCE ONLY (saw held-out chars), one-shot
+        from partscribe.constant_backend import ConstantBackend
+        vatr = ConstantBackend(None, dev, seed=a.seed)
+        st = {'step': vatr.step, 'meta': {'support_width': 6 * 32, 'args': {'n_support': 1}}}
+        content_name, supports = 'constant', vatr.supports
+    else:
+        st = torch.load(a.ckpt, map_location='cpu', weights_only=False)
+        cfg = Config(**st['meta']['config'])
+        table = torch.load(a.table, map_location='cpu', weights_only=False) if cfg.content == 'parts' else None
+        model = PartScribe(cfg, table).to(dev).eval()
+        model.load_state_dict(st['model'] if a.raw else st['ema'])
+        vae, vstate = load_vae(a.vae, dev)
+        content_name, supports = cfg.content, model.content.supports
     ocr = load_ocr(a.ocr, dev)
     codec = Codec()
     held = held_chars('vn')
-    ok = lambda t: model.content.supports(t) and all(c in codec.index for c in t) and 0 < len(t) <= 40
+    ok = lambda t: supports(t) and all(c in codec.index for c in t) and 0 < len(t) <= 40
     targets = [i for i, t in enumerate(full.texts) if held & set(t) and ok(t)]
     writers = sorted({int(full.writers[i]) for i in targets})
     ctrl_pool = defaultdict(list)
@@ -136,20 +151,39 @@ def run(a):
             texts.append(t); sups.append(s); sws.append(sw)
             reals.append(to_ink(ds.image(i)))
             metas.append({'kind': kind, 'text': t, 'writer': w, 'index': int(ds.ids[i])})
-        gen = torch.Generator(device=dev).manual_seed(a.seed + k)
-        z, lat_w = model.sample(texts, torch.stack(sups).to(dev), torch.stack(sws).to(dev), full.height,
-                                a.steps, a.w_content, a.w_style, generator=gen, w_mark=a.w_mark)
-        img, wpx = decode_generated(vae, z, lat_w)
-        gens = [img[j, 0, :, :int(wpx[j])].cpu() for j in range(len(chunk))]
+        plains = None
+        if a.backend in ('vatr', 'constant'):
+            gens = vatr.generate(texts, torch.stack(sups), torch.stack(sws))
+            if a.pairs:
+                plains = vatr.generate([strip_marks(t) for t in texts], torch.stack(sups), torch.stack(sws))
+        else:
+            gen = torch.Generator(device=dev).manual_seed(a.seed + k)
+            z, lat_w = model.sample(texts, torch.stack(sups).to(dev), torch.stack(sws).to(dev), full.height,
+                                    a.steps, a.w_content, a.w_style, generator=gen, w_mark=a.w_mark)
+            img, wpx = decode_generated(vae, z, lat_w)
+            gens = [img[j, 0, :, :int(wpx[j])].cpu() for j in range(len(chunk))]
         hyp_gen, hyp_real = ocr_images(ocr, codec, gens, dev), ocr_images(ocr, codec, reals, dev)
         hyp_plain = [None] * len(chunk)
-        if a.pairs:
+        if plains is not None:
+            hyp_plain = ocr_images(ocr, codec, plains, dev)
+        elif a.pairs:
             gen = torch.Generator(device=dev).manual_seed(a.seed + k)
             zp, lwp = model.sample([strip_marks(t) for t in texts], torch.stack(sups).to(dev), torch.stack(sws).to(dev),
                                    full.height, a.steps, a.w_content, a.w_style, widths_override=lat_w,
                                    generator=gen, w_mark=0.0)
             ip, wpp = decode_generated(vae, zp, lwp)
             hyp_plain = ocr_images(ocr, codec, [ip[j, 0, :, :int(wpp[j])].cpu() for j in range(len(chunk))], dev)
+        if a.save_images:   # the exact images that were scored (annotation kit, plan 261126_01 Phase 1.3)
+            from PIL import Image
+            a.save_images.mkdir(parents=True, exist_ok=True)
+            png = lambda ink, f: Image.fromarray(((1 - ink.clamp(0, 1).numpy()) * 255).round().astype('uint8')).save(a.save_images / f)
+            for j, m in enumerate(metas):
+                n = len(records) + j
+                m['img'] = {'gen': f'{n:05d}_gen.png', 'real': f'{n:05d}_real.png'}
+                png(gens[j], m['img']['gen']); png(reals[j], m['img']['real'])
+                if a.pairs:
+                    m['img']['plain'] = f'{n:05d}_plain.png'
+                    png(plains[j] if plains is not None else ip[j, 0, :, :int(wpp[j])].cpu(), m['img']['plain'])
         for m, hg, hr, hp in zip(metas, hyp_gen, hyp_real, hyp_plain):
             records.append({**m, 'hyp_gen': hg, 'hyp_real': hr, 'hyp_plain': hp,
                             'gen': score(m['text'], hg, m['kind'], hp if m['kind'] == 'heldout' else None),
@@ -161,7 +195,7 @@ def run(a):
             save_image(1 - torch.stack([pad(g) for p in zip(reals[:16], gens[:16]) for g in p])[:, None],
                        a.panel, nrow=1, padding=2, pad_value=0.5)
         print(f'{len(records)}/{len(jobs)}', flush=True)
-    res = {'ckpt': str(a.ckpt), 'step': st['step'], 'weights': 'raw' if a.raw else 'ema', 'content': cfg.content,
+    res = {'ckpt': str(a.ckpt), 'step': st['step'], 'weights': 'raw' if a.raw else 'ema', 'content': content_name,
            'split': a.split, 'guidance': [a.w_content, a.w_style, a.w_mark], 'sampling_steps': a.steps, 'seed': a.seed,
            'n_targets': len(targets), 'n_writers': len(writers),
            'generated': summarise(records, 'gen'), 'real_upper_bound': summarise(records, 'real')}
@@ -180,14 +214,15 @@ def compare(a):
         d = defaultdict(lambda: [0, 0])
         for r in recs:
             for p in r['gen']['pos']:
-                in_cat = p['cat'] == cat or (cat == 'C1+C2' and p['cat'].startswith(('C1', 'C2')))
+                in_cat = (p['cat'] == cat or (cat == 'C1+C2' and p['cat'].startswith(('C1', 'C2')))
+                          or (cat == 'C2+C3' and p['cat'].startswith(('C2', 'C3'))))    # stacked marks (plan 01 §5.5)
                 if in_cat and (a.metric == 'ok' or 'pair_ok' in p):
                     d[r['writer']][0] += p[a.metric]; d[r['writer']][1] += 1
         return d
     rng = np.random.default_rng(0)
     out = {}
     for cat in ['C1+C2', 'C1_tone_on_new_base', 'C2_stacked_pair_seen_on_other_base',
-                'C3_stacked_pair_never_seen', 'control']:
+                'C3_stacked_pair_never_seen', 'C2+C3', 'control']:
         da, db = per_writer(ra, cat), per_writer(rb, cat)
         ws = sorted(set(da) & set(db))
         if not ws:
@@ -208,12 +243,15 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run')
     r.add_argument('--ckpt', type=Path, required=True)
+    r.add_argument('--backend', choices=['partscribe', 'vatr', 'constant'], default='partscribe',
+                   help='vatr: a VATr++ GAN .pth; constant: public CONSTANT ViHTGen checkpoint (reference only, --ckpt ignored)')
     r.add_argument('--vae', type=Path, required=True)
     r.add_argument('--ocr', type=Path, required=True)
     r.add_argument('--table', type=Path)
     r.add_argument('--vn-data', default='data/vn')
     r.add_argument('--vn-manifest', default=str(VATR / 'files/vietnamese/manifest.json'))
-    r.add_argument('--split', default='val', choices=['val'], help='test stays sealed until the final model')
+    r.add_argument('--split', default='val', choices=['val', 'test'],
+                   help='test is sealed: opened once (plan 01 §5.11), needs PARTSCRIBE_OPEN_TEST=1')
     r.add_argument('--raw', action='store_true')
     r.add_argument('--steps', type=int, default=50)
     r.add_argument('--w-content', type=float, default=3.0)
@@ -223,6 +261,7 @@ def main():
     r.add_argument('--bs', type=int, default=48)
     r.add_argument('--seed', type=int, default=0)
     r.add_argument('--panel', type=Path, help='optional PNG: real/generated pairs of the first batch')
+    r.add_argument('--save-images', type=Path, help='optional folder: every scored image (gen, plain, real) as PNG')
     r.add_argument('--out', type=Path, required=True)
     c = sub.add_parser('compare')
     c.add_argument('a')

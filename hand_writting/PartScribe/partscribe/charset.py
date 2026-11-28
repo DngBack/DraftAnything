@@ -1,7 +1,9 @@
 """Character set and Unicode-part utilities.
 
-The model never sees NFD parts. They are used only to (1) define and audit the
-held-out protocol and (2) build probe labels and mark masks for evaluation.
+`parts` is the content representation of the 'nfd' / 'nfd_sum' generator modes
+(partscribe/content.py). It also defines and audits the held-out protocol and
+builds probe labels and mark masks for evaluation. Modes 'char', 'glyph' and
+'parts' never see NFD parts.
 """
 import unicodedata as ud
 

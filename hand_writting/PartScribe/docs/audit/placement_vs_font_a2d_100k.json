@@ -1,0 +1,199 @@
+{
+ "n": 32,
+ "spearman": 0.6348886480789948,
+ "pearson": 0.9489153915861901,
+ "items": [
+  {
+   "char": "è",
+   "mark": "grave",
+   "font_mark_cy": 0.321,
+   "learned_mu_y": 0.149
+  },
+  {
+   "char": "é",
+   "mark": "acute",
+   "font_mark_cy": 0.321,
+   "learned_mu_y": 0.089
+  },
+  {
+   "char": "ẻ",
+   "mark": "hook",
+   "font_mark_cy": 0.305,
+   "learned_mu_y": 0.116
+  },
+  {
+   "char": "ẽ",
+   "mark": "tilde",
+   "font_mark_cy": 0.33,
+   "learned_mu_y": 0.231
+  },
+  {
+   "char": "ẹ",
+   "mark": "dot_below",
+   "font_mark_cy": 0.888,
+   "learned_mu_y": 0.935
+  },
+  {
+   "char": "ê",
+   "mark": "circumflex",
+   "font_mark_cy": 0.33,
+   "learned_mu_y": 0.23
+  },
+  {
+   "char": "ă",
+   "mark": "breve",
+   "font_mark_cy": 0.334,
+   "learned_mu_y": 0.185
+  },
+  {
+   "char": "â",
+   "mark": "circumflex",
+   "font_mark_cy": 0.329,
+   "learned_mu_y": 0.193
+  },
+  {
+   "char": "ơ",
+   "mark": "horn",
+   "font_mark_cy": 0.436,
+   "learned_mu_y": 0.263
+  },
+  {
+   "char": "ô",
+   "mark": "circumflex",
+   "font_mark_cy": 0.33,
+   "learned_mu_y": 0.228
+  },
+  {
+   "char": "ư",
+   "mark": "horn",
+   "font_mark_cy": 0.43,
+   "learned_mu_y": 0.27
+  },
+  {
+   "char": "ỳ",
+   "mark": "grave",
+   "font_mark_cy": 0.322,
+   "learned_mu_y": 0.158
+  },
+  {
+   "char": "ý",
+   "mark": "acute",
+   "font_mark_cy": 0.321,
+   "learned_mu_y": 0.083
+  },
+  {
+   "char": "ỷ",
+   "mark": "hook",
+   "font_mark_cy": 0.316,
+   "learned_mu_y": 0.083
+  },
+  {
+   "char": "ỹ",
+   "mark": "tilde",
+   "font_mark_cy": 0.334,
+   "learned_mu_y": 0.195
+  },
+  {
+   "char": "ỵ",
+   "mark": "dot_below",
+   "font_mark_cy": 0.902,
+   "learned_mu_y": 0.854
+  },
+  {
+   "char": "È",
+   "mark": "grave",
+   "font_mark_cy": 0.191,
+   "learned_mu_y": 0.149
+  },
+  {
+   "char": "É",
+   "mark": "acute",
+   "font_mark_cy": 0.192,
+   "learned_mu_y": 0.094
+  },
+  {
+   "char": "Ẻ",
+   "mark": "hook",
+   "font_mark_cy": 0.173,
+   "learned_mu_y": 0.114
+  },
+  {
+   "char": "Ẽ",
+   "mark": "tilde",
+   "font_mark_cy": 0.199,
+   "learned_mu_y": 0.239
+  },
+  {
+   "char": "Ẹ",
+   "mark": "dot_below",
+   "font_mark_cy": 0.891,
+   "learned_mu_y": 0.891
+  },
+  {
+   "char": "Ê",
+   "mark": "circumflex",
+   "font_mark_cy": 0.196,
+   "learned_mu_y": 0.184
+  },
+  {
+   "char": "Ă",
+   "mark": "breve",
+   "font_mark_cy": 0.207,
+   "learned_mu_y": 0.133
+  },
+  {
+   "char": "Â",
+   "mark": "circumflex",
+   "font_mark_cy": 0.197,
+   "learned_mu_y": 0.128
+  },
+  {
+   "char": "Ơ",
+   "mark": "horn",
+   "font_mark_cy": 0.298,
+   "learned_mu_y": 0.274
+  },
+  {
+   "char": "Ô",
+   "mark": "circumflex",
+   "font_mark_cy": 0.195,
+   "learned_mu_y": 0.163
+  },
+  {
+   "char": "Ư",
+   "mark": "horn",
+   "font_mark_cy": 0.287,
+   "learned_mu_y": 0.259
+  },
+  {
+   "char": "Ỳ",
+   "mark": "grave",
+   "font_mark_cy": 0.192,
+   "learned_mu_y": 0.168
+  },
+  {
+   "char": "Ý",
+   "mark": "acute",
+   "font_mark_cy": 0.191,
+   "learned_mu_y": 0.084
+  },
+  {
+   "char": "Ỷ",
+   "mark": "hook",
+   "font_mark_cy": 0.178,
+   "learned_mu_y": 0.094
+  },
+  {
+   "char": "Ỹ",
+   "mark": "tilde",
+   "font_mark_cy": 0.2,
+   "learned_mu_y": 0.237
+  },
+  {
+   "char": "Ỵ",
+   "mark": "dot_below",
+   "font_mark_cy": 0.887,
+   "learned_mu_y": 0.921
+  }
+ ]
+}

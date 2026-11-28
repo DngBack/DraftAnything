@@ -6,8 +6,9 @@
     python scripts/train_generator.py --dataset iam --content parts --table data/content_strict.pt \
         --vae runs/vae_iam64/final.pt --out runs/gen_iam_parts
 
-Holdout protocol v1 is applied by default (images, transcripts; HAT is never
-loaded). --no-holdout is only for the full-data IAM parity runs.
+Holdout protocol v1 is applied by default (images, transcripts; HAT words, loaded only with
+--content-only-per-batch, are filtered in both cases). --no-holdout is only for the full-data IAM parity runs.
+Content modes: char | nfd | nfd_sum | glyph | parts (plan 261126_01 for nfd_sum and glyph).
 """
 import argparse
 import json
@@ -19,10 +20,10 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from partscribe.content import table_digest  # noqa: E402
+from partscribe.content import build_glyph_table, table_digest  # noqa: E402
 from partscribe.datasets import Batcher, concat_words, load_pnl  # noqa: E402
 from partscribe.generator import Config, PartScribe  # noqa: E402
-from partscribe.holdout import PROTOCOL_SHA256  # noqa: E402
+from partscribe.holdout import PROTOCOLS, protocol_version  # noqa: E402
 from partscribe.runtime import EMA, add_data_args, load_split, load_vae, write_json  # noqa: E402
 from partscribe.vae import FACTOR  # noqa: E402
 
@@ -55,7 +56,8 @@ def prefetch(it, depth=6):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     add_data_args(ap)
-    ap.add_argument('--content', choices=['parts', 'nfd', 'char'], required=True)
+    ap.add_argument('--content', choices=['parts', 'nfd', 'char', 'nfd_sum', 'glyph'], required=True)
+    ap.add_argument('--glyph-bank', default='data/glyphs_v1.npz', help="font glyph bank for --content glyph")
     ap.add_argument('--table', type=Path, help='content table (required for --content parts)')
     ap.add_argument('--vae', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
@@ -97,6 +99,8 @@ def main():
         assert a.table, '--table required for parts'
         table = torch.load(a.table, map_location='cpu', weights_only=False)
         assert table_digest(table) == table['digest'], 'content table modified'
+    elif cfg.content == 'glyph':
+        table = build_glyph_table(a.glyph_bank, cfg.glyph_fonts)
     vae, vstate = load_vae(a.vae, dev)
     assert vae.z_ch == cfg.z_ch
     model = PartScribe(cfg, table).to(dev)
@@ -130,8 +134,10 @@ def main():
         start = st['step'] + 1
         ema.n = st['step']
     meta = {'args': {k: str(v) for k, v in vars(a).items()}, 'config': model.config_dict(),
-            'protocol_sha256': None if a.no_holdout else PROTOCOL_SHA256,
-            'table_digest': table['digest'] if table else None, 'vae_latent_std': vstate['latent_std'],
+            'protocol_sha256': None if a.no_holdout else PROTOCOLS[protocol_version()][1],
+            'protocol': None if a.no_holdout else protocol_version(),
+            'table_digest': table['digest'] if table else None,
+            'glyph_fonts': table.get('font_files') if table and cfg.content == 'glyph' else None, 'vae_latent_std': vstate['latent_std'],
             'n_train_images': len(train), 'n_train_writers': len(batcher.writers),
             'writers_per_source': {k: len(v) for k, v in batcher.by_source.items()},
             'support_width': batcher.support_width,

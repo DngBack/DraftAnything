@@ -1,0 +1,91 @@
+{
+ "protocol_sha256": "e4729308e8c068751db64bb9c19da6a70dc7a69d8dc3d9173a7c2144cbe3b12b",
+ "checks": {
+  "A_heldout_in_vn_train": {
+   "status": "WARN",
+   "n_images": 96374,
+   "lowercase_hits": 0,
+   "uppercase_hits": 1,
+   "uppercase_chars": {
+    "Ử": 1
+   },
+   "note": "protocol v1 requires lowercase only for VN train; uppercase forms share every NFD token with the held-out character"
+  },
+  "A_heldout_in_hat_content": {
+   "status": "PASS",
+   "n_images": 98421,
+   "lowercase_hits": 0,
+   "uppercase_hits": 0,
+   "uppercase_chars": {},
+   "note": ""
+  },
+  "A_heldout_in_pnl_train": {
+   "status": "PASS",
+   "n_images": 4623,
+   "lowercase_hits": 0,
+   "uppercase_hits": 0,
+   "uppercase_chars": {},
+   "note": ""
+  },
+  "B_vn_train_val_writers_disjoint": {
+   "status": "PASS",
+   "n_train": 265,
+   "n_val": 30,
+   "overlap": []
+  },
+  "B_pnl_train_test_writers_disjoint": {
+   "status": "PASS",
+   "n_train": 14,
+   "n_test": 5,
+   "overlap": []
+  },
+  "B_vn_train_val_indices_disjoint": {
+   "status": "PASS",
+   "overlap": 0
+  },
+  "C_supports_std_vn": {
+   "status": "PASS",
+   "n_jobs": 2847,
+   "target_in_support": 0,
+   "same_transcript_in_support": 0,
+   "support_from_other_writer": 0,
+   "support_with_heldout_char": 0,
+   "target_with_heldout_char": 0
+  },
+  "C_supports_std_pnl": {
+   "status": "PASS",
+   "n_jobs": 1653,
+   "target_in_support": 0,
+   "same_transcript_in_support": 0,
+   "support_from_other_writer": 0,
+   "support_with_heldout_char": 0,
+   "target_with_heldout_char": 0
+  },
+  "D_eval_holdout_support_pool_clean": {
+   "status": "PASS",
+   "n_pool": 11603,
+   "heldout_images_in_pool": 0,
+   "note": ""
+  },
+  "E_evaluator_eval_ocr_vn": {
+   "status": "WARN",
+   "n_train": {
+    "0": 58661,
+    "1": 39073,
+    "2": 102533
+   },
+   "n_val": 11786,
+   "note": "trained on full train + HAT (held-out chars included), never on val/test; best.pt is SELECTED on the 30 val writers, which are also the generator evaluation writers. No generator gradient, but the evaluator is tuned to these writers: real-image upper bounds are optimistic."
+  },
+  "E_evaluator_eval_ocr_vn_local": {
+   "status": "WARN",
+   "n_train": {
+    "0": 58661,
+    "1": 39073,
+    "2": 102533
+   },
+   "n_val": 11786,
+   "note": "trained on full train + HAT (held-out chars included), never on val/test; best.pt is SELECTED on the 30 val writers, which are also the generator evaluation writers. No generator gradient, but the evaluator is tuned to these writers: real-image upper bounds are optimistic."
+  }
+ }
+}

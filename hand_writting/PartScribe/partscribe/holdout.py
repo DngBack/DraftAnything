@@ -1,4 +1,4 @@
-"""Held-out-composition protocol v1 (docs/holdout_protocol_v1.json).
+"""Held-out-composition protocols v1/v2 (docs/holdout_protocol_v{1,2}.json).
 
 Single source of truth for what a generator, its prompts and its OCR
 supervisor must never see. Stage-1 glyph pretraining may see font glyphs of
@@ -7,18 +7,38 @@ them as well (see README).
 """
 import hashlib
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
-PROTOCOL = Path(__file__).resolve().parents[1] / 'docs' / 'holdout_protocol_v1.json'
-PROTOCOL_SHA256 = 'e4729308e8c068751db64bb9c19da6a70dc7a69d8dc3d9173a7c2144cbe3b12b'
+# Protocol version: environment variable PARTSCRIBE_PROTOCOL = v1 (default) | v2 (plan 261126_01 §5.8, a disjoint
+# second hold-out set for generalisation). Each file is SHA-256 locked. Checkpoints record the version
+# (train_generator meta 'protocol'); eval scripts must run under the same version as the model was trained.
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
+PROTOCOLS = {
+    'v1': (DOCS / 'holdout_protocol_v1.json', 'e4729308e8c068751db64bb9c19da6a70dc7a69d8dc3d9173a7c2144cbe3b12b'),
+    'v2': (DOCS / 'holdout_protocol_v2.json', 'c68022464fa05b9a6311deb7e6c3080d0415bc02ecac684c66946070f7b78e18'),
+}
+PROTOCOL, PROTOCOL_SHA256 = PROTOCOLS['v1']
 
 
-@lru_cache(maxsize=1)
-def load_protocol(path=PROTOCOL):
+def protocol_version():
+    v = os.environ.get('PARTSCRIBE_PROTOCOL', 'v1')
+    if v not in PROTOCOLS:
+        raise ValueError(f'unknown PARTSCRIBE_PROTOCOL {v!r}')
+    return v
+
+
+def load_protocol():
+    return _load(protocol_version())
+
+
+@lru_cache(maxsize=4)
+def _load(version):
+    path, sha = PROTOCOLS[version]
     raw = Path(path).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    if digest != PROTOCOL_SHA256:
+    if digest != sha:
         raise ValueError(f'protocol file changed: {digest}')
     return json.loads(raw)
 

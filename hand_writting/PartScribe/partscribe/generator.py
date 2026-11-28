@@ -15,6 +15,7 @@ from .vae import FACTOR
 @dataclass
 class Config:
     content: str = 'parts'        # 'parts' (learned slots) | 'nfd' (factorised Unicode parts) | 'char' (baseline)
+                                  # | 'nfd_sum' (additive NFD, 1 token) | 'glyph' (visual archetype, GlyphCNN)
     dim: int = 384
     depth: int = 8
     heads: int = 6
@@ -30,6 +31,9 @@ class Config:
     w_anti: float = 0.05
     anti_lambda: float = 1.0
     content_font_aug: bool = True  # random reference font per word during training
+    glyph_fonts: int = 32          # mode 'glyph': reference fonts stored in the model
+    glyph_size: int = 96
+    align2d: bool = False          # C3 / Phase 4.1: per-component 2D placement prior (dit.ComponentPlacement)
 
 
 def strip_marks(text):
@@ -41,13 +45,18 @@ class PartScribe(nn.Module):
     def __init__(self, cfg: Config, table=None, alphabet=None):
         super().__init__()
         self.cfg = cfg
-        self.content = ContentEncoder(table, cfg.content, cfg.dim, cfg.context_depth, cfg.heads)
+        self.content = ContentEncoder(table, cfg.content, cfg.dim, cfg.context_depth, cfg.heads,
+                                      glyph_fonts=cfg.glyph_fonts, glyph_size=cfg.glyph_size)
         self.alphabet = alphabet or self.content.table_chars
         self.char_index = {c: i for i, c in enumerate(self.alphabet)}
         self.style = StyleEncoder(cfg.dim, cfg.n_global, cfg.heads, n_chars=len(self.alphabet))
         self.width = WidthHead(cfg.dim, cfg.dim)
-        self.dit = DiT(cfg.z_ch, cfg.dim, cfg.depth, cfg.heads, (cfg.patch_h, cfg.patch_w), cfg.dim)
-        self.n_fonts = table['codes'].shape[0] if table is not None else 1
+        self.dit = DiT(cfg.z_ch, cfg.dim, cfg.depth, cfg.heads, (cfg.patch_h, cfg.patch_w), cfg.dim,
+                       align2d=cfg.align2d)
+        if cfg.content == 'glyph':
+            self.n_fonts = self.content.glyphs.shape[0]
+        else:
+            self.n_fonts = table['codes'].shape[0] if table is not None else 1
 
     # -- helpers -------------------------------------------------------------
     def bag(self, support_texts, device):
@@ -69,7 +78,7 @@ class PartScribe(nn.Module):
         """z0: (B, C, h, w) scaled VAE latents, zero beyond lat_width (latent columns)."""
         b, dev = z0.shape[0], z0.device
         font = None
-        if self.cfg.content == 'parts' and self.cfg.content_font_aug and self.training:
+        if self.cfg.content in ('parts', 'glyph') and self.cfg.content_font_aug and self.training:
             font = torch.randint(self.n_fonts, (b,), device=dev)
         # writer < 0: content-only target (HAT2023, no writer identity): style is always dropped,
         # the width head sees the null style, and SupCon / anti-content skip it.
