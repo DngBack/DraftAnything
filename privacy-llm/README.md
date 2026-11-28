@@ -23,6 +23,7 @@ privacy-llm/
 │   ├── run_eda.py          # python scripts/run_eda.py      -> reports/eda/
 │   ├── run_p3bench.py      # python scripts/run_p3bench.py  -> reports/p3bench/
 │   ├── difficulty_audit.py # python scripts/difficulty_audit.py -> reports/difficulty/ (if-else vs LLM)
+│   ├── difficulty_samples.py # -> reports/difficulty/samples.md (6 worked examples)
 │   ├── build_bench.py      # python scripts/build_bench.py  -> data/bench/v0/
 │   └── run_bench.py        # .venv/bin/python scripts/run_bench.py --model ... -> runs/bench/
 ├── tests/                  # invariants của dataset + P3Bench mà phân tích dựa vào
