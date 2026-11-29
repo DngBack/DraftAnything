@@ -1,7 +1,13 @@
 # HANDOFF — trạng thái hiện tại
 
 > Agent cập nhật ở cuối mỗi phiên. Mục tiêu: [GOAL.md](GOAL.md). Bài học: [lessons.md](lessons.md).
-> Cập nhật lần cuối: **27/11/2026, ~04:50 UTC**.
+> Cập nhật lần cuối: **29/11/2026, ~11:50 UTC**.
+
+## Trạng thái 29/11: test đã mở (28/11, một lần) — T1–T5 đều đạt
+
+- Kết quả và bảng: plan_01 §5.11; paper `paper/astar/main.tex` §"Sealed test split" (Table tab:test), abstract và Limitations đã cập nhật, build bằng **xelatex** (không phải pdflatex).
+- Không còn job GPU nào. **Không được mở test lần nữa** hay chọn cấu hình theo test.
+- Còn chờ người dùng: danh sách tác giả; trích dẫn `partscribe_preprint` (ẩn danh); push.
 
 ## Đang chạy (cập nhật ~17:45 UTC 26/11) — mục tiêu người dùng: paper A* (lộ trình: docs/261126_plan_02)
 
@@ -142,3 +148,4 @@ Test VN chưa mở. IAM tạm dừng. Không ghi đè checkpoint chốt. GPU dù
 - CONSTANT tham chiếu xong (08:22): `pair_ok` C1+C2 0,474 (3 seed), đối chứng 0,88 — checkpoint công khai đã thấy ký tự giữ lại,
   ảnh mẫu 32 px phóng lên 64 px. Code: `partscribe/constant_backend.py`, `eval_holdout --backend constant`, `scripts/constant_reference.sh`;
   repo + checkpoint ở `../external/CONSTANT` (ngoài git; cần `diffusers omegaconf loguru einops` pip --user). Kết quả `runs/eval/constant_reference/`.
+- v2 training seed 2 xong (14:18): **V+** raw +0,131 (CI > 0 3/3), EMA +0,150; gộp 2×3 raw +0,117. Mở test bắt đầu 14:18.

@@ -1,7 +1,7 @@
 % PartScribe, A*-target draft (27/11/2026). Build from this folder: xelatex main && xelatex main
 % New figures: python paper/astar/make_figs_astar.py (from hand_writting/PartScribe); numbers in figures/numbers.json.
 % Older figures are reused from ../preprint/figures. Every number below is on VALIDATION writers; the test splits are
-% sealed. Red \todo{} marks results that are still running or need the authors (human ratings, test opening).
+% sealed test splits opened once on 28/11/2026 (plan 01 §5.11). Red \todo{} marks items that need the authors.
 \documentclass[10pt,twocolumn,a4paper]{article}
 \usepackage{fontspec}
 \setmainfont{Liberation Serif}
@@ -31,7 +31,7 @@
 \maketitle
 
 \begin{abstract}
-Styled handwriting generators treat a character as an atom, either a learned embedding or a rendered glyph image, so they cannot learn to write a character that has no training images. In scripts with stacked diacritics this is the common case: Vietnamese combines 17 base letters with modifiers and tones into 134 letters, many of which are rare or absent in handwriting corpora. We study \emph{compositional} content representations for this long tail. Under a hash-locked protocol that removes nine characters from all training data, we compare four representations on the same latent rectified-flow Diffusion Transformer: atomic embeddings, glyph images (the visual-archetype approach), summed Unicode components, and separate component tokens. Atomic models never write a held-out character; separate component tokens write them correctly in 75\% of cases against 59\% for glyph images (mean over two training and three sampling seeds; 11 of 12 paired comparisons significant), with the largest gains on stacked diacritics. A per-component placement prior, learned without position labels, recovers the vertical order of Vietnamese marks (correlation with font geometry $r=0.95$). Synthetic images of the held-out characters teach an independent recogniser to read them on real handwriting (0\% $\rightarrow$ 51\%, two thirds of an oracle trained on real images), whereas printed-font augmentation does not (0.7\%). Finally, we show that recognition-based evaluation over-credits diacritics because recurrent recognisers restore them from context, and propose a counterfactual pair metric. Retrained under the same protocol, VATr++ writes 7\% of held-out characters. The ranking holds on a second, disjoint held-out set (+0.10). \todo{test-split numbers.}
+Styled handwriting generators treat a character as an atom, either a learned embedding or a rendered glyph image, so they cannot learn to write a character that has no training images. In scripts with stacked diacritics this is the common case: Vietnamese combines 17 base letters with modifiers and tones into 134 letters, many of which are rare or absent in handwriting corpora. We study \emph{compositional} content representations for this long tail. Under a hash-locked protocol that removes nine characters from all training data, we compare four representations on the same latent rectified-flow Diffusion Transformer: atomic embeddings, glyph images (the visual-archetype approach), summed Unicode components, and separate component tokens. Atomic models never write a held-out character; separate component tokens write them correctly in 75\% of cases against 59\% for glyph images (mean over two training and three sampling seeds; 11 of 12 paired comparisons significant), with the largest gains on stacked diacritics. A per-component placement prior, learned without position labels, recovers the vertical order of Vietnamese marks (correlation with font geometry $r=0.95$). Synthetic images of the held-out characters teach an independent recogniser to read them on real handwriting (0\% $\rightarrow$ 51\%, two thirds of an oracle trained on real images), whereas printed-font augmentation does not (0.7\%). Finally, we show that recognition-based evaluation over-credits diacritics because recurrent recognisers restore them from context, and propose a counterfactual pair metric. Retrained under the same protocol, VATr++ writes 7\% of held-out characters. The ranking holds on a second, disjoint held-out set (+0.12), and on sealed test writers opened once with the frozen configuration (+0.16 and +0.14 on the two sets; every pre-registered criterion met).
 \end{abstract}
 
 %=====================================================================
@@ -206,13 +206,35 @@ We retrained VATr++ under protocol v1 (recogniser warm-up 20k steps, then GAN 10
 
 \subsection{Second held-out set}
 \label{sec:v2}
-We retrained the two strongest representations from scratch with the v2 set held out (same 100k-step recipe, one training seed) and declared beforehand that the conclusion transfers if NFD tokens beat glyph images by $\ge 0.05$ \pairok{} on C1$\cup$C2 on average over three sampling seeds, with CI $>0$ in at least two seeds. It does: raw \pairok{} 0.754 vs.\ 0.649 (+0.115 / +0.100 / +0.098 per seed, every CI $>0$); EMA 0.813 vs.\ 0.711 (+0.071 / +0.127 / +0.106, every CI $>0$). The largest gap is again the never-seen pair: on \emph{ặ} (C3) NFD tokens reach 0.82--0.85 against 0.50--0.54 (+0.29 to +0.35 raw; +0.36 to +0.47 EMA). Both models write seen characters equally well (control 0.92--0.94). Visually, glyph images often drop the dot below of \emph{ặ} (\emph{nặng}$\rightarrow$\emph{năng}); both models sometimes drop it from \emph{ọ}.
+We retrained the two strongest representations from scratch with the v2 set held out (same 100k-step recipe, two training seeds) and declared beforehand that the conclusion transfers if NFD tokens beat glyph images by $\ge 0.05$ \pairok{} on C1$\cup$C2 on average over three sampling seeds, with CI $>0$ in at least two seeds. It does: raw \pairok{} 0.754 vs.\ 0.649 (+0.115 / +0.100 / +0.098 per seed, every CI $>0$); EMA 0.813 vs.\ 0.711 (+0.071 / +0.127 / +0.106, every CI $>0$). The largest gap is again the never-seen pair: on \emph{ặ} (C3) NFD tokens reach 0.82--0.85 against 0.50--0.54 (+0.29 to +0.35 raw; +0.36 to +0.47 EMA). Both models write seen characters equally well (control 0.92--0.94). Visually, glyph images often drop the dot below of \emph{ặ} (\emph{nặng}$\rightarrow$\emph{năng}); both models sometimes drop it from \emph{ọ}. A second training seed gives the same result (raw +0.075 / +0.144 / +0.173, EMA +0.192 / +0.150 / +0.109, every CI $>0$); pooled over both training seeds, raw +0.117.
+
+\subsection{Sealed test split}
+\label{sec:test}
+After all validation experiments we opened the test splits once (v1: 333 held-out positions, 62 writers; v2: 1,363 positions, 68 writers) with the frozen configuration (100k-step snapshots, $w_c=3$, three sampling seeds) and criteria declared before opening: NFD tokens beat glyph images by $\ge 0.05$ with CI $>0$ in at least two of three seeds, separately for each training seed and held-out set; NFD tokens beat VATr++; the downstream gain over fonts has CI $>0$. All criteria are met (Table~\ref{tab:test}). On v1, raw \pairok{} is 0.67/0.70 for NFD tokens against 0.53/0.51 for glyph images (two training seeds; +0.13 to +0.22 per sampling seed, every CI $>0$), 0.08 for VATr++ and 0.002 for atomic embeddings; on C3 the gap is again largest (+0.45, seed 0). On v2 NFD tokens lead by +0.10 to +0.16 raw (every CI $>0$). The downstream recogniser reads 0.49 of held-out characters in real test handwriting with NFD synthesis, against 0.008 with fonts, 0.08 with VATr++ and 0.75 for the oracle; the glyph arm is close (0.47), as on validation. The two smaller ablations are less stable on test: summed components trail separate tokens by +0.04 to +0.08 and the placement prior adds +0.06 / +0.06 / +0.07 (raw), each with one seed whose CI includes 0.
+
+\begin{table}[t]
+\centering\small
+\caption{Sealed test split, raw weights, \pairok{} on C1$\cup$C2 (mean of three sampling seeds) and paired difference to NFD tokens per seed (all 95\% writer-bootstrap CIs $>0$). TS: training seed.}
+\label{tab:test}
+\begin{tabular}{llccl}
+\toprule
+Set & Comparison & Other & NFD & NFD $-$ other (per seed)\\
+\midrule
+v1 & glyph, TS 0 & 0.535 & 0.674 & +0.149 / +0.132 / +0.136\\
+v1 & glyph, TS 1 & 0.512 & 0.701 & +0.215 / +0.205 / +0.146\\
+v1 & VATr++ & 0.083 & 0.674 & +0.593 / +0.613 / +0.570\\
+v1 & atomic & 0.002 & 0.674 & +0.679 / +0.682 / +0.656\\
+v2 & glyph, TS 0 & 0.662 & 0.783 & +0.113 / +0.103 / +0.146\\
+v2 & glyph, TS 1 & 0.614 & 0.767 & +0.151 / +0.155 / +0.154\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %=====================================================================
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Validation only.} All numbers are on validation writers; test splits are sealed and will be opened once with the final configuration. \todo{}
+\item \textbf{Model selection on validation.} All design choices were made on validation writers; the sealed test splits were opened once with the frozen configuration (Sec.~\ref{sec:test}). The test splits share data sources with training, so they test new writers, not new collection conditions.
 \item \textbf{Automatic metric, no human ratings.} \pairok{} removes context restoration but still depends on a recogniser. We did not collect human ratings. A blind visual check of 549 images by a vision-language model agreed only weakly with \pairok{} ($\kappa=0.17$) and judged it optimistic on \emph{ỡ}, so absolute values should be read with care on some characters. Our conclusions rest on paired differences under the same metric, on the downstream study, which reads real handwriting and does not use \pairok{} (Sec.~\ref{sec:rq5}), and on visual inspection (Fig.~\ref{fig:qual}).
 \item \textbf{One language.} Components come from Unicode NFD, which matches Vietnamese visual structure; scripts without such a decomposition would need learned parts, which we found unreliable (slot attention, appendix).
 \item \textbf{Resolution and capitals.} At 32\,px the dot below covers a few pixels; capitals with stacked marks are compressed. The controlled comparisons use a 100k-step recipe without writer-labelled capitals, so held-out capitals and the placement prior on them are not evaluated.

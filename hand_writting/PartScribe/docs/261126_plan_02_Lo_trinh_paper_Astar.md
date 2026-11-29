@@ -2,7 +2,7 @@
 
 Mục tiêu người dùng (26/11): hoàn thiện nghiên cứu, phân tích kết quả, có kết quả đủ tốt cho paper hạng A*.
 File này liệt kê **claim dự kiến**, bằng chứng đã có, phần còn thiếu, và job đang chạy. Cập nhật mỗi khi có số mới.
-Mọi số bên dưới: VN val (30 writer), protocol v1, test chưa mở.
+Mọi số bên dưới: VN val (30 writer), protocol v1. Test đã mở 28/11 (plan_01 §5.11): T1–T5 đều đạt, kết luận giữ nguyên.
 
 ## 1. Câu chuyện của paper
 
@@ -56,4 +56,4 @@ Mọi số bên dưới: VN val (30 writer), protocol v1, test chưa mở.
 - Chênh lệch nfd vs glyph ~13 điểm trên 164 vị trí / 26 writer: đủ ý nghĩa nhưng mẫu nhỏ → cần training seed và RQ5 bổ trợ.
 - Chỉ một ngôn ngữ thật sự được đánh giá đầy đủ; reviewer A* sẽ hỏi tổng quát hóa (C11).
 - Nhãn chấm tay hiện là của Claude → phải có người chấm thật trước khi nộp.
-- Test set chưa mở: kết quả cuối phải mở test **một lần** với cấu hình chốt (Phase 3.4, cần người dùng đồng ý).
+- Test set đã mở một lần 28/11 (plan_01 §5.11); mọi tiêu chí đạt.

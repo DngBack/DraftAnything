@@ -316,6 +316,9 @@ chạy song song (GPU rảnh) → `runs/gen_vn_{nfd,glyph}_v2p_s1`, chấm như 
 Mục đích: độ vững theo training seed (v1 đã có 2 training seed). Báo cáo: áp lại tiêu chí V+ cho seed này và trung bình gộp
 2 training × 3 sampling seed. Nếu seed này **không** đạt V+ thì claim C11 ghi là "đạt ở 1/2 training seed", không bỏ kết quả.
 
+**Kết quả §5.8b (28/11, 14:18 UTC) — V+.** Raw: glyph 0,632 vs nfd 0,763; nfd − glyph +0,075 / +0,144 / +0,173 (TB +0,131, CI > 0 ở 3/3).
+EMA: +0,192 / +0,150 / +0,109 (CI > 0 ở 3/3). Gộp 2 training × 3 sampling seed raw: +0,117. → C11 đạt ở 2/2 training seed.
+
 ### 5.9. VATr++ theo protocol v1 (khai báo trước, 27/11/2026 ~05:00 UTC, trước khi GAN train xong)
 
 Model: `../VATr-pp/runs/protocol_v1_gan/last.pth` ở 100k bước (checkpoint cuối, **không** chọn theo val), train bằng
@@ -402,6 +405,18 @@ OCR chấm `runs/eval_ocr_vn_local/best.pt`; `--pairs`; 3 sampling seed; raw (ch
 
 Mô tả thêm (không có tiêu chí): nfd_sum, align2d, EMA, theo nhóm C1/C2/C3, đối chứng.
 Nếu tập test có ít vị trí giữ lại (< 50 ở một nhóm), báo cáo nhóm đó là mô tả.
+
+**Kết quả (mở 28/11/2026 14:19–16:43 UTC, chạy đúng một lần; không đổi gì sau khi xem):** v1 333 vị trí / 62 writer; v2 1.363 / 68.
+
+| # | Kết quả (raw, C1+C2; NFD − X theo 3 sampling seed) | Kết luận |
+|---|---|---|
+| T1 | TS0: glyph 0,535 vs nfd 0,674, +0,149 / +0,132 / +0,136; TS1: 0,512 vs 0,701, +0,215 / +0,205 / +0,146; mọi CI > 0. EMA +0,17..+0,20. C3 TS0 +0,45 | ✅ |
+| T2 | VATr++ 0,083: +0,593 / +0,613 / +0,570, mọi CI > 0 | ✅ |
+| T3 | TS0: 0,662 vs 0,783, +0,113 / +0,103 / +0,146; TS1: 0,614 vs 0,767, +0,151 / +0,155 / +0,154; mọi CI > 0. EMA +0,08..+0,15 | ✅ |
+| T4 | độ đúng ký tự giữ lại (test thật): nfd 0,485, font 0,008 (+0,48), glyph 0,468, nfda2d 0,506, vatr 0,080, char 0,028, none 0, oracle 0,751; control CER 0,093–0,107 | ✅ |
+| T5 | char `pair_ok` 0,002 | ✅ |
+
+Mô tả: nfd_sum → nfd +0,079 / +0,053 / +0,043 (2 CI chứa 0); align2d +0,063 / +0,056 / +0,066 (1 CI chứa 0) → chỉ là xu hướng.
 
 ## 6. Kế hoạch thực nghiệm theo ưu tiên
 

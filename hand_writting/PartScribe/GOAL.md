@@ -52,7 +52,7 @@ Rank B: RQ1 + RQ2 + RQ4 + một thí nghiệm RQ5. Rank A/A*: đầu tư thêm R
 - [ ] 3.1 Downstream OCR augmentation (P1)
 - [ ] 3.2 Báo cáo inference efficiency (P1)
 - [~] 3.3 Nhiều training seed cho so sánh lõi (P1) — 2 seed nfd/glyph xong: nfd − glyph +0,162 raw (gộp 6), mọi seed dương
-- [ ] 3.4 Chốt cấu hình, mở sealed test set một lần (P0) — người dùng đồng ý 28/11; khai báo §5.11; chạy sau v2 seed 2
+- [x] 3.4 Chốt cấu hình, mở sealed test set một lần (P0) — mở 28/11 14:19–16:43 UTC; T1–T5 đều đạt (plan_01 §5.11)
 
 **Phase 4 — Stronger methodological contribution (P2)** — cổng 2.1 ra G1 (26/11): **tùy chọn**, để nâng rank
 - [~] 4.1 Component-level 2D spatial alignment — pilot chữ thường: **P0** (+0,03 seed 0; TB 3 seed +0,047, không ổn định); placement diễn giải được. Còn: thử chữ hoa (PNL)
