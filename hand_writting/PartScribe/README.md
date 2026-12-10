@@ -5,6 +5,7 @@ Sinh chữ viết tay có style, với nội dung biểu diễn bằng **thành 
 - Thiết kế: [docs/261118_plan_03](docs/261118_plan_03_Kien_truc_moi_bieu_dien_thanh_phan_va_tron_style.md).
 - Tổng quan tài liệu và protocol giữ lại: [docs/261118_report_04](docs/261118_report_04_Tong_quan_tai_lieu_va_protocol_giu_lai_to_hop.md).
 - Protocol v1: [docs/holdout_protocol_v1.json](docs/holdout_protocol_v1.json). File được khóa bằng SHA-256 trong `partscribe/holdout.py`.
+- **PartScribe v2 (từ 26/11):** mục tiêu [GOAL.md](GOAL.md), trạng thái [HANDOFF.md](HANDOFF.md), bài học [lessons.md](lessons.md); plan C3 + kế hoạch thực nghiệm [docs/261126_plan_01](docs/261126_plan_01_PartScribe_v2_C3_va_ke_hoach_thuc_nghiem.md); audit Phase 1 [docs/261126_report_02](docs/261126_report_02_Phase1_audit_tinh_hop_le.md).
 - **Report tổng hợp đợt thực nghiệm tiếng Việt (18–22/11):** [docs/261122_report_01](docs/261122_report_01_Tong_hop_thuc_nghiem_PartScribe_tieng_Viet.md). **Bản chốt hiện tại: nfd v3 350k** ([docs/final_v3_350k.json](docs/final_v3_350k.json)); mục "Bản chốt: VN v2, 300k" bên dưới là bản trước.
 
 ## Kiến trúc và vị trí trong code
@@ -22,7 +23,7 @@ noise ────────────────────────�
 | Content table | `partscribe/content.py::build_content_table` | Token của mỗi ký tự trong 32 font train tham chiếu. Train chọn ngẫu nhiên font tham chiếu; sample dùng font 0 |
 | [B] Context encoder | `partscribe/content.py::ContentEncoder` | `parts`: một token cho mỗi slot hợp lệ (mã dùng chung giữa các ký tự). `char`: baseline, một embedding cho mỗi ký tự |
 | Width head | `partscribe/content.py::WidthHead` | Độ rộng từng ký tự theo `g`. Khi train, tỉ lệ được co để tổng bằng độ rộng thật. Loss chỉ đặt trên tổng độ rộng |
-| [C] Style | `partscribe/style.py` | `M` = patch của 8 ảnh support (stride 8). `g` = 4 query gộp từ `M`. Có SupCon theo writer và gradient reversal chống mang nội dung |
+| [C] Style | `partscribe/style.py` | `M` = patch của 15 ảnh support (stride 8). `g` = 4 query gộp từ `M`. Có SupCon theo writer và gradient reversal chống mang nội dung |
 | [D] DiT | `partscribe/dit.py` | AdaLN-zero (t + g), cross-attention tới nội dung có bias Gaussian quanh tâm ký tự, cross-attention tới `M`. Mọi cổng khởi tạo bằng 0, null token cho CFG |
 | [E] VAE | `partscribe/vae.py` | f=4, 4 kênh. Loss L1 + Sobel + PatchGAN. `latent_scale` đo sau khi train |
 | Flow | `partscribe/flow.py` | Rectified flow, t logit-normal, Euler. CFG tách riêng cho nội dung và style |
@@ -32,7 +33,7 @@ noise ────────────────────────�
 
 1. **Không có nhãn độ rộng từng ký tự.** Bias căn chỉnh `-½((x − tâm)/σ)²` khả vi theo độ rộng, nên loss khử nhiễu dạy được tỉ lệ rộng giữa các ký tự. Test `test_layout_gradient_reaches_widths` kiểm tra điều này.
 2. **Độ cao ảnh:** IAM 64 px, cắt lại từ ảnh dòng gốc. Tiếng Việt **32 px**, vì HDF5 của VATr-pp chỉ lưu 32 px; upsample không thêm thông tin. Muốn có 64 px cho tiếng Việt thì phải render lại từ InkML của VNOnDB, việc này chưa làm.
-3. **HAT2023 không được dùng.** HAT không có writer, nên không làm được style hay SupCon. VATr++ dùng HAT làm prompt cho OCR giám sát; PartScribe không có OCR giám sát.
+3. **HAT2023 chỉ dùng làm đích nội dung (từ v2).** HAT không có writer, nên với ảnh HAT luôn bỏ style, không tính SupCon/anti-content (`--content-only-per-batch 16`). Ảnh HAT chứa ký tự giữ lại ở cả dạng hoa lẫn thường bị loại. PartScribe không có OCR giám sát.
 
 ## Chạy
 

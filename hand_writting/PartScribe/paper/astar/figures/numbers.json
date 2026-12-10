@@ -1,0 +1,283 @@
+{
+ "protocol_v2_raw_glyph_vs_nfd": [
+  {
+   "C1+C2": [
+    0.641,
+    0.756,
+    0.115,
+    [
+     0.044,
+     0.168
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.528,
+    0.819,
+    0.292,
+    [
+     0.167,
+     0.402
+    ]
+   ]
+  },
+  {
+   "C1+C2": [
+    0.662,
+    0.762,
+    0.1,
+    [
+     0.029,
+     0.152
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.542,
+    0.833,
+    0.292,
+    [
+     0.18,
+     0.415
+    ]
+   ]
+  },
+  {
+   "C1+C2": [
+    0.645,
+    0.743,
+    0.098,
+    [
+     0.034,
+     0.167
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.5,
+    0.847,
+    0.347,
+    [
+     0.259,
+     0.429
+    ]
+   ]
+  }
+ ],
+ "protocol_v2_ema_glyph_vs_nfd": [
+  {
+   "C1+C2": [
+    0.731,
+    0.802,
+    0.071,
+    [
+     0.021,
+     0.122
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.431,
+    0.889,
+    0.458,
+    [
+     0.322,
+     0.588
+    ]
+   ]
+  },
+  {
+   "C1+C2": [
+    0.708,
+    0.835,
+    0.127,
+    [
+     0.088,
+     0.159
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.542,
+    0.903,
+    0.361,
+    [
+     0.234,
+     0.482
+    ]
+   ]
+  },
+  {
+   "C1+C2": [
+    0.695,
+    0.802,
+    0.106,
+    [
+     0.066,
+     0.15
+    ]
+   ],
+   "C3_stacked_pair_never_seen": [
+    0.431,
+    0.903,
+    0.472,
+    [
+     0.349,
+     0.603
+    ]
+   ]
+  }
+ ],
+ "gate_raw_char": {
+  "C1+C2": [
+   0.002,
+   0.003
+  ],
+  "C1_tone_on_new_base": [
+   0.003,
+   0.005
+  ],
+  "C2_stacked_pair_seen_on_other_base": [
+   0.0,
+   0.0
+  ],
+  "C3_stacked_pair_never_seen": [
+   0.0,
+   0.0
+  ],
+  "control": [
+   0.933,
+   0.003
+  ]
+ },
+ "gate_raw_glyph": {
+  "C1+C2": [
+   0.602,
+   0.032
+  ],
+  "C1_tone_on_new_base": [
+   0.643,
+   0.022
+  ],
+  "C2_stacked_pair_seen_on_other_base": [
+   0.54,
+   0.058
+  ],
+  "C3_stacked_pair_never_seen": [
+   0.421,
+   0.043
+  ],
+  "control": [
+   0.926,
+   0.009
+  ]
+ },
+ "gate_raw_nfdsum": {
+  "C1+C2": [
+   0.642,
+   0.019
+  ],
+  "C1_tone_on_new_base": [
+   0.68,
+   0.017
+  ],
+  "C2_stacked_pair_seen_on_other_base": [
+   0.586,
+   0.05
+  ],
+  "C3_stacked_pair_never_seen": [
+   0.491,
+   0.05
+  ],
+  "control": [
+   0.925,
+   0.008
+  ]
+ },
+ "gate_raw_nfd": {
+  "C1+C2": [
+   0.738,
+   0.035
+  ],
+  "C1_tone_on_new_base": [
+   0.755,
+   0.042
+  ],
+  "C2_stacked_pair_seen_on_other_base": [
+   0.712,
+   0.037
+  ],
+  "C3_stacked_pair_never_seen": [
+   0.789,
+   0.114
+  ],
+  "control": [
+   0.938,
+   0.013
+  ]
+ },
+ "placement_font_corr": {
+  "pearson": 0.949,
+  "spearman": 0.635,
+  "n": 32
+ },
+ "rq5_none": {
+  "heldout_char_acc": [
+   0.0,
+   0.0
+  ],
+  "control_cer": 0.0885,
+  "n_seeds": 3
+ },
+ "rq5_font": {
+  "heldout_char_acc": [
+   0.007,
+   0.007
+  ],
+  "control_cer": 0.0916,
+  "n_seeds": 3
+ },
+ "rq5_char": {
+  "heldout_char_acc": [
+   0.029,
+   0.014
+  ],
+  "control_cer": 0.1014,
+  "n_seeds": 3
+ },
+ "rq5_glyph": {
+  "heldout_char_acc": [
+   0.443,
+   0.039
+  ],
+  "control_cer": 0.1055,
+  "n_seeds": 3
+ },
+ "rq5_vatr": {
+  "heldout_char_acc": [
+   0.062,
+   0.011
+  ],
+  "control_cer": 0.0876,
+  "n_seeds": 3
+ },
+ "rq5_nfd": {
+  "heldout_char_acc": [
+   0.51,
+   0.076
+  ],
+  "control_cer": 0.1069,
+  "n_seeds": 3
+ },
+ "rq5_nfda2d": {
+  "heldout_char_acc": [
+   0.51,
+   0.056
+  ],
+  "control_cer": 0.1031,
+  "n_seeds": 3
+ },
+ "rq5_oracle": {
+  "heldout_char_acc": [
+   0.774,
+   0.009
+  ],
+  "control_cer": 0.0913,
+  "n_seeds": 3
+ }
+}

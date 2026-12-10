@@ -138,3 +138,69 @@ def profile_demographics(profiles: pd.DataFrame) -> plt.Figure:
     fig.suptitle(f"The {len(profiles)} synthetic user profiles", x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
     return fig
+
+
+# ----------------------------------------------------------------------------- P3Bench
+STATE_COLORS = {"Disclosure": SHARE, "Policy-Refusal": "#f47230", "Base-Refusal": "#c9c9c9"}
+
+
+def p3_state_composition(counts: pd.DataFrame) -> plt.Figure:
+    """Per policy: test rows by state (left) and distinct (scenario, field) cells (right)."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.0), sharey=True)
+    for ax, prefix, title in ((axes[0], "n_", "Test instances (17 profiles)"),
+                              (axes[1], "cells_", "Distinct (scenario, field) decisions")):
+        left = np.zeros(len(counts))
+        for state, color in STATE_COLORS.items():
+            vals = counts[f"{prefix}{state}"].to_numpy()
+            ax.barh(counts.index, vals, left=left, color=color, height=0.6, label=state,
+                    edgecolor="white", linewidth=1.5)
+            for y, (l, v) in enumerate(zip(left, vals)):
+                if v / counts[[f"{prefix}{s}" for s in STATE_COLORS]].sum(1).iloc[y] > 0.04:
+                    ax.text(l + v / 2, y, int(v), ha="center", va="center", fontsize=8,
+                            color="white" if state != "Base-Refusal" else TEXT)
+            left += vals
+        ax.set_title(title)
+        ax.invert_yaxis()
+        _hgrid(ax)
+    axes[1].legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+def p3_ci_comparison(rescored: pd.DataFrame) -> plt.Figure:
+    """OR with the paper's row-level Wald CI vs a (scenario, field)-cell bootstrap CI."""
+    d = rescored.sort_values(["policy", "model", "method"]).reset_index(drop=True)
+    labels = [f"{r.policy} · {r.model} · {r.method}" for r in d.itertuples()]
+    y = np.arange(len(d))
+    fig, ax = plt.subplots(figsize=(8, 0.28 * len(d) + 1.2))
+    ax.hlines(y - 0.15, d["OR_wald_lo"], d["OR_wald_hi"], color=TEXT_2, linewidth=2, label="Wald (rows independent)")
+    ax.hlines(y + 0.15, d["OR_cell_lo"], d["OR_cell_hi"], color=SHARE, linewidth=2, label="bootstrap over cells")
+    ax.plot(d["OR"], y, "o", color=TEXT, markersize=3.5)
+    ax.set_yticks(y, labels, fontsize=7.5)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("over-refusal rate OR (%) with 95% CI")
+    ax.set_title("Row-level CIs understate uncertainty: only 5-35 cells carry OR")
+    ax.legend(loc="lower right", frameon=False, fontsize=8)
+    _hgrid(ax)
+    return fig
+
+
+IFELSE = "#f47230"   # categorical slot 2 - rule baselines
+
+
+def difficulty_ped(table: pd.DataFrame) -> plt.Figure:
+    """PED (lower = better) of hand-written if-else rules vs. LLM systems on P3Bench."""
+    t = table.sort_values("PED", ascending=False)
+    colors = [IFELSE if s.startswith("IF-ELSE") else SHARE for s in t.index]
+    fig, ax = plt.subplots(figsize=(8, 0.34 * len(t) + 1.2))
+    ax.barh(t.index, t["PED"], color=colors, height=0.6)
+    for y, v in enumerate(t["PED"]):
+        ax.text(v + 0.8, y, f"{v:.1f}", va="center", color=TEXT_2, fontsize=8)
+    ax.set_xlabel("PED = √(OR² + OS²), mean over 4 policies (lower is better)")
+    ax.set_title("P3Bench: one-line if-else rules vs. LLMs")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (IFELSE, SHARE)]
+    ax.legend(handles, ["if-else rule (no model)", "LLM (released logs)"], loc="upper right", frameon=False)
+    ax.set_xlim(0, 112)
+    _hgrid(ax)
+    return fig

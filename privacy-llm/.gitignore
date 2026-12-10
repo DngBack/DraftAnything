@@ -3,3 +3,31 @@ data/raw/*.json
 !data/raw/MANIFEST.json
 data/raw/*.part
 __pycache__/
+
+# Third-party code/logs for audits (re-cloneable, see README)
+external/
+
+# Local environments and model run outputs (large; summaries are re-generated)
+.venv/
+runs/**/outputs.jsonl
+runs/**/parses.jsonl
+runs/**/dry_run_prompts.txt
+
+# LatentVault: DDXPlus raw files (re-downloadable from figshare 20043374, see data/raw/ddxplus/SHA256SUMS)
+data/raw/ddxplus/*
+!data/raw/ddxplus/SHA256SUMS
+# old-stack env for running PrivacyRestore code (python 3.9, transformers 4.36)
+.venv-pr/
+# LatentVault generated data (re-buildable with a seed, see scripts/lv_build_*.py); keep manifests
+data/latent/**/*.jsonl
+# MedQA-USMLE 4 options (HF GBaker/MedQA-USMLE-4-options, revision in data/raw/medqa/REVISION)
+data/raw/medqa/*.jsonl
+# LaTeX build artifacts
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.out
+paper/**/main.pdf
+# MedMCQA (HF openlifescienceai/medmcqa, revision in data/raw/medmcqa/REVISION)
+data/raw/medmcqa/*.parquet

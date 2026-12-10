@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "AccessControl": {
+      "additionalProperties": false,
+      "description": "Phép chiếu quyền, chép xuống MỌI object ở mọi tầng. Làn quyền chỉ sửa khối này.",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "principals": {
+          "description": "Chủ thể được xem, có không gian tên: u:<id>, unit:<id>, role:<id>. Rỗng = không ai xem được.",
+          "examples": [
+            [
+              "unit:vp",
+              "role:lanh_dao"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Principals",
+          "type": "array"
+        },
+        "acl_version": {
+          "description": "Tăng dần theo nguồn; dùng phát hiện bản quyền cũ.",
+          "minimum": 0,
+          "title": "Acl Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "classification",
+        "principals",
+        "acl_version"
+      ],
+      "title": "AccessControl",
+      "type": "object"
+    },
+    "Classification": {
+      "description": "Nhãn phân loại. Không có giá trị mặc định: thiếu nhãn là lỗi (fail closed).",
+      "enum": [
+        "public",
+        "internal",
+        "restricted",
+        "forbidden"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "Lineage": {
+      "additionalProperties": false,
+      "description": "Phả hệ: object này được sinh từ đâu, bằng công cụ phiên bản nào.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "content_sha256": {
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Công cụ sinh ra object, ví dụ docling, chunker-structural, bge-m3.",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "title": "Producer Version",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID lần chạy pipeline (OpenLineage run).",
+          "title": "Run Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "version",
+        "content_sha256",
+        "producer",
+        "producer_version",
+        "created_at"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "active",
+        "tombstoned"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "description": "stable_id('ch', parse_id, chunker, chunker_version, ordinal)",
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "parse_id": {
+      "title": "Parse Id",
+      "type": "string"
+    },
+    "ordinal": {
+      "description": "Thứ tự chunk trong văn bản.",
+      "minimum": 0,
+      "title": "Ordinal",
+      "type": "integer"
+    },
+    "element_ids": {
+      "description": "Chunk ghép từ các element nào (phả hệ về tầng Raw).",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Element Ids",
+      "type": "array"
+    },
+    "parent_chunk_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Chunk cha (mô hình parent-child như Dify).",
+      "title": "Parent Chunk Id"
+    },
+    "section_path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Section Path",
+      "type": "array"
+    },
+    "page_span": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Page Span",
+      "type": "array"
+    },
+    "text": {
+      "description": "Văn bản NFC, dùng để hiển thị và đưa LLM.",
+      "title": "Text",
+      "type": "string"
+    },
+    "text_vi_seg": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Đã tách từ tiếng Việt (an_toàn ...), dùng cho BM25.",
+      "title": "Text Vi Seg"
+    },
+    "context_header": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Tiền tố ngữ cảnh khi embed: số hiệu + trích yếu + mục.",
+      "title": "Context Header"
+    },
+    "token_count": {
+      "minimum": 0,
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "access": {
+      "$ref": "#/$defs/AccessControl",
+      "description": "Kế thừa nguyên từ CanonicalRecord."
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "active"
+    },
+    "lineage": {
+      "$ref": "#/$defs/Lineage"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "version",
+    "parse_id",
+    "ordinal",
+    "element_ids",
+    "page_span",
+    "text",
+    "token_count",
+    "access",
+    "lineage"
+  ],
+  "title": "Chunk",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Chunk:0.1.0"
+}

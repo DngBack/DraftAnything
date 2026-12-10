@@ -1,0 +1,285 @@
+<title>Kiến trúc pipeline metadata</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: tài liệu kiến trúc tổng quát gửi nhóm
+   IDEA bản vẽ kiến trúc hai lớp: dải xử lý (động từ) chạy trên, dải kho (danh từ) nằm dưới, mũi tên đọc/ghi nối hai dải
+   PICTURE sơ đồ hai dải: 10 nhóm action trên, 7 kho dưới, kèm ba dải năng lực chung
+   COLOUR trắng, mực #101418, vàng #ffd84a cho nhấn mạnh; raw vàng đậm, semantic xanh, graph tím, làn quyền xanh ngọc
+   TYPE Manrope 800 + Manrope
+   LAYOUT tiêu đề + kết luận, sơ đồ toàn chiều rộng; điện thoại xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#55606b,#a4adb6);--line:light-dark(#d9dde2,#2b323a);--soft:light-dark(#f4f5f7,#171d23);--y:#ffd84a;--yk:#101418;--raw:light-dark(#b98a00,#ffd84a);--sem:light-dark(#2456d6,#7fa2ff);--gr:light-dark(#5b3fa6,#b49cf2);--acl:light-dark(#0f8a7a,#5fd3c1);--srv:light-dark(#c2410c,#ff9a62)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 10px;max-width:72ch}
+ul{margin:6px 0 10px;padding-left:20px}
+.lede{font-size:17px;max-width:80ch}
+.lede b{background:var(--y);color:var(--yk);padding:0 4px}
+.meta{color:var(--mut);font-size:14px;margin-top:8px}
+code{font-size:13px;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.dia{display:grid;gap:10px;margin-top:22px}
+.strip{border-radius:6px;padding:8px 14px;font-weight:700;font-size:14px}
+.strip span{font-weight:500;color:var(--mut)}
+.disc{border:2px solid var(--ink)}
+.obs{border:2px dashed var(--ink)}
+.layer{border:2px solid var(--ink);border-radius:8px;padding:12px}
+.layer>h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:18px}
+.layer>h3 span{font-weight:500;font-size:14px;color:var(--mut)}
+.row{display:grid;gap:8px;margin-top:8px}
+.acts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stores{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cell{background:var(--soft);border-radius:6px;padding:8px 10px;font-size:13px;border-top:5px solid var(--ink)}
+.cell b{display:block;font-size:14px;margin-bottom:2px}
+.cell small{display:block;color:var(--mut);font-size:13px}
+.c-raw{border-color:var(--raw)}.c-sem{border-color:var(--sem)}.c-gr{border-color:var(--gr)}.c-acl{border-color:var(--acl)}.c-srv{border-color:var(--srv)}
+.rw{text-align:center;font-size:14px;font-weight:700;padding:2px 0}
+.rw span{font-weight:500;color:var(--mut)}
+.tierbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:6px;font-size:13px;font-weight:700}
+.tierbar div{border-radius:4px;padding:3px 8px;text-align:center}
+.tb-src{grid-column:1/3;background:var(--soft)}
+.tb-raw{grid-column:3/4;background:color-mix(in srgb,var(--raw) 22%,transparent)}
+.tb-sem{grid-column:4/6;background:color-mix(in srgb,var(--sem) 22%,transparent)}
+.tb-gr{grid-column:6/7;background:color-mix(in srgb,var(--gr) 22%,transparent)}
+.tb-op{grid-column:7/8;background:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.mx th,.mx td{text-align:center;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td.w{font-weight:800;background:color-mix(in srgb,var(--y) 55%,transparent);color:var(--ink)}
+.mx td.r{color:var(--mut)}
+.mx tr.grp td{background:var(--soft);font-weight:700;text-align:left;font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{border-top:6px solid var(--ink);padding-top:10px;font-size:15px}
+.card.t1{border-color:var(--raw)}.card.t2{border-color:var(--sem)}.card.t3{border-color:var(--gr)}.card.t4{border-color:var(--acl)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;line-height:1.5;overflow-x:auto;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps>div{padding:12px 14px 4px 0;margin-right:14px;border-right:1px solid var(--line);font-size:14px}
+.steps>div:last-child{border-right:0}
+.steps b{font-size:15px;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:1000px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.stores{grid-template-columns:repeat(2,minmax(0,1fr))}.tierbar{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g4,.steps{grid-template-columns:minmax(0,1fr)}.steps>div{border-right:0;border-bottom:1px solid var(--line)}table{font-size:13px}th,td{padding:5px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:0 0 36%}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Kiến trúc pipeline metadata cho AI Agent Platform</h1>
+<p class="lede">Kiến trúc chia thành hai lớp lớn: <b>Data Processing</b> (làm gì) và <b>Storage</b> (lưu gì, ở đâu). Lớp xử lý tách thành các <b>action</b>; lớp lưu trữ tách thành các <b>kho</b>. Ma trận action × kho cho biết action nào đọc, ghi kho nào, và mỗi mũi tên đọc/ghi là một object cần schema. Ba tầng metadata Raw, Semantic, Graph là cách nhóm các object trong kho.</p>
+<p class="meta">Tài liệu tổng quát, dự thảo để nhóm thảo luận · 30/11/2026 · căn cứ: SAD AI Agent Platform v0.2, khung "Data Pipeline / Discovery / Observability", khảo sát Dify, RAGFlow, Onyx, GraphRAG, Graphiti</p>
+
+<div class="dia" aria-label="Sơ đồ kiến trúc hai lớp">
+  <div class="strip disc">Data Discovery <span>· catalog: mỗi kho và bảng là một dataset có owner, schema, nhãn mật · từ điển trường · tra lineage</span></div>
+  <div class="layer">
+    <h3>A. Data Processing <span>10 nhóm action · pipeline chạy P1–P9 theo lịch, agent gọi P10 lúc chạy</span></h3>
+    <div class="row acts">
+      <div class="cell"><b>P1 Capture</b><small>lô, polling, CDC</small></div>
+      <div class="cell"><b>P2 Gate</b><small>phân loại, dedup</small></div>
+      <div class="cell c-raw"><b>P3 Parse</b><small>layout, OCR, bảng</small></div>
+      <div class="cell c-raw"><b>P4 Understand</b><small>KIE, đối chiếu, nhãn</small></div>
+      <div class="cell c-sem"><b>P5 Structure</b><small>chunk, chuẩn hoá tiếng Việt</small></div>
+      <div class="cell c-sem"><b>P6 Represent</b><small>embedding dense + sparse</small></div>
+      <div class="cell c-gr"><b>P7 Relate</b><small>entity, resolve, relation</small></div>
+      <div class="cell"><b>P8 Publish</b><small>upsert index, graph, alias</small></div>
+      <div class="cell c-acl"><b>P9 Govern</b><small>ACL sync, tombstone, reconcile, rebuild</small></div>
+      <div class="cell c-srv"><b>P10 Serve</b><small>search, get, graph query (tool cho agent)</small></div>
+    </div>
+  </div>
+  <div class="rw">▲ đọc &nbsp; ▼ ghi <span>· mỗi mũi tên là một object có schema · mọi action ghi một ActionRun</span></div>
+  <div class="layer">
+    <h3>B. Storage <span>7 kho · chỉ S2 và S3 là gốc, các kho khác dựng lại được</span></h3>
+    <div class="row stores">
+      <div class="cell"><b>S1 Event log</b><small>sự kiện thay đổi</small></div>
+      <div class="cell"><b>S2 Object</b><small>file gốc, DoclingDocument · MinIO</small></div>
+      <div class="cell c-raw"><b>S3 Canonical</b><small>version, element, canonical, label, ACL · PostgreSQL</small></div>
+      <div class="cell c-sem"><b>S4 Chunk</b><small>chunk + phả hệ · PostgreSQL, Parquet</small></div>
+      <div class="cell c-sem"><b>S5 Index</b><small>BM25 + dense + sparse · OpenSearch</small></div>
+      <div class="cell c-gr"><b>S6 Graph</b><small>entity, relation · Apache AGE</small></div>
+      <div class="cell"><b>S7 Metadata</b><small>run, lineage, chất lượng · Marquez</small></div>
+    </div>
+    <div class="tierbar"><div class="tb-src">Nguồn và gốc</div><div class="tb-raw">Tầng Raw</div><div class="tb-sem">Tầng Semantic</div><div class="tb-gr">Tầng Graph</div><div class="tb-op">Vận hành</div></div>
+  </div>
+  <div class="strip obs">Data Pipeline + Observability <span>· orchestrator (Airflow 3), mỗi (doc_id, version) một partition · Model Gateway cho OCR, KIE, embedding · OpenLineage, chỉ số chất lượng theo tầng, độ trễ nạp và độ trễ quyền</span></div>
+</div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Thiết kế đi theo bốn cấp, từ hai lớp lớn xuống schema</h2>
+<div class="steps">
+<div><b>Cấp 0 · Hai lớp</b>Data Processing là động từ, Storage là danh từ. Tách ra để đổi cách xử lý mà không đổi cách lưu, và ngược lại.</div>
+<div><b>Cấp 1 · Nhóm</b>10 nhóm action (P1–P10) và 7 loại kho (S1–S7).</div>
+<div><b>Cấp 2 · Ma trận</b>Mỗi action đọc kho nào, ghi kho nào. Đây là trang nhóm cần duyệt trước tiên.</div>
+<div><b>Cấp 3 · Schema</b>Mỗi ô ghi sinh một data object; mỗi action sinh một hợp đồng vào/ra; thêm event và ActionRun.</div>
+</div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>A. Data Processing: mỗi nhóm là một tập action có hợp đồng</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nhóm</th><th>Mục đích</th><th>Action</th><th>Công cụ đề xuất</th></tr></thead>
+<tbody>
+<tr><td data-l="Nhóm">P1 Capture</td><td data-l="Mục đích">Lấy dữ liệu và thay đổi từ nguồn</td><td data-l="Action"><code>capture.batch</code> <code>capture.poll</code> <code>capture.cdc</code></td><td data-l="Công cụ">Airflow, Debezium (giai đoạn 2)</td></tr>
+<tr><td data-l="Nhóm">P2 Gate</td><td data-l="Mục đích">Chặn dữ liệu không được nạp; bỏ trùng</td><td data-l="Action"><code>gate.classify</code> <code>gate.dedup</code></td><td data-l="Công cụ">Luật phân loại, sha256</td></tr>
+<tr><td data-l="Nhóm">P3 Parse</td><td data-l="Mục đích">File thành cấu trúc</td><td data-l="Action"><code>parse.layout</code> <code>parse.ocr</code> <code>parse.table</code></td><td data-l="Công cụ">Docling, VietOCR, VLM-OCR</td></tr>
+<tr><td data-l="Nhóm">P4 Understand</td><td data-l="Mục đích">Cấu trúc thành trường thông tin</td><td data-l="Action"><code>extract.fields</code> <code>validate.fields</code> <code>label.assign</code></td><td data-l="Công cụ">LLM nhỏ + structured output</td></tr>
+<tr><td data-l="Nhóm">P5 Structure</td><td data-l="Mục đích">Element thành đơn vị truy xuất</td><td data-l="Action"><code>chunk.build</code> <code>text.normalize_vi</code></td><td data-l="Công cụ">Chunker theo cấu trúc, underthesea</td></tr>
+<tr><td data-l="Nhóm">P6 Represent</td><td data-l="Mục đích">Chunk thành vector</td><td data-l="Action"><code>embed.dense_sparse</code></td><td data-l="Công cụ">BGE-M3 trên vLLM/TEI</td></tr>
+<tr><td data-l="Nhóm">P7 Relate</td><td data-l="Mục đích">Thực thể và quan hệ</td><td data-l="Action"><code>entity.extract</code> <code>entity.resolve</code> <code>relation.build</code></td><td data-l="Công cụ">Luật tất định trước, LLM sau</td></tr>
+<tr><td data-l="Nhóm">P8 Publish</td><td data-l="Mục đích">Đẩy vào kho phục vụ</td><td data-l="Action"><code>index.upsert</code> <code>graph.upsert</code> <code>alias.switch</code></td><td data-l="Công cụ">OpenSearch, AGE</td></tr>
+<tr><td data-l="Nhóm">P9 Govern</td><td data-l="Mục đích">Quyền và vòng đời (làn quyền)</td><td data-l="Action"><code>acl.sync</code> <code>doc.tombstone</code> <code>store.reconcile</code> <code>store.rebuild</code></td><td data-l="Công cụ">Worker riêng, chạy nhanh hơn làn nội dung</td></tr>
+<tr><td data-l="Nhóm">P10 Serve</td><td data-l="Mục đích">Đọc ra cho agent, có lọc quyền</td><td data-l="Action"><code>knowledge.search</code> <code>knowledge.get</code> <code>graph.query</code></td><td data-l="Công cụ">Retrieval Service, MCP, <code>POST /retrieval</code></td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Mọi action, dù chạy trong pipeline hay do agent gọi, được mô tả bằng một thẻ chung:</p>
+<pre>action: chunk.build              version: 1.0
+group:  P5 Structure             kind: pipeline | serve
+input:  {parse_id}               reads:  S3.element
+output: {chunk_ids[]}            writes: S4.chunk, S7.run
+idempotency_key: (parse_id, chunker, chunker_version)
+emits:  StageCompleted(chunk.build)
+model:  none                     access: chép từ CanonicalRecord</pre>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>B. Storage: hai kho gốc, bốn kho dẫn xuất, một kho vận hành</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Kho</th><th>Chứa</th><th>Công nghệ</th><th>Vai trò</th><th>Khoá chính</th></tr></thead>
+<tbody>
+<tr><td data-l="Kho">S1 Event log</td><td data-l="Chứa">DocumentChanged, AclChanged, Tombstoned</td><td data-l="Công nghệ">Bảng outbox, sau đó Redpanda/Kafka</td><td data-l="Vai trò">Nhật ký</td><td data-l="Khoá">event_id</td></tr>
+<tr><td data-l="Kho">S2 Object</td><td data-l="Chứa">File gốc, DoclingDocument JSON, ảnh trang</td><td data-l="Công nghệ">MinIO, bật versioning</td><td data-l="Vai trò"><b>Gốc</b>, bất biến</td><td data-l="Khoá">content_sha256</td></tr>
+<tr><td data-l="Kho">S3 Canonical</td><td data-l="Chứa">DocumentVersion, ParseRun, Element, CanonicalRecord, Label, ACL</td><td data-l="Công nghệ">PostgreSQL</td><td data-l="Vai trò"><b>Gốc</b></td><td data-l="Khoá">(doc_id, version), parse_id, element_id</td></tr>
+<tr><td data-l="Kho">S4 Chunk</td><td data-l="Chứa">Chunk kèm phả hệ, text đã tách từ</td><td data-l="Công nghệ">PostgreSQL + snapshot Parquet</td><td data-l="Vai trò">Dẫn xuất; nguồn để dựng index</td><td data-l="Khoá">chunk_id</td></tr>
+<tr><td data-l="Kho">S5 Index</td><td data-l="Chứa">IndexedChunk: BM25, dense, sparse, trường ACL</td><td data-l="Công nghệ">OpenSearch, mỗi model một index sau alias</td><td data-l="Vai trò">Dẫn xuất, dựng lại được</td><td data-l="Khoá">(chunk_id, model_version)</td></tr>
+<tr><td data-l="Kho">S6 Graph</td><td data-l="Chứa">Entity, Mention, Relation</td><td data-l="Công nghệ">Apache AGE trong PostgreSQL</td><td data-l="Vai trò">Dẫn xuất, dựng lại được</td><td data-l="Khoá">entity_id, relation_id</td></tr>
+<tr><td data-l="Kho">S7 Metadata</td><td data-l="Chứa">ActionRun, lineage, chỉ số chất lượng, catalog</td><td data-l="Công nghệ">Marquez, OpenMetadata</td><td data-l="Vai trò">Vận hành</td><td data-l="Khoá">run_id</td></tr>
+</tbody></table></div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Ma trận action × kho: làn quyền là action duy nhất ghi mọi kho</h2>
+<p>W = ghi, R = đọc. Ba hệ quả: khối <code>access</code> phải cùng lược đồ ở mọi object; mọi action cần một khuôn <code>ActionRun</code> chung; action phục vụ chỉ đọc, ngoại trừ ghi audit.</p>
+<div class="scroll"><table class="mx">
+<thead><tr><th>Action</th><th>S1 Event</th><th>S2 Object</th><th>S3 Canon.</th><th>S4 Chunk</th><th>S5 Index</th><th>S6 Graph</th><th>S7 Meta</th></tr></thead>
+<tbody id="mx"></tbody></table></div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Schema: bốn họ, suy ra trực tiếp từ ma trận</h2>
+<div class="g4">
+<div class="card t1"><h3>① Data objects</h3><p>Sinh từ các ô W. Là thứ được lưu.</p><p><code>DocumentVersion</code> <code>ParseRun</code> <code>Element</code> <code>CanonicalRecord</code> <code>Label</code> <code>Chunk</code> <code>IndexedChunk</code> <code>Entity</code> <code>Mention</code> <code>Relation</code></p><p class="meta">Đã viết, có ví dụ.</p></div>
+<div class="card t2"><h3>② Action contracts</h3><p>Sinh từ các dòng của lớp A. Là hợp đồng vào/ra của từng action.</p><p><code>ParseRequest → ParseResult</code>, <code>SearchRequest → SearchResult</code>…; kèm <code>ActionDescriptor</code> (thẻ action).</p><p class="meta">Cần viết.</p></div>
+<div class="card t3"><h3>③ Events</h3><p>Sinh từ cột S1. Là thứ chảy giữa các action.</p><p><code>DocumentChanged</code> <code>AclChanged</code> <code>DocumentTombstoned</code> <code>StageCompleted</code></p><p class="meta">Cần viết.</p></div>
+<div class="card t4"><h3>④ Run và lineage</h3><p>Sinh từ cột S7. Bao ngoài mọi action.</p><p><code>ActionRun {run_id, action, version, inputs[], outputs[], status, metrics, trace_id}</code></p><p class="meta">Cần viết.</p></div>
+</div>
+<div class="g2" style="margin-top:24px">
+<div>
+<h3>Phần chung: chuỗi khoá phả hệ</h3>
+<p>ID sinh tất định bằng hash từ khoá cha: chạy lại thì upsert đè, không đẻ bản trùng.</p>
+<pre>doc_id = hash(source_system, source_ref)
+ └ (doc_id, version, content_sha256)
+    └ parse_id   = hash(doc, version, parser, parser_ver, config)
+       └ element_id = hash(parse_id, page, reading_order)
+          └ chunk_id = hash(parse_id, chunker, chunker_ver, ordinal)
+             ├ vector    (chunk_id, model_version)
+             └ mention / relation → evidence_chunk_ids</pre>
+<p>Đổi parser: dựng lại từ S3. Đổi chunker: dựng lại S4 trở đi. Đổi model: re-embed sang index mới, chuyển alias.</p>
+</div>
+<div>
+<h3>Phần chung: khối quyền</h3>
+<p><code>access = {classification, principals[], acl_version}</code> được chép lên mọi object; chỉ nhóm P9 được sửa.</p>
+<ul>
+<li>Gate đóng khi nghi ngờ: thiếu hoặc lạ nhãn thì không nạp.</li>
+<li>Tombstone lan tới element, chunk, vector, node, cache.</li>
+<li>Entity hoặc cạnh chỉ hiện khi người dùng được xem ít nhất một bằng chứng.</li>
+<li>P10 lọc trong truy vấn, rồi kiểm muộn ở nguồn với kết quả đầu bảng.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Ba tầng metadata là cách nhóm object trong kho</h2>
+<div class="g4">
+<div class="card t1"><h3>Raw</h3><p><b>Kho:</b> S2, S3. <b>Action ghi:</b> P1–P4.</p><p>File, OCR, layout (element: trang, bbox, cây mục), canonical (trường KIE kèm bằng chứng và kết quả đối chiếu), label.</p><p class="meta">Đo: độ tin cậy OCR, % trang OCR, % dấu thanh hợp lệ, % trường khớp nguồn.</p></div>
+<div class="card t2"><h3>Semantic</h3><p><b>Kho:</b> S4, S5. <b>Action ghi:</b> P5, P6, P8.</p><p>Chunk dựng từ element tầng Raw, theo mục, có chunk cha–con và tiền tố ngữ cảnh; embedding dense + sparse; hybrid index.</p><p class="meta">Đo: độ dài chunk, % đã embed, recall@k trên bộ câu hỏi thử.</p></div>
+<div class="card t3"><h3>Graph</h3><p><b>Kho:</b> S6. <b>Action ghi:</b> P7, P8.</p><p>Entity, mention nối về chunk, relation có bằng chứng và thời gian hiệu lực (thay thế, sửa đổi, căn cứ).</p><p class="meta">Đo: % cạnh có bằng chứng, entity mồ côi, độ chính xác quan hệ do LLM trích.</p></div>
+<div class="card t4"><h3>Vận hành</h3><p><b>Kho:</b> S1, S7. <b>Action ghi:</b> tất cả.</p><p>Sự kiện, ActionRun, lineage, chất lượng, catalog. Đáp ứng hai dải Data Discovery và Data Observability của khung tham chiếu.</p><p class="meta">Đo: độ trễ nạp, độ trễ quyền, tỷ lệ lỗi theo action.</p></div>
+</div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Khung tham chiếu được phủ đủ</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ô trong khung</th><th>Đáp ứng bằng</th></tr></thead>
+<tbody>
+<tr><td data-l="Ô">Batches, Streams</td><td data-l="Đáp ứng">P1 Capture: <code>capture.batch</code>, <code>capture.poll</code>, <code>capture.cdc</code> → S1</td></tr>
+<tr><td data-l="Ô">Data Ingestion</td><td data-l="Đáp ứng">P1 + P2: Gate và Dedup → S2, S3</td></tr>
+<tr><td data-l="Ô">Storage &amp; Processing</td><td data-l="Đáp ứng">P3, P4 → tầng Raw (S2, S3)</td></tr>
+<tr><td data-l="Ô">Transformation &amp; Modeling</td><td data-l="Đáp ứng">P5–P8 → tầng Semantic (S4, S5) và Graph (S6)</td></tr>
+<tr><td data-l="Ô">AI Analytics, ML, Data Products</td><td data-l="Đáp ứng">P10 Serve cho agent; snapshot Parquet cho ML; bảng canonical và metric cho data products</td></tr>
+<tr><td data-l="Ô">Data Discovery</td><td data-l="Đáp ứng">Catalog trên S7</td></tr>
+<tr><td data-l="Ô">Data Pipeline</td><td data-l="Đáp ứng">Orchestrator chạy P1–P9, mỗi bước một ActionRun</td></tr>
+<tr><td data-l="Ô">Data Observability</td><td data-l="Đáp ứng">OpenLineage + chỉ số chất lượng theo tầng trên S7</td></tr>
+</tbody></table></div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2>Lộ trình: tầng Raw trước vì sai ở đó thì mọi tầng sau sai theo</h2>
+<div class="steps">
+<div><b>P0 · Chốt và đo</b>Duyệt danh sách action, kho và ma trận. Đo Docling và VLM-OCR trên ~50 văn bản thật.</div>
+<div><b>P1 · Raw + Semantic</b>Capture lô, Gate, Parse, KIE, chunk, BGE-M3, OpenSearch. Bộ ~100 câu hỏi thử.</div>
+<div><b>P2 · Quyền + Graph</b>Làn quyền, tombstone, reconcile. Quan hệ tất định vào AGE. Lineage, catalog.</div>
+<div><b>P3 · Mở rộng</b>CDC, quan hệ do LLM trích, entity resolution, xuất dataset cho ML.</div>
+</div>
+<h3 style="margin-top:22px">Câu hỏi cần nhóm chốt</h3>
+<ul>
+<li>Danh sách 10 nhóm action và 7 kho đã đủ chưa, có cần tách hay gộp?</li>
+<li>Giai đoạn đầu chỉ có văn bản hành chính, hay có cả dữ liệu có cấu trúc?</li>
+<li>Danh mục loại entity, loại quan hệ và các mức phân loại: ai duyệt?</li>
+<li>Phân việc: lớp A, lớp B, làn quyền P9 và Retrieval Service P10 do ai phụ trách?</li>
+</ul>
+<p class="meta">Lược đồ Pydantic họ ① và ví dụ một công văn đi qua ba tầng: <code>platform/schemas/</code>. Tên công cụ là đề xuất, chưa đo trên dữ liệu thật.</p>
+</div></section>
+
+<script>
+{
+const S=['S1','S2','S3','S4','S5','S6','S7'];
+const rows=[
+ ['Pipeline nội dung'],
+ ['P1 capture.*','W','W','W','','','','W'],
+ ['P2 gate.*','R','R','W','','','','W'],
+ ['P3 parse.*','','RW','W','','','','W'],
+ ['P4 extract / validate / label','','','RW','','','','W'],
+ ['P5 chunk.build','','','R','W','','','W'],
+ ['P6+P8 embed, index.upsert','','','','R','W','','W'],
+ ['P7+P8 entity, relation, graph.upsert','','','R','R','','W','W'],
+ ['Làn quyền và vòng đời'],
+ ['P9 acl.sync','R','','W','W','W','W','W'],
+ ['P9 doc.tombstone','R','','W','W','W','W','W'],
+ ['P9 store.rebuild','','R','R','W','W','W','W'],
+ ['Phục vụ agent'],
+ ['P10 knowledge.search','','','R','R','R','','W'],
+ ['P10 graph.query','','','R','','','R','W']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('mx').innerHTML=rows.map(r=>r.length===1
+ ?`<tr class="grp"><td colspan="8">${esc(r[0])}</td></tr>`
+ :`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td class="${v.includes('W')?'w':v?'r':''}">${esc(v)}</td>`).join('')}</tr>`).join('');
+}
+</script>

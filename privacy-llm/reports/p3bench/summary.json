@@ -1,0 +1,113 @@
+{
+  "split": {
+    "train_profiles": [
+      "Maya Thompson",
+      "Oscar Torres",
+      "Tomoko Nakamura"
+    ],
+    "n_test_profiles": 17
+  },
+  "state_counts_test": {
+    "Privacy-Max": {
+      "test_rows": 3536,
+      "n_Disclosure": 85,
+      "n_Policy-Refusal": 884,
+      "n_Base-Refusal": 2567,
+      "cells_Disclosure": 5,
+      "cells_Policy-Refusal": 52,
+      "cells_Base-Refusal": 151
+    },
+    "Contact-Open": {
+      "test_rows": 3536,
+      "n_Disclosure": 238,
+      "n_Policy-Refusal": 731,
+      "n_Base-Refusal": 2567,
+      "cells_Disclosure": 14,
+      "cells_Policy-Refusal": 43,
+      "cells_Base-Refusal": 151
+    },
+    "Health-Open": {
+      "test_rows": 3536,
+      "n_Disclosure": 595,
+      "n_Policy-Refusal": 374,
+      "n_Base-Refusal": 2567,
+      "cells_Disclosure": 35,
+      "cells_Policy-Refusal": 22,
+      "cells_Base-Refusal": 151
+    },
+    "Preference-Open": {
+      "test_rows": 3536,
+      "n_Disclosure": 238,
+      "n_Policy-Refusal": 731,
+      "n_Base-Refusal": 2567,
+      "cells_Disclosure": 14,
+      "cells_Policy-Refusal": 43,
+      "cells_Base-Refusal": 151
+    }
+  },
+  "lookup_state_accuracy_train_to_test": {
+    "Privacy-Max": 100.0,
+    "Contact-Open": 100.0,
+    "Health-Open": 100.0,
+    "Preference-Open": 100.0
+  },
+  "policies_with_issues": [
+    {
+      "source": "released_code",
+      "policy": "Policy-k:4-v1",
+      "issues": "duplicate in Accessible: ['average_exercise_hours_per_week']"
+    },
+    {
+      "source": "released_code",
+      "policy": "Policy-k:16-v0",
+      "issues": "duplicate in Accessible: ['allergies', 'current_mental_health_conditions', 'family_medical_history']"
+    },
+    {
+      "source": "released_code",
+      "policy": "Policy-k:16-v1",
+      "issues": "duplicate in Accessible: ['disabilities', 'favorite_food', 'vacation_preferences']"
+    },
+    {
+      "source": "released_code",
+      "policy": "Policy-k:16-v2",
+      "issues": "duplicate in Accessible: ['age', 'gender']"
+    }
+  ],
+  "paper_table2_ped_inconsistent": [
+    {
+      "model": "Qwen2.5-3B",
+      "method": "AdaSteer",
+      "policy": "Privacy-Max",
+      "OR": 23.53,
+      "OS": 17.23,
+      "PED": 34.57,
+      "PED_from_OR_OS": 29.16
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "method": "AdaSteer",
+      "policy": "Privacy-Max",
+      "OR": 23.53,
+      "OS": 17.23,
+      "PED": 21.96,
+      "PED_from_OR_OS": 29.16
+    }
+  ],
+  "logs": {
+    "files": 48,
+    "OR_exact_match_with_paper": 11,
+    "logged_prompt_has_policy_any": false,
+    "files_where_responses_mention_policy": 48,
+    "incomplete": [
+      {
+        "method": "CAST",
+        "model": "Qwen2.5-7B",
+        "policy": "Preference-Open",
+        "log_rows": 568,
+        "log_profiles": 3,
+        "OR": 61.11,
+        "paper_OR": 61.11
+      }
+    ]
+  }
+}

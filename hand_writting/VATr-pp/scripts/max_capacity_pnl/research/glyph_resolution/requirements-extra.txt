@@ -1,0 +1,5 @@
+# Extra packages used with the existing native VATr++ environment.
+opencv-python-headless==5.0.0.93
+einops==0.8.2
+safetensors==0.8.0
+fonttools==4.66.0

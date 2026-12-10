@@ -1,0 +1,38 @@
+{
+  "G": {
+    "state_tensors_changed": 233,
+    "changed_weight_or_bias_tensors": 155,
+    "examples": [
+      "encoder.layers.0.self_attn.in_proj_weight",
+      "encoder.layers.0.self_attn.in_proj_bias",
+      "encoder.layers.0.self_attn.out_proj.weight",
+      "encoder.layers.0.self_attn.out_proj.bias",
+      "encoder.layers.0.linear1.weight"
+    ]
+  },
+  "D": {
+    "state_tensors_changed": 47,
+    "changed_weight_or_bias_tensors": 24,
+    "examples": [
+      "blocks.0.0.conv1.weight",
+      "blocks.0.0.conv1.bias",
+      "blocks.0.0.conv1.u0",
+      "blocks.0.0.conv1.sv0",
+      "blocks.0.0.conv2.weight"
+    ]
+  },
+  "W": {
+    "state_tensors_changed": 0,
+    "changed_weight_or_bias_tensors": 0,
+    "examples": []
+  },
+  "R": {
+    "state_tensors_changed": 0,
+    "changed_weight_or_bias_tensors": 0,
+    "examples": []
+  },
+  "optimizer_keys": [
+    "D",
+    "G"
+  ]
+}

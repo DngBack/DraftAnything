@@ -1,0 +1,10 @@
+{
+  "step": 250,
+  "focus_cer": 0.5,
+  "prompts": [
+    "NGUYỄN",
+    "Ễ"
+  ],
+  "overall_cer": 0.13391812865497077,
+  "warning": "Supervisor OCR proxy on genuine development writer references, not independent OCR."
+}

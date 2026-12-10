@@ -1,0 +1,297 @@
+% PartScribe, A*-target draft (27/11/2026). Build from this folder: xelatex main && xelatex main
+% New figures: python paper/astar/make_figs_astar.py (from hand_writting/PartScribe); numbers in figures/numbers.json.
+% Older figures are reused from ../preprint/figures. Every number below is on VALIDATION writers; the test splits are
+% sealed test splits opened once on 28/11/2026 (plan 01 §5.11). Red \todo{} marks items that need the authors.
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.88]
+\usepackage[margin=1.9cm,columnsep=0.75cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\graphicspath{{figures/}{../preprint/figures/}}
+\newcommand{\pairok}{\texttt{pair\_ok}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\missingcite}[1]{\textcolor{red}{[cite: #1]}}
+
+\title{\textbf{Writing Characters Never Seen:\\Compositional Content Representations for Styled Handwriting Generation}}
+\author{\todo{Authors and affiliations}}
+\date{Draft, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Styled handwriting generators treat a character as an atom, either a learned embedding or a rendered glyph image, so they cannot learn to write a character that has no training images. In scripts with stacked diacritics this is the common case: Vietnamese combines 17 base letters with modifiers and tones into 134 letters, many of which are rare or absent in handwriting corpora. We study \emph{compositional} content representations for this long tail. Under a hash-locked protocol that removes nine characters from all training data, we compare four representations on the same latent rectified-flow Diffusion Transformer: atomic embeddings, glyph images (the visual-archetype approach), summed Unicode components, and separate component tokens. Atomic models never write a held-out character; separate component tokens write them correctly in 75\% of cases against 59\% for glyph images (mean over two training and three sampling seeds; 11 of 12 paired comparisons significant), with the largest gains on stacked diacritics. A per-component placement prior, learned without position labels, recovers the vertical order of Vietnamese marks (correlation with font geometry $r=0.95$). Synthetic images of the held-out characters teach an independent recogniser to read them on real handwriting (0\% $\rightarrow$ 51\%, two thirds of an oracle trained on real images), whereas printed-font augmentation does not (0.7\%). Finally, we show that recognition-based evaluation over-credits diacritics because recurrent recognisers restore them from context, and propose a counterfactual pair metric. Retrained under the same protocol, VATr++ writes 7\% of held-out characters. The ranking holds on a second, disjoint held-out set (+0.12), and on sealed test writers opened once with the frozen configuration (+0.16 and +0.14 on the two sets; every pre-registered criterion met).
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Styled handwritten text generation (HTG) renders arbitrary text in the handwriting of a writer given a few samples~\cite{bhunia2021hwt,pippi2023vatr,vanherle2024vatrpp,nikolaidou2024,dai2024onedm,pippi2025emuru}. Content enters these models one character at a time, as a learned vector or as a rendered glyph (a ``visual archetype''~\cite{pippi2023vatr}). How a writer draws a character is then learned from images of that character. For scripts with a combinatorial alphabet this is the wrong unit. A Vietnamese vowel can carry a modifier and a tone stacked on top of each other (\emph{ễ} = \emph{e} + circumflex + tilde); character frequencies are extremely skewed, and many letters, especially capitals, have few or no handwritten examples. Yet every mark of a rare letter appears thousands of times on other letters.
+
+We ask whether a generator can learn reusable, writer-conditioned components and recombine them into characters it has never seen, keeping their geometry and the writer's style. Answering this requires controls that existing work does not have: a protocol that guarantees the absence of the test characters, baselines that differ \emph{only} in the content representation, and a metric that measures whether a diacritic was drawn rather than inferred.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{A controlled compositional protocol} for HTG: held-out characters grouped by how their components occur in training (new tone on a base, a stacked pair seen elsewhere, a pair never seen), fixed and hash-locked before training, with decision criteria declared before each experiment (Sec.~\ref{sec:protocol}).
+\item \textbf{A controlled comparison of content representations} on one backbone (Sec.~\ref{sec:repr}): explicit component tokens beat glyph images and summed components, consistently across sampling and training seeds, most on stacked marks and on the hardest data source.
+\item \textbf{Interpretable component placement} (Sec.~\ref{sec:place}): a per-token 2D attention prior, learned with no position labels, recovers the stacking order of Vietnamese diacritics. It does not improve accuracy (a pre-registered null result we report as such).
+\item \textbf{Downstream utility} (Sec.~\ref{sec:rq5}): synthetic data from the generator teaches an independent recogniser characters it has never seen in real images; font rendering does not.
+\item \textbf{An evaluation finding} (Sec.~\ref{sec:eval}): recognisers restore erased diacritics from context, so OCR accuracy overstates mark correctness; a counterfactual pair metric removes this bias.
+\end{itemize}
+
+%=====================================================================
+\section{Related Work}
+
+\paragraph{Styled HTG.} HWT~\cite{bhunia2021hwt} and VATr~\cite{pippi2023vatr} condition a Transformer generator on style features from a few samples; VATr feeds each character as a Unifont glyph image, which helps with rare characters whose glyphs resemble frequent ones. VATr++~\cite{vanherle2024vatrpp} refines data and training and is our external baseline. Diffusion and autoregressive models (DiffusionPen~\cite{nikolaidou2024}, One-DM~\cite{dai2024onedm}, Emuru~\cite{pippi2025emuru}) improve fidelity and few-shot transfer. Recent one-shot models evaluate on Vietnamese: WriteViT~\cite{writevit2025} and FW-GAN~\cite{fwgan2025}, and the diffusion model CONSTANT~\cite{constant2026}, which introduced the ViHTGen dataset we also use. These works test unseen \emph{words} and writers, not characters whose images are absent from training under a controlled protocol; they also score diacritics with recognisers, which we show over-credit marks (Sec.~\ref{sec:eval}). We score the public CONSTANT checkpoint as a reference in Sec.~\ref{sec:vatr}.
+
+\paragraph{Component-based font generation.} Few-shot font generation exploits compositional scripts: DM-Font~\cite{dmfont2020} stores component-wise styles for Korean and Thai with weak component labels, LF-Font~\cite{lffont2021} factorises localised styles into component and style factors, and MX-Font~\cite{mxfont2021} uses multiple localised experts weakly supervised by component labels and transfers across scripts. These methods generate printed glyphs of a font, not handwriting conditioned on a writer, and do not evaluate characters whose components never co-occur (our C3). Closest to our downstream study, GC-DDPM~\cite{glyphddpm2023} renders Chinese characters unseen in handwriting from printed glyphs with a glyph-conditional diffusion model and trains a recogniser on them, and a follow-up~\cite{ding2023gcddpm} filters synthetic text lines that do not match their content. Both condition on glyph images (our glyph arm), generate without writer style, and do not compare against explicit components. More broadly, compositional generalisation, recombining known parts into unseen wholes, is a long-standing test for vision~\cite{misra2017} and sequence models~\cite{lake2018}; our C1--C3 groups make this split explicit for diacritic stacks.
+
+\paragraph{Generative backbone.} Latent diffusion~\cite{rombach2022}, DiT~\cite{peebles2023}, rectified flow~\cite{liu2023flow,lipman2023} with logit-normal timesteps~\cite{esser2024}, classifier-free guidance~\cite{ho2022cfg}.
+
+%=====================================================================
+\section{Task and Protocol}
+\label{sec:protocol}
+
+\paragraph{Task.} Given a text $y$ and 15 word images of writer $w$ (none with transcript $y$), generate $y$ at 32\,px in $w$'s style. Evaluation writers are disjoint from training writers.
+
+\paragraph{Held-out protocol.} Before training we removed every image containing the characters in Table~\ref{tab:protocol} from all training sources (both cases for the auxiliary sources). The list is stored with its SHA-256, checked by the loader and recorded in every checkpoint. Font glyphs of held-out characters are allowed for every method, since knowing a character's canonical shape is part of the task. A second, disjoint set (v2), chosen by the same rules before any v2 run, tests whether conclusions transfer (Sec.~\ref{sec:v2}).
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out protocols. Every component of a held-out character still occurs in training on other characters.}
+\label{tab:protocol}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+Group & v1 & v2 & Component status in training \\
+\midrule
+C1 & è é ẻ ẹ ỷ & ò ỏ õ ọ ĩ & tone seen on other bases \\
+C2 & ễ ỡ ử & ẫ ở ừ & same stacked pair on another base \\
+C3 & ẳ & ặ & the two marks never co-occur \\
+\midrule
+val positions & 183 & 551 & 30 writers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Pre-registration.} Each decision in this paper (which baseline gates further work, when a new module counts as an improvement, what counts as downstream success) was written down with its threshold before the corresponding evaluation was run; we report outcomes against those thresholds, including failures.
+
+%=====================================================================
+\section{Model}
+\label{sec:method}
+
+PartScribe is a latent rectified-flow DiT~\cite{peebles2023,liu2023flow}. A frozen VAE (factor 4) maps $32\times W$ ink maps to $4\times8\times W/4$ latents. A content encoder turns the text into tokens; a width head predicts per-character widths (a duration model, learned without per-character labels); a style encoder produces a writer vector $g$ and a patch memory $M$ from the 15 samples. Each DiT block applies self-attention with AdaLN on $(t,g)$, cross-attention to content tokens with a Gaussian alignment bias around each character's predicted centre, cross-attention to $M$, and an MLP. Sampling uses 50 Euler steps and compositional guidance ($w_c=3$, $w_s=1.5$). Full details are in the appendix and in~\cite{partscribe_preprint}.
+
+\subsection{Content representations}
+\label{sec:reps}
+All variants share everything except how a character becomes tokens before the context Transformer:
+\begin{itemize}
+\item \textbf{Atomic}: one learned embedding per character. A held-out character keeps its random initialisation.
+\item \textbf{Glyph image} (visual archetype): a CNN encodes the character's glyph from one of 32 training fonts (random per word in training, fixed at test). Held-out glyphs are available, as in VATr.
+\item \textbf{NFD summed}: Unicode NFD gives (base, modifier, tone); their embeddings plus case and role embeddings are \emph{summed} into one token. Components are shared, but their structure is collapsed.
+\item \textbf{NFD tokens} (ours): the same components as up to three separate tokens with role embeddings, attended to individually by the DiT.
+\end{itemize}
+
+\subsection{Component placement prior}
+\label{sec:a2d}
+The alignment bias above is horizontal only: all tokens of a character attend around the same column. We optionally let each component token $k$ predict its own 2D Gaussian from its contextual feature and the writer vector,
+\begin{equation*}
+B(x,y,k) = -\tfrac12\Big(\tfrac{x-\mu_x^k}{\sigma_x^k}\Big)^2 - \tfrac{\lambda^k}{2}(y-\mu_y^k)^2,
+\end{equation*}
+with $\mu_x^k$ constrained to the character box. The head is initialised so that $B$ equals the 1D prior with a near-flat vertical term, and it receives no position supervision.
+
+%=====================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Recognisers restore diacritics.} An independent CRNN recogniser~\cite{shi2017crnn}, trained on all training data, still outputs a diacritic erased from real images in 19/32 (dot below) and 59/151 (upper marks) cases (Fig.~\ref{fig:ocrgate}); a local recogniser without recurrence reduces but does not remove this (12/32, 35/151). OCR accuracy therefore over-credits generators that omit marks.
+
+\paragraph{\pairok{}.} Each word is generated twice with the same noise, writer and layout, once as written and once with marks stripped. A held-out character is correct only if the local recogniser reads it in the first image and does not read it in the second; whatever is inferred from context cancels. We report C1\,$\cup$\,C2 as the primary number, a control set of seen-character words, and writer-level bootstrap CIs. How far \pairok{} matches visual judgement is discussed in Sec.~\ref{sec:limits}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{ocr_gate.pdf}
+\caption{Erasure test: rate at which the recogniser still outputs a diacritic removed from a real image.}
+\label{fig:ocrgate}
+\end{figure}
+
+%=====================================================================
+\section{Results}
+
+\subsection{Which content representation generalises?}
+\label{sec:repr}
+
+All four variants were trained with identical code, data stream, seed and budget (100k steps, long-tail sampling) and evaluated on the same 164 held-out positions of 26 validation writers with three sampling seeds (Fig.~\ref{fig:repr}, Table~\ref{tab:repr}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{representations.pdf}
+\caption{\pairok{} by held-out group for the four content representations (same backbone, 100k steps, raw weights). Bars: mean over 3 sampling seeds; whiskers: std.}
+\label{fig:repr}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out \pairok{} (C1\,$\cup$\,C2), mean $\pm$ std over 3 sampling seeds, and paired differences per seed with writer-bootstrap 95\% CIs.}
+\label{tab:repr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& raw & EMA \\
+\midrule
+Atomic & 0.002 & 0.000 \\
+Glyph image & 0.602 $\pm$ .032 & 0.626 $\pm$ .045 \\
+NFD summed & 0.642 $\pm$ .019 & 0.677 $\pm$ .013 \\
+NFD tokens & \textbf{0.738} $\pm$ .035 & \textbf{0.750} $\pm$ .040 \\
+\quad training seed 2 & 0.762 & 0.776 \\
+Glyph, training seed 2 & 0.575 & 0.553 \\
+\midrule
+NFD $-$ glyph, 2 train $\times$ 3 sampling & \textbf{+0.162} & \textbf{+0.174} \\
+\midrule
+\multicolumn{3}{@{}l}{NFD tokens $-$ glyph, per sampling seed:}\\
+\multicolumn{3}{@{}l}{\quad raw: +.171 [.11,.25], +.116 [.02,.20], +.122 [.02,.21]}\\
+\multicolumn{3}{@{}l}{\quad EMA: +.152 [.10,.23], +.128 [.04,.22], +.091 [.00,.16]}\\
+\multicolumn{3}{@{}l}{NFD tokens $-$ summed: +.04 to +.14 (one CI contains 0)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.} (i) Atomic embeddings never write a held-out character. (ii) Glyph images transfer partially (0.60), confirming that a visual prior helps, but explicit components are better by 13.6 points on the first training seed, with every raw-weight seed significant. The pre-registered gate (difference $\ge 0.10$, CI $>0$ on the declared seed) is met, and a second training seed of both models widens the gap (+0.12 to +0.26 per sampling seed, all CIs $>0$; +0.162 pooled over 2 training $\times$ 3 sampling seeds). (iii) The gap is largest on stacked marks (C2: 0.71 vs.\ 0.54; C3: 0.79 vs.\ 0.42) and on the photographed ViHTGen source, where glyph images collapse (EMA 0.36 vs.\ 0.69) and substitute a sibling character in 42\% of positions. (iv) Summing the components recovers part of the gain but not all of it: keeping components as separate tokens matters, but the effect is smaller and less stable across seeds. (v) Seen characters are unaffected (control 0.93--0.94 for all).
+
+\subsection{What does placement learn?}
+\label{sec:place}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{placement.pdf}
+\caption{Left: vertical centre $\mu_y$ learned for each component role (mean $\pm$ std over characters and 16 writers; 0 = top row of the 8-row latent). Right: learned $\mu_y$ of each mark against the vertical centre of the same mark in training fonts (32 single-mark characters).}
+\label{fig:place}
+\end{figure}
+
+With the placement prior, the model orders components vertically as Vietnamese typography does, although it never receives positions (Fig.~\ref{fig:place}): tones at the top (0.4--0.7 latent rows), tilde below them (1.2), modifiers next (breve/circumflex 1.9--2.6, horn 3.1), the letter body (5.0--5.7) and the dot below at the bottom (7.4). Upper marks of capitals sit higher than those of lowercase letters. The learned positions correlate with mark positions in fonts ($r=0.95$; Spearman 0.89 within lowercase, 0.83 within uppercase).
+
+\paragraph{Accuracy: a pre-registered null result.} The pre-declared improvement criterion ($\ge$5 points on C1\,$\cup$\,C2 or $\ge$10 on stacked marks, CI $>0$) was not met: +0.030 [$-$0.04, 0.12] on the declared seed, +0.047 on average over three sampling seeds with inconsistent per-seed differences, and no difference downstream (Sec.~\ref{sec:rq5}). We therefore claim interpretability, not accuracy, for this component. Capitals, where marks are compressed against the letter (\emph{É}, \emph{Ẹ}) and a vertical prior could matter more, are not tested (Sec.~\ref{sec:limits}).
+
+\subsection{Does synthetic data help recognition?}
+\label{sec:rq5}
+
+We trained a CRNN from scratch on the real training split \emph{without} any held-out character, adding 20\% synthetic images per batch: 10k words containing held-out characters (1,979 types from training transcripts), rendered by each generator in the styles of random training writers, or printed with one of the 1,137 training-split fonts. We evaluate the last checkpoint on real validation images (183 held-out positions, 27 writers, 3 OCR seeds).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{downstream.pdf}
+\caption{Recogniser accuracy on held-out characters in real validation handwriting. ``Oracle'': trained on real images that contain them.}
+\label{fig:rq5}
+\end{figure}
+
+Synthetic handwriting from NFD tokens raises accuracy from 0 to 0.51 $\pm$ 0.08 (Fig.~\ref{fig:rq5}), two thirds of the oracle (0.77); the paired difference to printed fonts is +0.50 [0.38, 0.60] (pooled seeds, writer bootstrap). Fonts barely help (0.007): printed glyphs do not transfer to handwriting. Glyph-image synthesis also helps (0.44); the difference between the two generators is not robust to how synthetic data are mixed (+0.067 [0.02, 0.11] when synthetic images replace 20\% of each batch, $-$0.053 [$-$0.11, 0.01] when they are added on top), so we do not rank them downstream. Images from VATr++ retrained under the protocol (Sec.~\ref{sec:vatr}) give 0.062 (0.060/0.049/0.077 over three recogniser seeds): NFD tokens are better by +0.45 [0.35, 0.53], consistent with its \pairok{} of 0.07.
+
+\paragraph{Cost on seen words.} Synthetic handwriting raises the CER of words without held-out characters from 8.9\% to 9.4--10.7\%, whether it replaces real images or is added to a full real batch (+1.3 points for NFD tokens, added at 20\%); printed fonts do not (8.7\%). This exceeded the tolerance we had declared (0.5 points), so the downstream result is positive on the held-out characters but comes at a measurable cost on seen ones. A pre-registered mitigation, fine-tuning the real-only recogniser for 5k steps at a small learning rate with the same 20\% synthetic share, did not remove the cost (+1.1 points; fonts +0.4) and learned fewer held-out characters (0.37 vs.\ 0.51 from scratch; fonts 0.009).
+
+\subsection{Comparison with VATr++ and CONSTANT}
+\label{sec:vatr}
+We retrained VATr++ under protocol v1 (recogniser warm-up 20k steps, then GAN 100k steps, both from the public English weights; every image containing a held-out character removed) and scored the final checkpoint, without selection, with the same targets, supports, recogniser and \pairok{} rule. On held-out characters it reaches \pairok{} 0.07 (C1$\cup$C2; 0.055/0.079/0.073 over three sampling seeds) and 0.00 on C3, against 0.74 for NFD tokens (paired difference $+0.67$, 95\% writer-bootstrap CI $>0$ for every seed) and 0.60 for our glyph-image arm. On seen characters it is healthy (control 0.93 vs.\ 0.94 for NFD tokens). VATr++ also feeds each character as a Unifont glyph, so this gap is not only the representation: the same idea on our backbone writes 60\% of held-out characters. Inspection shows VATr++ drops or replaces unseen marks (e.g.\ \emph{mẹ}$\rightarrow$\emph{me}, \emph{tiễn}$\rightarrow$\emph{tiên}). Budgets differ (VATr++ starts from English weights), and the retrained model varies less across writers than the public-recipe one (mean pixel difference between writers' renderings of the same words 0.077 vs.\ 0.114), so it is weaker in style; its content on seen characters is unaffected. For reference, the public-recipe Vietnamese VATr++ (250k steps, trained \emph{with} the held-out characters) scores \pairok{} 0.81 on the same targets, close to NFD tokens which never saw them (0.74--0.79). On seen characters PartScribe has much lower FID and HWD than VATr++ (16.5 vs.\ 38.5; 0.87 vs.\ 1.61) at slightly higher CER~\cite{partscribe_preprint}.
+
+\paragraph{Reference: CONSTANT.} We also scored the public ViHTGen checkpoint of CONSTANT~\cite{constant2026} with the same targets, writers, recogniser and \pairok{} rule, one-shot from each writer's first style sample (our 32\,px images, upsampled to its 64\,px input; its guidance and sampler settings). It reaches \pairok{} 0.47 on C1$\cup$C2 (0.445/0.537/0.439 over three sampling seeds; C3 0.37--0.53) and 0.88 on seen characters. This is not a protocol comparison: the checkpoint was trained on ViHTGen with the held-out characters and possibly with some of our 19 ViHTGen validation writers, and our low-resolution references are outside its training distribution. Its outputs also carry the dotted guide lines of ViHTGen paper.
+
+\subsection{Second held-out set}
+\label{sec:v2}
+We retrained the two strongest representations from scratch with the v2 set held out (same 100k-step recipe, two training seeds) and declared beforehand that the conclusion transfers if NFD tokens beat glyph images by $\ge 0.05$ \pairok{} on C1$\cup$C2 on average over three sampling seeds, with CI $>0$ in at least two seeds. It does: raw \pairok{} 0.754 vs.\ 0.649 (+0.115 / +0.100 / +0.098 per seed, every CI $>0$); EMA 0.813 vs.\ 0.711 (+0.071 / +0.127 / +0.106, every CI $>0$). The largest gap is again the never-seen pair: on \emph{ặ} (C3) NFD tokens reach 0.82--0.85 against 0.50--0.54 (+0.29 to +0.35 raw; +0.36 to +0.47 EMA). Both models write seen characters equally well (control 0.92--0.94). Visually, glyph images often drop the dot below of \emph{ặ} (\emph{nặng}$\rightarrow$\emph{năng}); both models sometimes drop it from \emph{ọ}. A second training seed gives the same result (raw +0.075 / +0.144 / +0.173, EMA +0.192 / +0.150 / +0.109, every CI $>0$); pooled over both training seeds, raw +0.117.
+
+\subsection{Sealed test split}
+\label{sec:test}
+After all validation experiments we opened the test splits once (v1: 333 held-out positions, 62 writers; v2: 1,363 positions, 68 writers) with the frozen configuration (100k-step snapshots, $w_c=3$, three sampling seeds) and criteria declared before opening: NFD tokens beat glyph images by $\ge 0.05$ with CI $>0$ in at least two of three seeds, separately for each training seed and held-out set; NFD tokens beat VATr++; the downstream gain over fonts has CI $>0$. All criteria are met (Table~\ref{tab:test}). On v1, raw \pairok{} is 0.67/0.70 for NFD tokens against 0.53/0.51 for glyph images (two training seeds; +0.13 to +0.22 per sampling seed, every CI $>0$), 0.08 for VATr++ and 0.002 for atomic embeddings; on C3 the gap is again largest (+0.45, seed 0). On v2 NFD tokens lead by +0.10 to +0.16 raw (every CI $>0$). The downstream recogniser reads 0.49 of held-out characters in real test handwriting with NFD synthesis, against 0.008 with fonts, 0.08 with VATr++ and 0.75 for the oracle; the glyph arm is close (0.47), as on validation. The two smaller ablations are less stable on test: summed components trail separate tokens by +0.04 to +0.08 and the placement prior adds +0.06 / +0.06 / +0.07 (raw), each with one seed whose CI includes 0.
+
+\begin{table}[t]
+\centering\small
+\caption{Sealed test split, raw weights, \pairok{} on C1$\cup$C2 (mean of three sampling seeds) and paired difference to NFD tokens per seed (all 95\% writer-bootstrap CIs $>0$). TS: training seed.}
+\label{tab:test}
+\begin{tabular}{llccl}
+\toprule
+Set & Comparison & Other & NFD & NFD $-$ other (per seed)\\
+\midrule
+v1 & glyph, TS 0 & 0.535 & 0.674 & +0.149 / +0.132 / +0.136\\
+v1 & glyph, TS 1 & 0.512 & 0.701 & +0.215 / +0.205 / +0.146\\
+v1 & VATr++ & 0.083 & 0.674 & +0.593 / +0.613 / +0.570\\
+v1 & atomic & 0.002 & 0.674 & +0.679 / +0.682 / +0.656\\
+v2 & glyph, TS 0 & 0.662 & 0.783 & +0.113 / +0.103 / +0.146\\
+v2 & glyph, TS 1 & 0.614 & 0.767 & +0.151 / +0.155 / +0.154\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Model selection on validation.} All design choices were made on validation writers; the sealed test splits were opened once with the frozen configuration (Sec.~\ref{sec:test}). The test splits share data sources with training, so they test new writers, not new collection conditions.
+\item \textbf{Automatic metric, no human ratings.} \pairok{} removes context restoration but still depends on a recogniser. We did not collect human ratings. A blind visual check of 549 images by a vision-language model agreed only weakly with \pairok{} ($\kappa=0.17$) and judged it optimistic on \emph{ỡ}, so absolute values should be read with care on some characters. Our conclusions rest on paired differences under the same metric, on the downstream study, which reads real handwriting and does not use \pairok{} (Sec.~\ref{sec:rq5}), and on visual inspection (Fig.~\ref{fig:qual}).
+\item \textbf{One language.} Components come from Unicode NFD, which matches Vietnamese visual structure; scripts without such a decomposition would need learned parts, which we found unreliable (slot attention, appendix).
+\item \textbf{Resolution and capitals.} At 32\,px the dot below covers a few pixels; capitals with stacked marks are compressed. The controlled comparisons use a 100k-step recipe without writer-labelled capitals, so held-out capitals and the placement prior on them are not evaluated.
+\item \textbf{Downstream cost.} Replacing real images with synthetic ones slightly hurts seen words.
+\end{itemize}
+
+\section{Conclusion}
+Explicit, separately attended component tokens let a handwriting generator write characters absent from its training data, more reliably than glyph images or summed components, and the generated data teaches a recogniser to read them on real handwriting. Placement learned without labels mirrors typographic structure. Measuring all this requires controlled protocols and metrics that separate what a model draws from what a recogniser infers.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{partscribe_preprint} \todo{our earlier preprint / technical report (PartScribe, Nov.\ 2026)}.
+\bibitem{bhunia2021hwt} A.\,K. Bhunia et al. Handwriting transformers. ICCV 2021.
+\bibitem{pippi2023vatr} V. Pippi, S. Cascianelli, R. Cucchiara. Handwritten text generation from visual archetypes. CVPR 2023.
+\bibitem{vanherle2024vatrpp} B. Vanherle, V. Pippi, S. Cascianelli et al. VATr++: choose your words wisely for handwritten text generation. arXiv 2024.
+\bibitem{nikolaidou2024} K. Nikolaidou et al. DiffusionPen: towards controlling the style of handwritten text generation. ECCV 2024.
+\bibitem{dai2024onedm} G. Dai et al. One-DM: one-shot diffusion mimicker for handwritten text generation. ECCV 2024.
+\bibitem{pippi2025emuru} V. Pippi et al. Zero-shot styled text image generation, but make it autoregressive. CVPR 2025.
+\bibitem{writevit2025} D.\,H. Nam, H.\,T.\,D. Khoa, V.\,N.\,L. Duy. WriteViT: handwritten text generation with Vision Transformer. arXiv:2505.13235, 2025.
+\bibitem{fwgan2025} H.\,T.\,D. Khoa, D.\,H. Nam, V.\,N.\,L. Duy. FW-GAN: frequency-driven handwriting synthesis with wave-modulated MLP generator. arXiv:2508.21040, 2025.
+\bibitem{constant2026} A.-D. Le, V.-L. Pham, T.-N. Vo, X.\,T. Mai, T.-A. Tran. CONSTANT: towards high-quality one-shot handwriting generation with patch contrastive enhancement and style-aware quantization. WACV 2026.
+\bibitem{dmfont2020} J. Cha, S. Chun, G. Lee, B. Lee, S. Kim, H. Lee. Few-shot compositional font generation with dual memory. ECCV 2020.
+\bibitem{lffont2021} S. Park, S. Chun, J. Cha, B. Lee, H. Shim. Few-shot font generation with localized style representations and factorization. AAAI 2021.
+\bibitem{mxfont2021} S. Park, S. Chun, J. Cha, B. Lee, H. Shim. Multiple heads are better than one: few-shot font generation with multiple localized experts. ICCV 2021.
+\bibitem{glyphddpm2023} D. Gui, K. Chen, H. Ding, Q. Huo. Zero-shot generation of training data with denoising diffusion probabilistic model for handwritten Chinese character recognition. arXiv:2305.15660, 2023.
+\bibitem{ding2023gcddpm} H. Ding, B. Luan, D. Gui, K. Chen, Q. Huo. Improving handwritten OCR with training samples generated by glyph conditional denoising diffusion probabilistic model. arXiv:2305.19543, 2023.
+\bibitem{misra2017} I. Misra, A. Gupta, M. Hebert. From red wine to red tomato: composition with context. CVPR 2017.
+\bibitem{lake2018} B. Lake, M. Baroni. Generalization without systematicity: on the compositional skills of sequence-to-sequence recurrent networks. ICML 2018.
+\bibitem{rombach2022} R. Rombach et al. High-resolution image synthesis with latent diffusion models. CVPR 2022.
+\bibitem{peebles2023} W. Peebles, S. Xie. Scalable diffusion models with transformers. ICCV 2023.
+\bibitem{liu2023flow} X. Liu, C. Gong, Q. Liu. Flow straight and fast. ICLR 2023.
+\bibitem{lipman2023} Y. Lipman et al. Flow matching for generative modeling. ICLR 2023.
+\bibitem{esser2024} P. Esser et al. Scaling rectified flow transformers for high-resolution image synthesis. ICML 2024.
+\bibitem{ho2022cfg} J. Ho, T. Salimans. Classifier-free diffusion guidance. arXiv 2022.
+\bibitem{shi2017crnn} B. Shi, X. Bai, C. Yao. An end-to-end trainable neural network for image-based sequence recognition. TPAMI 2017.
+\end{thebibliography}
+}
+
+\clearpage
+\onecolumn
+\appendix
+\section{Qualitative results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{showcase_pretty_1.png}
+\caption{Final model (350k steps, EMA, $w_c=4.5$) on validation writers; first sample and best of 16 by OCR. \emph{Nguyễn, mẹ, khẳng, ngỡ} contain held-out characters.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{rq5_synth_samples.png}
+\caption{Synthetic training words for Sec.~\ref{sec:rq5} (random, unselected; 100k models): printed fonts and the four generators on the same texts.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{qual_v1.png}
+\caption{Held-out characters under protocol v1 (all words but \emph{người} contain one): VATr++ retrained under the protocol, glyph images and NFD tokens (100k steps, EMA, $w_c=3$, first sample, no selection) for three validation writers, with one of each writer's style samples. VATr++ drops or replaces unseen marks (\emph{mẹ}, \emph{ngỡ}, \emph{khẳng}); glyph images often lose the dot below.}
+\label{fig:qual}
+\end{figure}
+\end{document}

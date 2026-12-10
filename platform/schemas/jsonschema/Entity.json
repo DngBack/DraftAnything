@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "EntityType": {
+      "enum": [
+        "co_quan",
+        "nguoi",
+        "van_ban",
+        "dieu_khoan",
+        "dia_danh",
+        "su_viec"
+      ],
+      "title": "EntityType",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "active",
+        "tombstoned"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "entity_id": {
+      "description": "stable_id('ent', type, canonical_key)",
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/EntityType"
+    },
+    "canonical_name": {
+      "title": "Canonical Name",
+      "type": "string"
+    },
+    "canonical_key": {
+      "description": "Khoá chuẩn hoá để gộp (entity resolution), ví dụ mã cơ quan hoặc tên NFC viết thường.",
+      "title": "Canonical Key",
+      "type": "string"
+    },
+    "aliases": {
+      "examples": [
+        [
+          "UBND tỉnh",
+          "Ủy ban nhân dân tỉnh"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "external_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Mã ở danh mục chuẩn nếu có (mã cơ quan, doc_id).",
+      "title": "External Ref"
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "active"
+    }
+  },
+  "required": [
+    "entity_id",
+    "type",
+    "canonical_name",
+    "canonical_key"
+  ],
+  "title": "Entity",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Entity:0.1.0"
+}

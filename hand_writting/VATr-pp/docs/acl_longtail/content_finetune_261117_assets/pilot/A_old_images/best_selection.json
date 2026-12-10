@@ -1,0 +1,8 @@
+{
+  "step": 1000,
+  "rolling_cer": 0.13099415204678364,
+  "current_cer": 0.12923976608187135,
+  "window": 3,
+  "metric": "expanded supervisor OCR proxy",
+  "warning": "Rolling window ranks training progress; best.pth contains only the current model, not a weight average."
+}

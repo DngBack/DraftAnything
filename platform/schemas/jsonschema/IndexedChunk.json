@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "description": "Bản ghi đẩy vào hybrid index: phép chiếu của Chunk, dựng lại được bất cứ lúc nào.",
+  "properties": {
+    "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "text_vi_seg": {
+      "title": "Text Vi Seg",
+      "type": "string"
+    },
+    "dense": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dense"
+    },
+    "sparse": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sparse"
+    },
+    "principals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Principals",
+      "type": "array"
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string"
+    },
+    "acl_version": {
+      "title": "Acl Version",
+      "type": "integer"
+    },
+    "filters": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Vài trường canonical để lọc: ngay_ban_hanh, co_quan, loai_van_ban.",
+      "title": "Filters",
+      "type": "object"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "version",
+    "text_vi_seg",
+    "principals",
+    "classification",
+    "acl_version"
+  ],
+  "title": "IndexedChunk",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:IndexedChunk:0.1.0"
+}

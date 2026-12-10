@@ -1,0 +1,522 @@
+% PartScribe preprint (English). Build from this folder: xelatex main && xelatex main
+% Figures (English labels) are all in figures/, produced from hand_writting/PartScribe by:
+%   python paper/preprint/make_figures_en.py   (plots + GPU samples, wraps paper/make_*figures.py)
+%   python paper/preprint/make_data_figs.py paper/preprint/figures
+%   python paper/preprint/make_flow_figs.py <dir>   (forward.png, traj_0.png)
+%   python paper/preprint/make_compare_en.py
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}[Scale=0.88]
+\usepackage[margin=1.9cm,columnsep=0.75cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{balance}
+\usepackage{float}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\graphicspath{{figures/}}
+\definecolor{nfd}{HTML}{1F6FB2}
+\definecolor{chr}{HTML}{D9822B}
+\newcommand{\pairok}{\texttt{pair\_ok}}
+\newcommand{\nfd}{\texttt{nfd}}
+\newcommand{\chr}{\texttt{char}}
+% Citations still to be filled in by the authors are printed in red, never invented.
+\newcommand{\missingcite}[1]{\textcolor{red}{[cite: #1]}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{\textbf{Writing Characters Never Seen: Factorised Content Tokens for\\Styled Vietnamese Handwriting Generation}}
+\author{\todo{Authors and affiliations}}
+\date{Preprint, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Styled handwritten text generation (HTG) models represent each character as an atomic unit, so a character with no training images cannot be written. In Vietnamese this is the normal case, not the exception: tone and modifier marks stack on vowels, and many accented capitals have no handwritten examples at all. We ask whether representing content by \emph{shared components}, a base letter plus its diacritics obtained from Unicode NFD decomposition, lets a generator write characters that are absent from its training data, in the style of an unseen writer. We introduce PartScribe, a latent rectified-flow Diffusion Transformer in which content tokens, an explicit per-character width layout, a global writer vector and a local style memory enter through separate pathways. To test compositional generalisation cleanly we fix a held-out protocol before training: nine lowercase characters are removed from all training data, and the protocol is locked with a hash. We find that the usual OCR-based evaluation is unreliable for this purpose, because a recurrent recogniser restores missing diacritics from context; we therefore score a counterfactual pair metric, \pairok{}, that compares the same word generated with and without its marks. On 30 validation writers, PartScribe writes the held-out characters correctly in 82.3\% of cases, against 0.6\% for an otherwise identical model with atomic character tokens (difference CI$_{95}$ $[+0.70, +0.88]$), with no loss on seen characters. Against VATr++ trained on Vietnamese, it reduces FID from 38.5 to 16.5 and HWD from 1.61 to 0.87, at a higher CER. We also report a null result: object-centric parts learned without labels by slot attention do not separate letters from diacritics and are worse than a global vector. All numbers are on validation writers; the test split remains sealed.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Styled HTG generates an image of arbitrary text in the handwriting of a writer given a few samples of that writer~\cite{bhunia2021hwt,pippi2023vatr,vanherle2024vatrpp,nikolaidou2024,dai2024onedm,pippi2025emuru}. Current models embed each character as one unit, either a learned vector or a rendered glyph. Such a model can only learn how a writer draws a character from images of that character. Characters absent from the training data receive no learning signal.
+
+Vietnamese makes this limitation concrete. Letters combine a base with up to three modifiers (circumflex, breve, horn) and five tone marks, and a single vowel may carry two stacked marks (\emph{ễ} = \emph{e} + circumflex + tilde). Character frequencies in handwriting corpora are extremely skewed (Fig.~\ref{fig:longtail}): in our training set, \emph{n} appears more than 36,000 times while many accented capitals appear once or not at all. Yet every mark that makes up a rare character also appears, often thousands of times, on other letters. A model that writes \emph{ê}, \emph{ẽ} and \emph{ỗ} has, in principle, seen everything needed to write \emph{ễ}.
+
+We test whether a generator can exploit this structure. Our contributions are:
+\begin{itemize}
+\item \textbf{A controlled compositional protocol} for Vietnamese HTG (Sec.~\ref{sec:protocol}). Nine characters are fixed in advance and removed from every training source; the list is hash-locked and checked by the data loader.
+\item \textbf{An evaluation finding and a fix} (Sec.~\ref{sec:eval}). A CRNN recogniser reads a diacritic that has been erased from a real image in 59\% of dot-below cases, so OCR accuracy overstates whether marks were drawn. The counterfactual \pairok{} metric removes this bias.
+\item \textbf{PartScribe} (Sec.~\ref{sec:method}), a latent rectified-flow DiT with factorised NFD content tokens, an explicit width layout learned without per-character labels, and a two-level style encoder. Under identical training, factorised tokens raise held-out accuracy from 0.6\% to 82.3\% with no loss on seen characters (Sec.~\ref{sec:results}).
+\item \textbf{A negative result} (Sec.~\ref{sec:null}): unsupervised slot-attention parts trained on 1,137 fonts do not isolate diacritics, and a probe on them is worse than on a global autoencoder vector.
+\end{itemize}
+
+%=====================================================================
+\section{Related Work}
+
+\paragraph{Styled HTG.} GAN-based models such as HWT~\cite{bhunia2021hwt} and VATr~\cite{pippi2023vatr} condition a Transformer on style features from a few writer samples. VATr represents characters by Unifont glyph images (``visual archetypes''), which lets it render characters that are rare in training as long as their glyph is similar to frequent ones; the character remains the unit of content. VATr++~\cite{vanherle2024vatrpp} adds data and training refinements and is our main external baseline. Diffusion and autoregressive models, DiffusionPen~\cite{nikolaidou2024}, One-DM~\cite{dai2024onedm} and Emuru~\cite{pippi2025emuru}, improve fidelity and few-shot style transfer. InkSpire~\cite{inkspire2026} mixes style and content inside a single DiT and is the closest to ours in mechanism. To our knowledge these works evaluate unseen \emph{words}, but not characters or diacritic combinations absent from training under a controlled protocol. Online handwriting models such as SDT~\cite{dai2023sdt} separate writer and character style but operate on pen trajectories.
+
+\paragraph{Generative backbones.} We build on latent diffusion~\cite{rombach2022}, Diffusion Transformers~\cite{peebles2023}, rectified flow and flow matching~\cite{liu2023flow,lipman2023} with logit-normal timestep sampling~\cite{esser2024}, and classifier-free guidance~\cite{ho2022cfg}.
+
+\paragraph{Learning parts without labels.} Slot attention~\cite{locatello2020} decomposes images into object-like slots, and finite scalar quantisation~\cite{mentzer2024} gives discrete codes. We test whether this combination yields reusable glyph parts (Sec.~\ref{sec:null}).
+
+%=====================================================================
+\section{Task and Held-out Protocol}
+\label{sec:protocol}
+
+\paragraph{Task.} Input: a text $y$ (one or a few words) and a set $S$ of 15 word images of writer $w$, none of which has the transcript $y$. Output: an image of $y$, 32\,px high, legible and in the style of $w$. Evaluation uses writers absent from training.
+
+\paragraph{Protocol v1.} Before any training we chose the characters in Table~\ref{tab:protocol} and removed every image and transcript containing them from all training sources, including style supports. For the two auxiliary sources (HAT2023 and PNL, Sec.~\ref{sec:data}) we also removed the uppercase forms, because our content tokens share the base letter across case. The character list is stored in a JSON file whose SHA-256 is hard-coded in the loader; every run records the hash. Glyph images of held-out characters in fonts are allowed, since knowing the canonical shape is part of the task. The success criterion was also declared in advance: the factorised model must exceed the atomic baseline by at least 10 points on C1\,$\cup$\,C2, with a 95\% writer-level bootstrap CI excluding zero.
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out protocol v1. The last column lists where each component can still be learned from.}
+\label{tab:protocol}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Group & Characters & Components still in training \\
+\midrule
+C1 & è é ẻ ẹ ỷ & tone marks on other vowels (à, ạ, ỏ, …); bases \emph{e}, \emph{y} \\
+C2 & ễ ỡ ử & the same stacked pair on another base (ỗ, ẫ, ở, …) \\
+C3 & ẳ & breve + hook never co-occur (probe; 11 writers) \\
+C4 & accented capitals & few or no handwritten images; scored on 5 held-out PNL writers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+
+PartScribe has five blocks (Fig.~\ref{fig:arch}): a VAE, a content encoder, a width head, a style encoder and a DiT denoiser. The VAE is trained first and frozen; the other blocks (48.5M parameters, of which 31.9M in the DiT) are trained jointly.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small, node distance=6mm and 8mm,
+  blk/.style={draw, rounded corners=2pt, minimum height=8mm, align=center, fill=white},
+  inp/.style={draw, dashed, rounded corners=2pt, minimum height=7mm, align=center, fill=gray!8},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[inp] (txt) {text\\``Nguyễn''};
+\node[blk, right=of txt, fill=nfd!12] (cont) {NFD content tokens\\(base+case, modifier, tone)};
+\node[blk, right=of cont, fill=nfd!12] (ctx) {context encoder\\4-layer Transformer};
+\node[blk, below=of ctx, fill=nfd!6] (wid) {width head\\per-character widths};
+\node[inp, below=18mm of txt] (sup) {15 style samples\\of writer $w$};
+\node[blk, right=of sup, fill=chr!15] (sty) {style encoder\\CNN + 4 queries};
+\node[blk, below=5mm of sty, fill=chr!8] (M) {$M$: patch memory\\(1,440 tokens)};
+\node[blk, right=of sty, fill=chr!8] (g) {$g$: writer vector\\(SupCon, anti-content)};
+\node[inp, below=of M] (noise) {noisy latent $x_t$, time $t$};
+\node[blk, minimum height=30mm, minimum width=26mm, fill=nfd!20, right=22mm of wid] (dit) {DiT\\8 blocks, $d{=}384$\\[2pt]\scriptsize self-attn\\\scriptsize content cross-attn\\\scriptsize style cross-attn ($M$)\\\scriptsize AdaLN($t{+}g$)};
+\node[blk, right=of dit] (euler) {Euler\\50 steps\\+ CFG};
+\node[blk, right=of euler, fill=gray!10] (dec) {VAE\\decoder};
+\node[inp, right=of dec] (out) {image\\32\,px};
+\draw[arr] (txt) -- (cont); \draw[arr] (cont) -- (ctx);
+\draw[arr] (ctx) -- (wid);
+\draw[arr] (ctx.east) -| node[pos=0.25, above, font=\scriptsize]{content tokens} ($(dit.north)+(-6mm,0)$);
+\draw[arr] (wid.east) -- node[above, font=\scriptsize]{layout} (wid.east -| dit.west);
+\draw[arr] (sup) -- (sty); \draw[arr] (sty) -- (g); \draw[arr] (sty) -- (M);
+\draw[arr] (g.east) -| ($(dit.south)+(6mm,0)$);
+\draw[arr] (g) -- (wid);
+\draw[arr] (M.east) -| ($(dit.south)$);
+\draw[arr] (noise.east) -| ($(dit.south)+(-6mm,0)$);
+\draw[arr] (dit) -- node[above, font=\scriptsize]{$v_\theta$} (euler); \draw[arr] (euler) -- node[above, font=\scriptsize]{$x_0$} (dec); \draw[arr] (dec) -- (out);
+\end{tikzpicture}}
+\caption{PartScribe. Blue: content path; orange: style path; grey: frozen VAE. Each conditioning source enters the DiT through its own channel: content by cross-attention with an alignment bias from the width layout, the local style memory $M$ by a second cross-attention, and the writer vector $g$ with the timestep through adaptive layer norm.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Latent space}
+Images are \emph{ink maps}, $1 - \text{pixel}/255$, so that zero padding is blank paper and words of any width share a tensor. A convolutional VAE with downsampling factor 4 and 4 channels maps a $32\times W$ image to a $4\times 8\times W/4$ latent. It is trained with L1, L1 on Sobel edges, a $10^{-6}$ KL term and, after 20k steps, a hinge PatchGAN loss. Latents are rescaled to unit standard deviation.
+
+\subsection{Content tokens}
+\label{sec:content}
+The content encoder has two modes that differ only in how a character becomes tokens; everything else in the model is shared.
+
+\paragraph{\chr{} (atomic baseline).} One learned embedding per character. A held-out character never receives gradient and keeps its random initialisation, which is the faithful behaviour of an atomic model.
+
+\paragraph{\nfd{} (factorised).} Unicode NFD decomposition maps \emph{ễ} (U+1EC5) to \emph{e} + U+0302 + U+0303. Each character becomes up to three tokens: (i) the lowercased base letter plus a case embedding, (ii) a modifier, (iii) a tone mark, each with a role embedding:
+\begin{align*}
+\tau_0 &= E_\text{letter}[\text{e}] + E_\text{case}[\text{upper}] + E_\text{role}[0],\\
+\tau_{1,2} &= E_\text{mark}[m] + E_\text{role}[r_m].
+\end{align*}
+All embeddings are shared across characters, so \emph{Ễ} reuses the circumflex and tilde learned on lowercase letters. \emph{đ/Đ} has no combining mark in Unicode and stays a single letter token. A learned token represents the space.
+
+\paragraph{Context encoder.} The tokens of all characters in the text form one sequence; tokens of the same character share a sinusoidal position equal to the character index. A bidirectional 4-layer Transformer ($d=384$) lets a character's shape depend on its neighbours (ligatures, an initial capital). Its outputs are the content tokens for the DiT and, per character, the mean of its tokens ($\text{char\_feats}$).
+
+\subsection{Width head and alignment}
+\label{sec:width}
+Rather than letting the DiT discover which latent columns belong to which character, we predict the layout explicitly, as duration predictors do in speech synthesis. The width head predicts $w_i = \exp\,\mathrm{MLP}([\text{char\_feats}_i, g])$ latent columns per character, conditioned on the writer. No per-character width labels exist; only the total width of the word image is known. We therefore (a) penalise only the log error of the total width, (b) rescale predicted widths to the true total during training, and (c) let the relative widths be learned through the alignment bias below, which is differentiable in the widths. Centres are $c_i = \sum_{j\le i} w_j - w_i/2$.
+
+In each content cross-attention, a query at column $x$ attending to a token of character $k$ receives the additive bias
+\begin{equation}
+B(x,k) = -\tfrac12\Big(\frac{x - c_k}{\sigma_k}\Big)^2, \quad \sigma_k = \tfrac{w_k}{2}\,\mathrm{softplus}(\tau_\ell) + 0.5,
+\end{equation}
+with a learned temperature $\tau_\ell$ per block. The prior is soft, so columns can still see neighbouring characters. Fig.~\ref{fig:layout} shows learned layouts on generated words.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{width_layout.png}
+\caption{Layouts predicted by the width head (vertical lines: right boundary of each character) over samples generated with them. Widths range from 2.5 to 4.5 latent columns (10--18\,px) and were learned without per-character labels.}
+\label{fig:layout}
+\end{figure}
+
+\subsection{Two-level style}
+A CNN (stride 8) encodes each of the 15 style images. Their flattened features form a \textbf{patch memory} $M$ (1,440 tokens at 32\,px), which deliberately keeps local content so the DiT can look up how this writer draws a circumflex. Four learned queries cross-attend to $M$ and are averaged into a \textbf{writer vector} $g$. Two auxiliary losses act on $g$ only: a supervised contrastive loss over writers~\cite{khosla2020} (batches hold 16 writers $\times$ 4 targets), and an anti-content loss in which a head predicts the bag of characters in the supports from $g$ through gradient reversal~\cite{ganin2015}, pushing transcript information out of $g$. Supports never include the target image or any image with the same transcript.
+
+\subsection{Denoiser, training and sampling}
+The DiT patchifies the latent ($2\times2$ patches; one token column covers 8\,px) and stacks 8 blocks:
+\begin{align*}
+x &\mathrel{+}= \gamma_1 \cdot \mathrm{SelfAttn}(\mathrm{AdaLN}(x;\,t, g)),\\
+x &\mathrel{+}= \beta_c \odot \mathrm{CrossAttn}(x, \text{content}, \text{bias}=B),\\
+x &\mathrel{+}= \beta_s \odot \mathrm{CrossAttn}(x, M),\\
+x &\mathrel{+}= \gamma_2 \cdot \mathrm{MLP}(\mathrm{AdaLN}(x;\,t, g)).
+\end{align*}
+All gates and the output layer are zero-initialised. A learned null token is prepended to both contexts, and content and style are each dropped with probability 0.1 during training, so the same weights give unconditional, content-only and full predictions.
+
+We use rectified flow: $x_t = (1-t)\,x_0 + t\,\epsilon$ with target velocity $v = \epsilon - x_0$, $t$ drawn logit-normal~\cite{esser2024}. The loss is
+\begin{equation*}
+\mathcal L = \|v_\theta - v\|^2_{\Omega} + 0.1\,\mathcal L_\text{width} + 0.05\,\mathcal L_\text{SupCon} + 0.05\,\mathcal L_\text{anti},
+\end{equation*}
+where $\Omega$ restricts the MSE to columns inside the word and up-weights small connected ink components (Sec.~\ref{sec:data}). Sampling integrates from $t=1$ to $0$ with 50 Euler steps and compositional guidance,
+\begin{equation*}
+v = v_\varnothing + w_c\,(v_\text{content} - v_\varnothing) + w_s\,(v_\text{full} - v_\text{content}),
+\end{equation*}
+with $w_c=3$, $w_s=1.5$ fixed before evaluation (Fig.~\ref{fig:cfg}, appendix).
+
+\paragraph{Decoding.} The generator sets latents beyond the predicted width to zero, but zero is not the latent of blank paper, and the decoder renders the step as a faint vertical line at the right edge. We subtract the per-column median over the last four columns: the line is uniform and is removed, while strokes are sparse and 97.2\% of their ink pixels are kept. This post-processing reduces FID from 19.6 to 16.1 on the same checkpoint without retraining (Appendix~\ref{app:edge}).
+
+%=====================================================================
+\section{Data and Training}
+\label{sec:data}
+
+\begin{table}[t]
+\centering\small
+\caption{Data. All held-out characters are removed from every source (from HAT2023 and PNL in both cases).}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{0.27\linewidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Source & Role & Images \\
+\midrule
+VNOnDB\,\missingcite{VNOnDB} +\\ViHTGen\,\missingcite{ViHTGen} & writer-labelled words; 265 train / 30 val writers (disjoint) & 96,374 \\
+HAT2023\,\missingcite{HAT2023} & content-only targets, no writer id & 98,421 \\
+PNL\,\missingcite{PNL} & writer-labelled capitals; 14 train / 5 test writers & 4,623\,/\,1,653 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sources.} We follow the Vietnamese setup of VATr-pp (Table~\ref{tab:data}). Images are 32\,px high because the shared HDF5 files store that resolution. HAT2023 crops have grey, uneven backgrounds and are normalised (background at the 60th percentile, full ink at the 1st). The PNL capitals were rescaled to 32\,px; their margins and stroke density match VNOnDB (top/bottom margin 0.87/0.92\,px vs.\ 0.87/0.90\,px). Fig.~\ref{fig:sources} in the appendix shows samples.
+
+\paragraph{Batches.} Each batch holds 16 writers $\times$ 4 targets. Writers are drawn by first choosing a source uniformly, then a writer uniformly within it; from v3, PNL receives a fixed 15\% of writer slots. With probability 0.3 a slot is a \emph{rare draw} that samples targets with the long-tail weights of VATr-pp's component sampler, mixing $\sqrt{N/\text{count}}$ over characters and over (base, modifier, tone, modifier--tone pair) groups conditioned on case. This raises the exposure of rare capitals by 2--3$\times$ (Fig.~\ref{fig:exposure}). Sixteen HAT2023 images per batch serve as content-only targets: their style is always dropped, the width head sees the null writer vector, and they are excluded from the style losses.
+
+\paragraph{Multi-word targets.} Only 109 of 96k transcripts contain a space, so the space token would otherwise be untrained. With probability 0.2 a target is made of 2--3 words of the same writer. Since each source word was height-normalised separately, naive concatenation misaligns baselines and body size; we estimate each word's body band after removing small components, bring lowercase words to a common body height, place all words on one baseline and rescale the line once (Fig.~\ref{fig:multiword}).
+
+\paragraph{Diacritic weighting.} Connected ink components with area $\le 2.5\%\,h^2$ and height $\le 30\%\,h$ receive weight 4 in the flow loss. Marks that touch the letter body are not detected by this rule (Fig.~\ref{fig:marks}).
+
+\paragraph{Schedule.} Both arms are trained with identical code, data stream and hyper-parameters (AdamW, lr $10^{-4}$, 5k warm-up, weight decay 0.01, gradient clipping 1.0, bf16, EMA 0.9999 with warm-up). Runs proceed in stages: long-tail sampler 0--100k; multi-word, diacritic weighting and HAT2023 100--300k; PNL capitals 300--400k. We report EMA weights at 350k, selected on validation (Sec.~\ref{sec:ckpt}). Training used one shared NVIDIA H200 for about four days of wall-clock time for both arms together.
+
+%=====================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Recognisers hallucinate diacritics.} We trained an independent CRNN recogniser~\cite{shi2017crnn} on full training data plus HAT2023, including held-out characters (it never sees validation or test writers and gives no gradient to the generator). To check whether it reads what is drawn, we erased the mark regions of real images and re-read them. It still output the erased dot below in 19 of 32 images and an erased upper mark in 59 of 151 (Fig.~\ref{fig:ocrgate}). A generator that omits marks would thus be scored partly correct. A \emph{LocalOCR} variant without recurrence, whose output columns see about 29\,px, reduces but does not remove the bias (12/32 and 35/151).
+
+\paragraph{\pairok{}.} We generate each word twice with the same noise and layout: once as written, once with its marks stripped (\emph{mẹ} $\to$ \emph{me}). A held-out character counts as correct only if the recogniser reads it in the first image \emph{and} does not read it in the second. Whatever the recogniser infers from context is the same in both images and cancels out. We use LocalOCR for \pairok{}, report C1\,$\cup$\,C2 as the primary number and a control group of words with only seen characters, and bootstrap 95\% CIs over the 30 validation writers.
+
+\paragraph{Standard metrics.} On seen characters we compute FID~\cite{heusel2017}, KID~\cite{binkowski2018}, binarised FID and HWD~\cite{pippi2023hwd} with the official HWD conventions, and CER with the CRNN, on 2,847 validation words. Every model receives the same target words and the same 15 style images per word. Uppercase (C4) is scored on 1,653 words of the 5 held-out PNL writers, using each writer's own capitals as style.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{ocr_gate.pdf}
+\caption{Erasure test on real images: rate at which the recogniser still outputs a diacritic that has been removed from the image (lower is more faithful).}
+\label{fig:ocrgate}
+\end{figure}
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Held-out characters}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{heldout_best.png}
+\caption{Words containing held-out characters, three validation writers (first column: one of the 15 style images). No training image contains ẹ, ẻ, ễ, ỡ, ử or ẳ. Each cell is the best of 16 samples by OCR; counts are given for single words only, since the recogniser does not read two-word images reliably. The dot below \emph{ẹ} is the weakest component (Sec.~\ref{sec:limits}).}
+\label{fig:teaser}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Held-out characters, \pairok{} on 30 validation writers (350k, EMA). CI is for the \nfd{} $-$ \chr{} difference.}
+\label{tab:heldout}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & \chr{} & \nfd{} & diff. CI$_{95}$ \\
+\midrule
+C1\,$\cup$\,C2 & 0.006 & \textbf{0.823} & $[+0.70, +0.88]$ \\
+\quad C1 & & 0.827 & \\
+\quad C2 & & 0.818 & \\
+C3 (11 writers) & & 0.842 & \\
+Control (seen only) & 0.972 & 0.973 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:heldout} gives the main result. The atomic model essentially never writes a held-out character; the factorised model writes it in 82\% of cases, and also writes \emph{ẳ}, whose breve--hook pair never occurs in training. Accuracy on the control group is identical, so the gain is not paid for on seen characters. The pre-declared criterion is met with a wide margin at every evaluated checkpoint (Fig.~\ref{fig:steps}). Fig.~\ref{fig:pairs} shows typical failure modes of the atomic model: it substitutes a seen neighbour (\emph{lễ} $\to$ \emph{lố}, \emph{sử} $\to$ \emph{sở}) or drops a mark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{heldout_vs_steps.pdf}
+\caption{Held-out accuracy over training with 95\% CIs. Up to 75k: raw CRNN accuracy; from 100k: \pairok{} with LocalOCR. Crosses: \chr{}, near zero throughout.}
+\label{fig:steps}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{pairs.png}
+\caption{Counterfactual pairs from the final model. Column 1: \nfd{} with the held-out character. Column 2: the same noise and layout with marks stripped; the only difference is the mark. Column 3: \chr{} on the same word.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Seen characters and comparison with VATr++}
+
+\begin{table}[t]
+\centering\small
+\caption{Seen characters, 30 validation writers, 2,847 words, same style images for all models. ``$\pm$'': std over 3 sampling seeds. VATr++ saw the held-out characters during training.}
+\label{tab:std}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & FID$\downarrow$ & KID$\times10^3$$\downarrow$ & HWD$\downarrow$ & CER$\downarrow$ & Word$\uparrow$ \\
+\midrule
+VATr++ 175.5k & 38.13 & 20.07 & 1.713 & 1.74 & 94.6 \\
+VATr++ 250k & 38.46 & 21.36 & 1.613 & \textbf{1.18} & \textbf{96.4} \\
+\chr{} 300k (v2) & 16.25 & 5.35 & 0.871 & 2.80 & 92.8 \\
+\nfd{} 300k (v2) & \textbf{16.13}{\scriptsize$\pm$.10} & \textbf{5.31} & 0.876 & 2.74 & 92.7 \\
+\nfd{} 350k (final) & 16.47 & 5.45 & \textbf{0.866} & 2.77 & 92.3 \\
+\midrule
+\emph{Real images} & \emph{11.9} & & & \emph{8.80} & \emph{79.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On seen characters \nfd{} and \chr{} are indistinguishable (paired CIs contain zero for HWD and CER; Table~\ref{tab:std}). Compared with VATr++ trained on Vietnamese, PartScribe reduces FID by 57\% and HWD by 46\% (HWD difference CI $[-0.97, -0.49]$), but its CER is 1.1--2.2 points higher. VATr++ reaches a CER well below that of real handwriting (8.8\%), consistent with its outputs being cleaner and more uniform than the writers it imitates (random, unselected samples in Fig.~\ref{fig:vatr}). Fig.~\ref{fig:styles} shows style transfer to unseen writers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{styles.png}
+\caption{The same texts for eight validation writers. \emph{NGUYỄN} contains a capital with no training image.}
+\label{fig:styles}
+\end{figure}
+
+\subsection{Uppercase on unseen real writers}
+
+\begin{table}[t]
+\centering\small
+\caption{Uppercase (C4) on 5 held-out PNL writers, 1,653 words. v2: no writer-labelled capitals; v3: with PNL capitals.}
+\label{tab:c4}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & FID$\downarrow$ & HWD$\downarrow$ & CER$\downarrow$ & Word$\uparrow$ \\
+\midrule
+VATr++ 250k & 35.82 & 0.985 & 12.68 & 64.1 \\
+\chr{} v2 300k & 25.98 & 0.828 & 8.14 & 80.0 \\
+\nfd{} v2 300k & 27.60 & 0.828 & 6.73 & 84.3 \\
+\nfd{} v3 350k (final) & 23.97 & 0.685 & 6.83 & 84.9 \\
+\nfd{} v3 400k & 21.79 & 0.619 & 6.46 & 85.2 \\
+\chr{} v3 400k & \textbf{20.92} & \textbf{0.590} & 6.92 & 84.4 \\
+\midrule
+\emph{Real images} & \emph{15.7} & & \emph{18.1} & \emph{60.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Writer-labelled capitals (v3) reduce uppercase HWD from 0.828 to 0.685 (CI $[-0.21, -0.07]$) without affecting the held-out or seen-character results (Table~\ref{tab:c4}). Against VATr++, CER drops by 5.9--7.1 points. Real images have the highest CER because the recogniser is trained mostly on lowercase; CER is comparable only across models.
+
+\subsection{Checkpoint selection}
+\label{sec:ckpt}
+Training longer helps uppercase but slowly hurts held-out accuracy (\pairok{} 0.829 at 325k, 0.823 at 350k, 0.774 at 400k) and seen-character CER (2.77\% at 350k vs.\ 3.16\% at 400k, CI of the difference $[+0.13, +0.77]$ points). The 350k checkpoint is the only one that is no worse than v2 on any axis and clearly better on uppercase. It was selected on validation; we will report the sealed test split once, with this checkpoint.
+
+%=====================================================================
+\section{Analysis}
+
+\subsection{Unsupervised parts: a null result}
+\label{sec:null}
+
+Our original plan was to learn parts without Unicode labels, which would transfer to any script. A part tokenizer (CoordConv encoder, slot attention with 6 slots and 3 iterations, FSQ with 240 shared codes, per-slot position, spatial-broadcast decoder) was trained with a reconstruction loss on glyphs of 1,137 fonts; the decoder receives style from a different character of the same font, so character identity must pass through the slots. Before running probes we fixed two criteria on held-out characters in test fonts: P1, a probe must read (base, mark set) from slot tokens at least 10 points better than from a global autoencoder; P2, the slot owning a mark must name it with accuracy $\ge 0.6$.
+
+\begin{table}[h]
+\centering\small
+\caption{Stage-1 probes on held-out characters (test fonts).}
+\label{tab:probes}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Probe & slots & global AE & pixels \\
+\midrule
+P1 (base + marks) & 0.260 & \textbf{0.416} & 0.369 \\
+P2 (mark naming) & 0.290 & \multicolumn{2}{c}{majority mark: 0.308} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both criteria fail (Table~\ref{tab:probes}). Fig.~\ref{fig:slots} shows why: slots partition glyphs by spatial region rather than by component. Depending on the font, a circumflex gets its own slot, shares one with the top of the letter, or a single slot covers the whole character. Without a stable ``tilde slot'', the codes do not transfer to new characters. Following the pre-registered decision rule, the main arm switched to \nfd{} tokens, and the claim of label-free parts was dropped. Everything else in the protocol was unchanged.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{slots.png}
+\caption{Slot ownership of ink pixels (one colour per slot) for four test fonts of different families. Slots split glyphs by region, not by component: in \emph{bigshoulders} \emph{Ê} is cut into stem, bars and circumflex; in \emph{badscript} the horn of \emph{ơ} shares the body's slot; in \emph{babylonica} one slot covers all of \emph{ễ}.}
+\label{fig:slots}
+\end{figure*}
+
+\subsection{Sampling configuration}
+On 450 validation words (Fig.~\ref{fig:sweep}) (v2 200k, before the edge fix), raising content guidance to 4.5 lowers CER from 3.37\% to 2.38\% but raises HWD from 1.173 to 1.220; lowering it to 2 has the opposite effect. Mark-difference guidance, which adds $w_m(v_\text{full}(y) - v_\text{full}(\text{strip}(y)))$, did not help (CER 4.03\% at $w_m=1$), and 100 Euler steps were no better than 50. The guidance settings therefore trade legibility against style fidelity; reported numbers use the defaults fixed beforehand.
+
+%=====================================================================
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Dot below.} The dot of \emph{ẹ} is often missing or displaced. It covers a few pixels in an 8-row latent, and neither diacritic weighting nor mark guidance fixed it.
+\item \textbf{Proper names in mixed case} (``Ngô Quyền'') come out in nearly the same bold style for every writer, plausibly because the HAT2023 targets that teach capitals carry no style.
+\item \textbf{Scope.} Results are on Vietnamese at 32\,px; an IAM track is implemented but not yet trained. VATr++ was not retrained under the held-out protocol, so it cannot be compared on \pairok{}. C3 has 11 writers and C4 has 5.
+\item \textbf{Validation only.} All numbers are on validation writers, and the checkpoint was chosen on them. The Vietnamese test split is sealed and will be opened once.
+\item \textbf{Unicode dependence.} \nfd{} tokens rely on a script whose Unicode decomposition matches its visual parts; our attempt to learn parts without labels failed.
+\end{itemize}
+
+\section{Conclusion}
+Representing content by shared components lets a styled handwriting generator write characters that never appear in its training data, at no cost on characters that do. In Vietnamese, where accented capitals and stacked diacritics form a long tail, this turns an unwritable set of characters into one written correctly in about four of five cases. Measuring this requires care: recurrent recognisers restore diacritics that are not drawn, and counterfactual pairs are needed to separate what the generator wrote from what the recogniser inferred.
+
+\paragraph{Reproducibility.} Code, the hash-locked protocol, training scripts, evaluation scripts and all figure scripts are in the project repository \todo{public URL}. Checkpoints are identified by SHA-256 in \texttt{docs/final\_v3\_350k.json}.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{bhunia2021hwt} A.\,K. Bhunia et al. Handwriting transformers. ICCV 2021.
+\bibitem{pippi2023vatr} V. Pippi, S. Cascianelli, R. Cucchiara. Handwritten text generation from visual archetypes. CVPR 2023.
+\bibitem{vanherle2024vatrpp} B. Vanherle, V. Pippi, S. Cascianelli et al. VATr++: choose your words wisely for handwritten text generation. arXiv 2024.
+\bibitem{nikolaidou2024} K. Nikolaidou et al. DiffusionPen: towards controlling the style of handwritten text generation. ECCV 2024.
+\bibitem{dai2024onedm} G. Dai et al. One-DM: one-shot diffusion mimicker for handwritten text generation. ECCV 2024.
+\bibitem{pippi2025emuru} V. Pippi et al. Zero-shot styled text image generation, but make it autoregressive. CVPR 2025.
+\bibitem{inkspire2026} \todo{verify full author list and title} InkSpire. ICLR 2026.
+\bibitem{dai2023sdt} G. Dai et al. Disentangling writer and character styles for handwriting generation. CVPR 2023.
+\bibitem{rombach2022} R. Rombach et al. High-resolution image synthesis with latent diffusion models. CVPR 2022.
+\bibitem{peebles2023} W. Peebles, S. Xie. Scalable diffusion models with transformers. ICCV 2023.
+\bibitem{liu2023flow} X. Liu, C. Gong, Q. Liu. Flow straight and fast: learning to generate and transfer data with rectified flow. ICLR 2023.
+\bibitem{lipman2023} Y. Lipman et al. Flow matching for generative modeling. ICLR 2023.
+\bibitem{esser2024} P. Esser et al. Scaling rectified flow transformers for high-resolution image synthesis. ICML 2024.
+\bibitem{ho2022cfg} J. Ho, T. Salimans. Classifier-free diffusion guidance. arXiv 2022.
+\bibitem{locatello2020} F. Locatello et al. Object-centric learning with slot attention. NeurIPS 2020.
+\bibitem{mentzer2024} F. Mentzer et al. Finite scalar quantization: VQ-VAE made simple. ICLR 2024.
+\bibitem{khosla2020} P. Khosla et al. Supervised contrastive learning. NeurIPS 2020.
+\bibitem{ganin2015} Y. Ganin, V. Lempitsky. Unsupervised domain adaptation by backpropagation. ICML 2015.
+\bibitem{shi2017crnn} B. Shi, X. Bai, C. Yao. An end-to-end trainable neural network for image-based sequence recognition. TPAMI 2017.
+\bibitem{heusel2017} M. Heusel et al. GANs trained by a two time-scale update rule converge to a local Nash equilibrium. NeurIPS 2017.
+\bibitem{binkowski2018} M. Bińkowski et al. Demystifying MMD GANs. ICLR 2018.
+\bibitem{pippi2023hwd} V. Pippi, F. Quattrini, S. Cascianelli, R. Cucchiara. HWD: a novel evaluation score for styled handwritten text generation. BMVC 2023.
+\end{thebibliography}
+}
+
+%=====================================================================
+\clearpage
+\onecolumn
+\appendix
+\section{Data pipeline}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{data_sources.png}
+\caption{Random samples per source (one writer per image). VNOnDB: rendered pen input, clean. ViHTGen: photographed, grey background and ruling. HAT2023: grey, uneven background, shown raw and after normalisation.}
+\label{fig:sources}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{char_longtail.pdf}
+\captionof{figure}{Letter frequencies in training (log scale). Red: held-out characters, drawn at 1 to be visible.}
+\label{fig:longtail}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{longtail_exposure.png}
+\captionof{figure}{Probability that a target contains a character, natural sampling vs.\ the long-tail sampler. Frequent letters are unchanged; rare capitals are seen 2--3$\times$ more often.}
+\label{fig:exposure}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{support_set.png}
+\caption{A training target and its 15 style images (validation writer). None has the target transcript.}
+\label{fig:support}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.52\linewidth}\centering
+\includegraphics[width=\linewidth]{multiword.png}
+\captionof{figure}{Multi-word targets: naive concatenation (left, abandoned run v2a) vs.\ baseline-aligned joining (right). The four most misaligned of 3,000 random pairs.}
+\label{fig:multiword}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\centering
+\includegraphics[width=\linewidth]{mark_weight.png}
+\captionof{figure}{Diacritic weight maps (red: weight 4). Rows 3--4: detached marks are found. Rows 1--2: marks touching the body are missed.}
+\label{fig:marks}
+\end{minipage}
+\end{figure}
+
+\section{Generation process}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{forward.png}
+\caption{A real word at six noise levels (top) and the clean image the denoiser predicts in one pass, $\hat x_0 = x_t - t\,v_\theta$ (bottom). At $t=1$ the prediction is a blur: the MSE-optimal answer from pure noise is the average of all plausible writings.}
+\label{fig:forward}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{traj_0.png}
+\caption{Sampling \emph{Nguyễn} (ễ is held out): state $x_t$ and current estimate $\hat x_0$. The layout is fixed from $t=1$; letter shapes settle around $t=0.6$.}
+\label{fig:traj}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{cfg_grid.png}
+\caption{Guidance grid, same noise and writer. $(w_c, w_s) = (0,0)$ is the unconditional model. Increasing $w_c$ makes the text legible; $w_s=0$ removes the writer and gives an ``average'' hand; increasing $w_s$ strengthens the writer's slant and weight.}
+\label{fig:cfg}
+\end{figure}
+
+\section{Decoder edge artefact}
+\label{app:edge}
+The right-edge line had median column intensity 22.6, 11.2 and 4.8 (0--255) in the last three columns against a background of about 1.6; 0.2\% of real images show a similar edge. We do not crop edge columns, because strokes touch the edge in 69 of 128 inspected words. After the median subtraction the edge medians are 0.1--0.8. On \nfd{} v2 300k: FID 19.60 $\to$ 16.13, HWD 0.906 $\to$ 0.876 (CI of the difference $[-0.046, -0.015]$), CER 3.13\% $\to$ 2.74\%, \pairok{} 0.793 $\to$ 0.829; BFID is unchanged since binarisation already removes the faint line.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{edge_profile.pdf}
+\caption{Median column intensity over the last eight columns of generated words, before and after the fix (same checkpoint and noise).}
+\end{figure}
+
+\section{Additional qualitative results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{compare_random.png}
+\caption{Random, unselected evaluation jobs (one per writer, fixed seed): real image, PartScribe (\nfd{} v3 350k) and VATr++ 250k on the same word, writer and 15 style images. Real ViHTGen images keep their grey background and ruling; labels are the dataset transcripts.}
+\label{fig:vatr}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{sampling_sweep.pdf}
+\caption{Sampling configurations on 450 validation words (\nfd{} v2 200k, before the edge fix). Settings move along a trade-off between legibility (CER) and writer similarity (HWD); red: the default used for all reported numbers.}
+\label{fig:sweep}
+\end{figure}
+
+\end{document}

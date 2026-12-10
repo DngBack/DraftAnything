@@ -7,6 +7,11 @@ Per block:
      prior: a Gaussian bias around each character's centre from the width head.
   3. Cross-attention to the style patch memory M ("local how").
   4. AdaLN-zero MLP.
+Optional (Config.align2d, C3 / Phase 4.1, plan 261126_01 §3.2): ComponentPlacement predicts, per content
+token, a 2D Gaussian prior from the contextual token feature and the writer vector: horizontal offset and
+scale relative to its character, plus a vertical centre and precision. A mark can then attend to the rows
+above (circumflex, tone) or below (dot below) its letter, depending on case, base letter and the other marks.
+At init it reduces to the 1D prior (offset 0, scale 1) plus a near-flat vertical term.
 Both cross-attentions have zero-initialised gates. A learned null token is
 always prepended to each context; classifier-free dropout masks the rest of the
 context, so the same weights give unconditional / content-only / full outputs.
@@ -20,6 +25,28 @@ from .layers import Attention, FeedForward, sinusoid, sinusoid_2d
 
 def modulate(x, shift, scale):
     return x * (1 + scale[:, None]) + shift[:, None]
+
+
+Y_PREC_INIT = -4.0      # log precision of the vertical prior at init: exp(-4) per latent row^2 (almost flat)
+
+
+class ComponentPlacement(nn.Module):
+    """Per content token: (mu_x, sigma_x, mu_y, precision_y) in latent units."""
+
+    def __init__(self, dim, style_dim):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(dim + style_dim, dim), nn.SiLU(), nn.Linear(dim, 4))
+        nn.init.zeros_(self.net[-1].weight)
+        with torch.no_grad():
+            self.net[-1].bias.copy_(torch.tensor([0.0, 0.0, 0.0, Y_PREC_INIT]))
+
+    def forward(self, tokens, g, k_centre, k_width, height):
+        o = self.net(torch.cat([tokens, g[:, None].expand(-1, tokens.shape[1], -1)], -1)).float()
+        mu_x = k_centre + 0.5 * k_width * torch.tanh(o[..., 0])           # within the character box
+        sigma_x = k_width / 2 * torch.exp(o[..., 2].clamp(-3, 3))
+        mu_y = height / 2 * (1 + torch.tanh(o[..., 1]))                   # (0, height) latent rows
+        prec_y = torch.exp(o[..., 3].clamp(-8, 4))
+        return mu_x, sigma_x, mu_y, prec_y
 
 
 class Block(nn.Module):
@@ -44,16 +71,18 @@ class Block(nn.Module):
         x = x + g1[:, None] * self.self_attn(modulate(self.n1(x), s1, c1), key_mask=x_mask)
         bias = None
         if align is not None:
-            dx, sigma = align                      # (B, Lq, Lk), (B, 1, Lk)
+            dx, sigma, by = align                  # (B, Lq, Lk), (B, 1, Lk), (B, Lq, Lk) or None
             sig = sigma * F.softplus(self.align_temp + 0.5413) + 0.5   # softplus(0.5413) = 1
             bias = -0.5 * (dx / sig) ** 2
+            if by is not None:
+                bias = bias + by
         x = x + self.gate_c * self.content_attn(self.n2(x), content, bias=bias, key_mask=content_mask)
         x = x + self.gate_s * self.style_attn(self.n3(x), memory, key_mask=memory_mask)
         return x + g2[:, None] * self.ff(modulate(self.n4(x), s2, c2))
 
 
 class DiT(nn.Module):
-    def __init__(self, z_ch=4, dim=384, depth=8, heads=6, patch=(2, 2), style_dim=384):
+    def __init__(self, z_ch=4, dim=384, depth=8, heads=6, patch=(2, 2), style_dim=384, align2d=False):
         super().__init__()
         self.dim, self.patch, self.z_ch = dim, patch, z_ch
         ph, pw = patch
@@ -66,6 +95,7 @@ class DiT(nn.Module):
         self.content_in = nn.Linear(dim, dim)
         self.memory_in = nn.Linear(style_dim, dim)
         self.blocks = nn.ModuleList(Block(dim, heads) for _ in range(depth))
+        self.place = ComponentPlacement(dim, style_dim) if align2d else None
         self.final_norm = nn.LayerNorm(dim, elementwise_affine=False)
         self.final_ada = nn.Sequential(nn.SiLU(), nn.Linear(dim, 2 * dim))
         self.final = nn.Linear(dim, z_ch * ph * pw)
@@ -108,15 +138,23 @@ class DiT(nn.Module):
         k_centre = torch.gather(centres, 1, tc)                                    # (B, Lk)
         k_width = torch.gather(widths, 1, tc)
         q_x = (col.float() + 0.5) * pw                                             # latent columns
-        dx = q_x[None, :, None] - k_centre[:, None, :]
+        by = None
+        if self.place is not None:
+            mu_x, sig_x, mu_y, prec_y = self.place(content['tokens'], g, k_centre, k_width, h)
+            q_y = (torch.arange(rows, device=z.device).repeat_interleave(cols).float() + 0.5) * ph
+            by = -0.5 * prec_y[:, None, :] * (q_y[None, :, None] - mu_y[:, None, :]) ** 2
+            by = torch.cat([torch.zeros_like(by[..., :1]), by], -1).to(x.dtype)
+        else:
+            mu_x, sig_x = k_centre, k_width / 2
+        dx = q_x[None, :, None] - mu_x[:, None, :]
         dx = torch.cat([torch.zeros_like(dx[..., :1]), dx], -1)                   # null token: no bias
-        sigma = torch.cat([torch.full_like(k_width[:, :1], 1e4), k_width / 2], -1)[:, None]
+        sigma = torch.cat([torch.full_like(sig_x[:, :1], 1e4), sig_x], -1)[:, None]
 
         mem = torch.cat([self.null_memory.expand(b, -1, -1), self.memory_in(memory)], 1)
         mmask = torch.cat([torch.ones(b, 1, dtype=torch.bool, device=z.device),
                            memory_mask & ~drop_style[:, None]], 1)
         for blk in self.blocks:
-            x = blk(x, cond, x_mask, ctx, cmask, (dx, sigma), mem, mmask)
+            x = blk(x, cond, x_mask, ctx, cmask, (dx, sigma, by), mem, mmask)
         shift, scale = self.final_ada(cond).chunk(2, -1)
         out = self.final(modulate(self.final_norm(x), shift, scale))
         return self.unpatchify(out, h, w)

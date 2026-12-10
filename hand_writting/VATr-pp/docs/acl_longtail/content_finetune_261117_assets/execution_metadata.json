@@ -1,0 +1,47 @@
+{
+  "state": "complete",
+  "source": {
+    "path": "/home/bachdx2/DraftAnything/hand_writting/VATr-pp/runs/weights_upload_261114/component_176500.pth",
+    "sha256": "8faeb04d1097c1693377eaf9e7937be241b9c0f7958e92bff8b81f1e7781cb91",
+    "parent_step": 176500,
+    "parent_manifest_sha256": "adc3b3e62e392a75606ced98cf403c622bb2d3de80678d58999f669702a48de9",
+    "policy": "Strict G/D/W/R weights; fresh Adam, CLI seed and local step zero"
+  },
+  "trials": {
+    "A_old_images": {
+      "profile": {
+        "stage": "gan",
+        "completed_step": 1000,
+        "seconds_this_invocation": 1472.6112952019903,
+        "torch": "2.9.1+cu128",
+        "device": "cuda",
+        "gpu": "NVIDIA H200",
+        "peak_allocated_bytes": 2732339200,
+        "peak_reserved_bytes": 3068133376
+      },
+      "frozen_W_R_verified": true
+    },
+    "B_hat_images": {
+      "profile": {
+        "stage": "gan",
+        "completed_step": 1000,
+        "seconds_this_invocation": 1484.2812531259842,
+        "torch": "2.9.1+cu128",
+        "device": "cuda",
+        "gpu": "NVIDIA H200",
+        "peak_allocated_bytes": 2628623360,
+        "peak_reserved_bytes": 3005218816
+      },
+      "frozen_W_R_verified": true
+    }
+  },
+  "manifest_sha256": "065420dee61bd2bd64f9ad38e44495f1e8cb8f2b6ff86e51e5eaddb9b943b93f",
+  "executed_code_sha256": {
+    "train_vietnamese.py": "61638133241139501173c547e58dee3819e7439a5aa4c890db7fafcef2d9ee50",
+    "scripts/run_content_finetune.py": "a25b2639e1d57d609b6f9e911677045b1c64d40ce922f714b539f819b796758c",
+    "scripts/prepare_content_finetune.py": "77f2a0c02cb60cbb09bd1bd314cb82ead3181172a5ae5e076673e71e6ffd6daf",
+    "data/vietnamese.py": "726364d615e0145ca616c1db84d80b5e284c1ab957679f75d30a7372dd84bf11",
+    "util/vietnamese_longtail.py": "f353627c00e3108330e3f2ffcff423c2ec5d8469f79224d0e8f9edb8e13bdc41",
+    "util/vietnamese_benchmark.py": "55463d0d6f133136396e7a079bb28351c08d2217ab7e8c6459fbfb415053a0af"
+  }
+}

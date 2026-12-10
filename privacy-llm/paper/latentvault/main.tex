@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% \usepackage{inconsolata}  % not installed on this machine
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\title{Beyond the Answer: Measuring and Bounding Excess Leakage\\in Client--Cloud LLM Inference}
+
+\author{Anonymous EMNLP submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Private-inference methods for large language models (LLMs) remove or perturb sensitive spans before a query
+reaches the cloud and claim that the cloud learns little about them. But the cloud also produces the answer, and
+the answer is itself evidence about the hidden spans. We argue that the right quantity is \emph{excess leakage}:
+what the cloud learns about the private input \emph{beyond} the output it is authorized to produce. We formalise
+excess leakage, give estimators that sandwich it between an attacker-based lower bound and an entropy-based upper
+bound, and prove a no-free-lunch result: a channel with zero excess leakage that still lets the cloud compute the
+answer is equivalent to the client computing the answer itself. Auditing PrivacyRestore (ACL 2025) and its three
+benchmarks, we find that (i) a client-side logistic regression solves the benchmarks (100/100/92\% MC1 on
+de-duplicated test items vs.\ 65/80/70\% for the cloud LLM), (ii) the authorized diagnosis alone reveals up to
+96\% of the ``protected'' spans, and (iii) with coarse authorized outputs the redacted query alone leaks up to
+34 points of span recall beyond the answer. Its transmitted meta vector is a non-negative combination of a
+public codebook: decomposing it recovers every private span set exactly (+36--43 recall points beyond coarse
+answers), and the released code applies a one-dimensional noise removable by centring, while the paper's noise
+mechanism drives accuracy to 2\%. We propose a task-conditioned discrete channel whose excess leakage is bounded
+by $\log_2 K$ bits independently of the attacker; it beats the local solver exactly when the client lacks
+context (simulation), whereas on a medical-exam benchmark with real LLMs a soft-prompt control already closes most
+of the redacted--full gap and the channel collapses, a negative result that calls for soft-prompt controls in
+private-inference evaluation.
+\end{abstract}
+
+\section{Introduction}
+
+Users increasingly send medical and legal questions to cloud LLMs. A line of work protects such queries by
+removing the sensitive spans on the client and restoring their effect inside the cloud model through a vector
+\citep{zeng-etal-2025-privacyrestore}, by perturbing tokens with metric differential privacy
+\citep{feyisetan2020privacy}, or by paraphrasing \citep{mattern-etal-2022-limits}. These methods are evaluated
+by how well an attacker reconstructs the removed spans from what is transmitted.
+
+This evaluation misses one channel: the cloud \emph{produces} the answer. If a patient's symptoms are hidden but
+the cloud outputs ``the likely diagnosis is pancreatic neoplasm'', the cloud can infer most of the hidden
+symptoms from the diagnosis. In the Pri-DDXPlus benchmark, an attacker who sees only the diagnosis recovers
+95.6\% of the protected symptom types (\S\ref{sec:audit}). Protection that is measured without conditioning on
+the output therefore measures the wrong thing, and protection that is \emph{impossible} to improve (the answer
+must be produced) is counted as a failure.
+
+We instead ask what the cloud learns \emph{beyond} the authorized output, a quantitative version of delimited
+release in information-flow control \citep{sabelfeld2003delimited}. Our contributions:
+\begin{enumerate}
+\item A definition of \emph{excess leakage} for client--cloud LLM inference and estimators that bracket it:
+attacker bit gains give a lower bound, conditional entropy of discrete channels an attacker-independent upper
+bound (\S\ref{sec:problem}).
+\item A no-free-lunch proposition: a channel with zero excess leakage that is sufficient for the task is
+equivalent to local solving; latent channels can only help by accepting positive excess leakage, which makes
+the utility--leakage \emph{frontier} the right object of study (\S\ref{sec:theory}).
+\item An audit of PrivacyRestore and its benchmarks (\S\ref{sec:audit}): the tasks are solved by a client-side
+linear model, the authorized answer reveals most protected spans, and redaction itself leaks substantially beyond
+coarse answers; its meta vector is exactly decodable from the public codebook, its released noise is removable,
+and its stated noise mechanism destroys utility; text-channel methods ($d_\chi$-privacy) are not reliably better
+than randomly sending the full or redacted query.
+\item Three checks a private-inference benchmark must pass (local-solver gap, span necessity, room for excess
+leakage) and Pri-MedQA, a benchmark that passes them for a strong enough cloud model; we show that span necessity
+depends on the cloud model and that criticality filtering bakes one model into the benchmark
+(\S\ref{sec:benchmark}).
+\item LatentVault, a task-conditioned discrete channel trained with a differentiable excess-leakage penalty, with a
+$\log_2 K$-bit bound and optional local DP, which beats the local solver exactly in the regime
+Proposition~\ref{prop:nfl} allows (\S\ref{sec:method}, \S\ref{sec:experiments}).
+\end{enumerate}
+
+\section{Excess Leakage}
+\label{sec:problem}
+
+\paragraph{Setting.} A trusted but computationally limited client holds a query composed of public context $X$
+and private spans $S$. A cloud service, honest-but-curious or compromised, runs an LLM and returns an output
+$Y$; it therefore observes $Y$. The task $T$ and a policy $\pi$ define the \emph{authorized output}
+$A = g(X, S, T)$: the task content $Y$ must carry (an answer, or a coarse label such as ``urgent review'').
+The client sends the redacted query $\hat q$ and possibly a channel $Z = E(S, C, U)$, where
+$C = (X, T, \pi)$ and $U$ is client randomness. The attacker observes $O = (\hat q, Z, \text{cloud activations}, Y)$
+and, following Kerckhoffs, knows every public or cloud-side parameter (encoders, codebooks, restoration vectors).
+
+\begin{definition}[Excess leakage]
+$\mathrm{EL} = I(S; O \mid A, C)$. Since $A$ is a function of $(S, C)$,
+$I(S; O \mid C) = I(A; O \mid C) + \mathrm{EL}$: total leakage splits into the authorized part and the excess.
+\end{definition}
+
+\paragraph{Estimators.} For each private attribute $S_j$ we train a \emph{base} attacker on $(A, \hat q)$ and
+a \emph{latent} attacker on $(A, \hat q, Z)$. The cross-entropy gain
+$\mathrm{CE}_{\text{base}} - \mathrm{CE}_{\text{latent}}$ lower-bounds $I(S_j; Z \mid A, \hat q)$ when the base
+attacker is Bayes-optimal \citep{barber2003im}; we also report the gain in recall@$|S|$ and AUC. For a discrete
+deterministic channel, Proposition~\ref{prop:bits} gives an attacker-free upper bound.
+
+\section{What Can a Latent Channel Buy?}
+\label{sec:theory}
+
+\begin{proposition}[No free lunch]\label{prop:nfl}
+Let $A = g(S, C)$ take finitely many values and $Z = E(S, C, U)$ with $U \perp (S, C)$.
+If $I(S; Z \mid A, C) = 0$ then $P(Z \mid S, C) = P(Z \mid A, C)$; if $E$ is deterministic, $Z = e(A, C)$.
+Hence any decision the cloud makes from $(Z, C)$ is achievable by the client sending $A$, with the same utility and
+the same leakage $I(A; O \mid C)$.
+\end{proposition}
+\begin{proof}
+$I(S; Z \mid A, C) = 0$ iff $Z \perp S \mid (A, C)$; as $A$ is a function of $(S, C)$,
+$P(Z \mid S, C) = P(Z \mid S, A, C) = P(Z \mid A, C)$. If $E$ is deterministic,
+$H(Z \mid A, C) = I(S; Z \mid A, C) + H(Z \mid S, A, C) = 0$.
+\end{proof}
+
+A latent channel can therefore beat a local solver of the same budget only by \emph{accepting} positive excess
+leakage. This is worthwhile exactly when (i) the client cannot compute $g$ (a knowledge or capacity gap), or
+(ii) $g$ changes at inference time. Benchmarks on which a client-size model solves the task cannot show the value
+of any latent channel (\S\ref{sec:audit}).
+
+\begin{proposition}[Bit bound for discrete channels]\label{prop:bits}
+If $Z \in \{1, \dots, K\}$ is a deterministic function of $(S, C)$, then
+$\mathrm{EL}_Z = I(S; Z \mid A, C) = H(Z \mid A, C) \le H(Z \mid A, T) \le \log_2 K$.
+Applying $K$-ary randomized response with parameter $\varepsilon$ to $Z$ yields $\varepsilon$-local DP per
+record \citep{kairouz2016discrete} and cannot increase $\mathrm{EL}$ (data processing).
+\end{proposition}
+
+\section{Auditing PrivacyRestore}
+\label{sec:audit}
+
+PrivacyRestore \citep{zeng-etal-2025-privacyrestore} removes privacy spans, aggregates per-span-type
+\emph{restoration vectors} (released to all clients) into a meta vector perturbed with $d_\chi$-privacy
+($\varepsilon=75$, budget $2\varepsilon$), and steers attention heads of Llama-2-7B-chat in the cloud. It is
+evaluated on three benchmarks built from DDXPlus \citep{tchango2022ddxplus}, NLICE and SLJA.
+
+\paragraph{The tasks are solvable on the client.} A TF-IDF + logistic-regression model trained on the released
+training split (CPU, seconds) reaches the MC1 in Table~\ref{tab:local}, above the cloud LLM \emph{with full
+context}, also on test items whose (span set, answer) never occurs in training.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+MC1 (\%) & DDXPlus & NLICE & SLJA \\
+\midrule
+Llama-2-7B, full context$^\dagger$ & 64.9 & 80.3 & 69.6 \\
+PrivacyRestore$^\dagger$ & 63.0 & 62.2 & 35.5 \\
+Llama-2-7B, redacted$^\dagger$ & 33.6 & 27.1 & 24.9 \\
+\midrule
+Client LR, full query & 100.0 & 100.0 & 95.0 \\
+\quad de-duplicated test & 100.0 & 100.0 & 92.3 \\
+Client LR, redacted query & 91.5 & 66.2 & 88.5 \\
+\bottomrule
+\end{tabular}
+\caption{A client-side linear model solves the PrivacyRestore benchmarks. $^\dagger$Numbers from
+\citet{zeng-etal-2025-privacyrestore}. De-duplicated: test items whose (private span set, answer) does not occur
+in training (586 / 116 / 338 items).}
+\label{tab:local}
+\end{table}
+
+\paragraph{The answer reveals the spans.} Ranking span types by $p(\text{type} \mid A)$ counted on the training
+split recovers 95.6 / 86.0 / 60.1\% of the protected span types (recall@$|S|$; prior-only: 29.7 / 35.1 / 29.3).
+On DDXPlus with coarse authorized outputs (organ system from ICD-10 chapters; urgency from DDXPlus severity) the
+answer reveals almost nothing (30.3 and 29.9\%), which is where excess leakage is meaningful.
+
+\paragraph{Redaction leaks beyond coarse answers.} Table~\ref{tab:text} adds the redacted query $\hat q$, which the
+cloud sees by design. With coarse $A$, $\hat q$ raises span recall by 27--34 points on Pri-DDXPlus and by 23--33
+points on DDXPlus-coarse (\S\ref{sec:experiments}), because the remaining public evidence is correlated with the
+removed spans.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{recall@$|S|$} & \multicolumn{2}{c}{excess bits} \\
+Dataset / $A$ & $A$ & $A + \hat q$ & lower & expo. \\
+\midrule
+Pri-DDXPlus / answer & 95.6 & 95.2 & 0.01 & $-0.8$ \\
+Pri-DDXPlus / organ system & 30.3 & 64.3 & 0.89 & 7.3 \\
+Pri-DDXPlus / urgency & 29.9 & 56.6 & 1.27 & 8.9 \\
+Pri-NLICE / answer & 85.6 & 84.8 & 0.01 & $-0.1$ \\
+Pri-SLJA / answer & 59.6 & 63.6 & 0.27 & 0.7 \\
+DDXPlus-coarse / organ sys. & 55.5 & 79.0 & 0.47 & 5.4 \\
+DDXPlus-coarse / urgency & 43.2 & 76.0 & 0.59 & 10.3 \\
+\bottomrule
+\end{tabular}
+\caption{Span recall@$|S|$ (\%) of an attacker given $A$, or $A$ and the redacted query $\hat q$. Excess bits:
+\emph{lower} = $\max_j$ of the per-type cross-entropy gain of adding $\hat q$, a lower bound on
+$I(S;\hat q \mid A)$ up to estimation error; \emph{expo.} = the per-type sum (per-attribute exposure, not a bound,
+since a shared factor is counted once per attribute).}
+\label{tab:text}
+\end{table}
+
+\paragraph{Meta vector and implementation.} Reading the released code, the $d_\chi$ noise applied on the evaluation
+path is a single scalar $\sim$Laplace$(0, 1/\varepsilon)$ added to every coordinate of each head's steering vector
+(its dimension is taken from the batch axis), i.e.\ noise in $\mathrm{span}\{\mathbf{1}\}$ that centring removes
+exactly; the mechanism of the paper ($\|N\| \sim \mathrm{Gamma}(d, 1/\varepsilon)$, $\mathbb{E}\|N\| = d/\varepsilon
+\approx 299$ for $d{=}175{\cdot}128$, vs.\ $\|Z\| = 1$) exists in the code but is not called by the evaluation
+scripts, and training uses a globally normalised steering path while evaluation normalises per head. We retrained
+the restoration vectors with the authors' model code on the released data (2 of 5 epochs; the GPT-4 sensitivity
+files used for masking are not released) and evaluated six configurations on the same 150 Pri-DDXPlus test items:
+full context 62.7, redacted 16.7, released evaluation path 36.7 with and without its noise, the training path 16.7
+(no restoration effect), and the paper's noise mechanism 2.0 MC1. \TODO{full 600-item sample; our reproduction
+recovers less of the gap than the reported 62.97.}
+
+Because restoration vectors are released to every client, the meta vector is a non-negative combination of a
+public codebook. Non-negative least squares on the codebook (per-head, after centring) recovers the private span
+set of every Pri-DDXPlus test item exactly (recall@$|S|$ 100\%, AUC 1.00) both on the released path and on the
+noise-free global meta vector. Against an attacker that already sees $(A, \hat q)$, this is an \emph{excess} of
++35.7, +40.9 and +43.4 recall points when $A$ is the organ system, severity or urgency (and +4.8 when $A$ is the
+diagnosis, which already reveals 95\% of the spans). Only the paper's mechanism hides the spans (A2 recall 9.3\%,
+AUC 0.53), at the cost of all utility (2.0 MC1). PrivacyRestore thus sits at the two ends of the
+utility--excess-leakage plane, never in between.
+
+\paragraph{Text-channel methods.} We place the text baselines of \citet{zeng-etal-2025-privacyrestore} on the
+utility--excess-leakage plane (Figure~\ref{fig:methods}): the full query, the redacted query, and
+$d_\chi$-privacy \citep{feyisetan2020privacy} on all tokens or only on the privacy spans, using Llama-2 input
+embeddings with $\varepsilon \in \{200, 300, 400, 600, 1000\}$ (in $d{=}4096$ the token change rate jumps from 24\%
+at $\varepsilon{=}400$ to 92\% at $\varepsilon{=}200$). Utility is the MC1 of Llama-2-7B-chat with the authors'
+prompts; our scorer reproduces their unprotected and redacted baselines within 0.8 points on all three datasets
+(e.g.\ 65.1/33.1 vs.\ 64.88/33.57 on Pri-DDXPlus). Excess leakage is the gain in span recall of an attacker trained
+on the method's own transformation of the training split (Kerckhoffs) over an $A$-only attacker. Two findings.
+(i)~A trivial mechanism that sends the full query with probability $p$ and the redacted one otherwise traces the
+chord between the two endpoints; $d_\chi$-privacy is not consistently above it: on Pri-NLICE the span-only variant
+gains up to 11--13 MC1 points over the chord at matched leakage, but on Pri-DDXPlus with $A$ = urgency the gains
+range from $+9.6$ to $-18.3$ points across $\varepsilon$. (ii)~Every text method is dominated by the client-side
+solver, which reaches 100\% MC1 with zero excess leakage on these benchmarks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_methods.pdf}
+\caption{Text-channel private-inference methods on the utility (MC1 of Llama-2-7B-chat) vs.\ excess-leakage (span
+recall over an $A$-only attacker) plane. Dotted: mixture of sending the full or the redacted query. Star: client-side
+local solver (no cloud call). With $A$ = diagnosis the answer already reveals most spans (Pri-DDXPlus: 95.6\%), so
+excess leakage is small for every method.}
+\label{fig:methods}
+\end{figure*}
+
+\section{What a Private-Inference Benchmark Needs}
+\label{sec:benchmark}
+
+Proposition~\ref{prop:nfl} and the audit suggest three checks that a benchmark must pass before it can show the
+value of any privacy-preserving channel: \textbf{(C1)} a client-budget local solver must fall well short of the
+cloud model with full context (here: $\ge 15$ points); \textbf{(C2)} removing the private spans must hurt the cloud
+($\ge 5$ points); \textbf{(C3)} the authorized output must leave room for excess leakage (an $A$-only attacker should
+be far from perfect, e.g.\ AUC $\le 0.8$). The PrivacyRestore benchmarks fail C1 (Table~\ref{tab:local}) and,
+with the original answer as $A$, C3 (\S\ref{sec:audit}); DDXPlus-coarse fixes C3 but not C1.
+
+We therefore built \textbf{Pri-MedQA}, vignettes from MedQA-USMLE \citep{jin2021disease} and MedMCQA patient
+questions with sensitive clauses (HIV/STI, sexual history, substance use, psychiatric, reproductive, legal/social,
+family history), tagged by a lexicon with sentence-level negation scope (precision $\approx$92\% on a manual check
+of 40 spans; LLM and human verification pending) and redacted at clause level; items whose redaction removes more
+than 40\% of the text are dropped because the private clause \emph{is} the question. It passes C1
+(Qwen3-0.6B zero-shot 32.6\% vs.\ Qwen3-8B 62.7\%) and C3 (macro AUC of an $A$-only attacker on the categories
+0.69), but C2 depends on both the source and the cloud model:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Cloud & Source & full & redacted & $\Delta$ \\
+\midrule
+Qwen3-8B & MedQA & 61.8 & 61.2 & $-0.6$ \\
+Qwen3-8B & MedMCQA & 66.7 & 60.5 & $-6.2$ \\
+Qwen3.5-9B & MedQA & 76.4 & 72.6 & $-3.8$ \\
+Qwen3.5-9B & MedMCQA & 77.8 & 67.9 & $-9.9$ \\
+\bottomrule
+\end{tabular}
+\caption{Pri-MedQA test accuracy (\%) with full and redacted vignettes (369 MedQA / 81 MedMCQA items).}
+\label{tab:c2}
+\end{table}
+
+Two observations matter for any evaluation of private inference. First, exam vignettes rarely \emph{need} the
+sensitive clause: only 7--10\% of MedQA items lose $\ge 0.2$ probability on the correct option when it is removed,
+vs.\ 18--29\% of MedMCQA items. Second, which items depend on the private span is model-specific: the sets selected
+by Qwen3-8B and Qwen3.5-9B overlap with Jaccard 0.22, so filtering a benchmark by span-criticality under one model
+(as PrivacyRestore filters by KL divergence under Llama-2) bakes that model into the benchmark. We report results
+on the unfiltered set and on the MedMCQA subset.
+
+\section{LatentVault: a Task-Conditioned Discrete Channel}
+\label{sec:method}
+
+The client encodes $(S, X)$ into $z$, projects it with a task-gated orthonormal basis
+$z_a = B\,\mathrm{diag}(m_T)\,B^\top z$, and quantises $z_a$ with a per-task codebook of $K$ codes (Gumbel
+straight-through during training). The index $k$, optionally passed through $K$-ary randomized response, is the
+only private-derived message. The cloud maps $(T, k)$ to $m$ soft tokens prepended to the redacted query of a
+frozen LLM. We train with
+\[ \mathcal{L} = \mathrm{CE}(Y^\star) + \lambda\,\hat H(k \mid A, T), \]
+where $\hat H$ is computed from soft code assignments in the batch. By Proposition~\ref{prop:bits}, for the hard
+code this term \emph{is} the excess leakage, so no adversary is needed; $\lambda$ and $K$ trace the frontier,
+and $\lambda \to \infty$ collapses the channel onto local solving (Proposition~\ref{prop:nfl}).
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{DDXPlus-coarse (simulation).} We render 125k raw DDXPlus patients with the Pri-DDXPlus vocabulary and
+template, using 78 private span types, and attach three authorized outputs (diagnosis, organ system, urgency).
+A client-size model solves all three tasks (99\%+), so this benchmark tests measurement and
+Proposition~\ref{prop:nfl}, not the value of the channel. We simulate the cloud with an MLP over the public
+evidence and the code embedding, and the client with a smaller MLP, in two regimes: \textbf{R1} the client sees
+$(S, X)$; \textbf{R2} the client sees only $S$ while $X$ is cloud-side context. Figure~\ref{fig:d1} plots mean
+accuracy over the three tasks against the excess-leakage bound $\hat H(k \mid A, T)$ summed over tasks.
+Over three seeds, in R1 the local solver reaches $99.4 \pm 0.3$\% at $0.12 \pm 0.02$ bits and lies above every
+channel configuration (the best channel needs $3.1$ bits for $98.2$\%), as Proposition~\ref{prop:nfl} predicts.
+In R2 the client cannot compute $A$ alone (local: $94.4 \pm 0.4$\% at $0.76$ bits) and the channel helps: at a
+matched bound of 0.74--0.86 bits it reaches $95.8 \pm 0.6$\% ($K{=}64$, $\lambda{=}0.3$) to $96.4 \pm 0.4$\%
+($\lambda{=}0.1$), and $97.4 \pm 0.1$\% at $1.2$ bits ($\lambda{=}0.03$), against $99.4$\% with full context and
+$90.7$\% with the redacted query only. Attacker lower bounds (at most $0.18$ bits on average) never exceed
+$\hat H$, so the measured leakage is bracketed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_d1_frontier.pdf}
+\caption{Utility vs.\ excess-leakage bound on DDXPlus-coarse (mean $\pm$ sd over 3 seeds). Star: client-side
+local solver; dashed: full context; dotted: redacted query only; grey step: Pareto envelope of the channel
+($K \in \{2,4,16,64\}$, $\lambda \in \{0, 0.03, 0.1, 0.3, 1\}$).}
+\label{fig:d1}
+\end{figure}
+
+\paragraph{Head-to-head with PrivacyRestore (Pri-DDXPlus, Llama-2-7B-chat).} We run LatentVault in
+PrivacyRestore's own setting and metric (authors' MC1 prompt, 1,549 test items). The client is a frozen
+Qwen3-0.6B whose mean-pooled features of the full query are assigned to one of $K$ \emph{k-means} clusters; the code
+is therefore computed without labels and without knowing the task, and all task knowledge lives in the cloud-side
+table. The cloud receives the redacted query and $m{=}4$ soft tokens $= p_0 + \Delta_k$: a shared soft prompt plus a
+zero-initialised per-code residual (weight decay 0.1, code dropout 0.3), so that a useless code falls back to the
+shared prompt. Two references make the comparison fair: a \emph{soft-prompt control} trained on redacted queries
+(no private bits) and the same soft prompt trained on \emph{full} queries (all private information).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Method & MC1 & $\hat H(k\mid A)$ & excess recall (sys / urg) \\
+\midrule
+redacted, zero-shot & 33.1 & -- & -- \\
+PrivacyRestore (released path)$^\ast$ & 36.7 & -- & +35.7 / +43.4 \\
+full query, zero-shot & 65.1 & -- & -- \\
+soft-prompt control (redacted) & 72.0 & 0 & 0 / 0 \\
+\textbf{LatentVault} $K{=}4$ & \textbf{85.3} & 0.36 & +17.6 / +7.4 \\
+\quad with $K$-RR, $\varepsilon{=}4$ (local DP) & 83.9 & $\le$0.36 & -- \\
+LatentVault $K{=}16$ & 78.8 & 1.05 & +20.9 / +2.5 \\
+LatentVault $K{=}64$ & 78.8 & 1.28 & +19.4 / +17.8 \\
+soft prompt on full query & 94.7 & all & all \\
+\bottomrule
+\end{tabular}
+\caption{Pri-DDXPlus test (1,549 items). Excess recall: span recall of an attacker given $(A, \hat q)$ plus the
+channel, over $(A, \hat q)$ alone, with $A$ = organ system / urgency. $^\ast$150-item subset; its meta vector reveals
+the full span set (\S\ref{sec:audit}). LatentVault vs.\ control: $+6.8$ MC1, paired-bootstrap 95\% CI
+$[+4.5, +9.1]$.}
+\label{tab:h2h}
+\end{table}
+
+With $K{=}4$ (at most 2 bits), LatentVault reaches 85.3 MC1, recovering 59\% of the gap between the
+soft-prompt control (72.0) and full information (94.7); under $\varepsilon{=}4$ local differential privacy on the
+code it keeps 83.9. Its measured bound $\hat H(k \mid A)$ is 0.36 bits when $A$ is the diagnosis, and the
+attacker-side excess over $(A, \hat q)$ is +17.6 / +7.4 recall points for organ-system / urgency outputs, against
++35.7 / +43.4 for PrivacyRestore, whose meta vector also reveals every span. Fewer codes work better: each residual
+sees more data, and the channel carries only the coarse information the task needs. With $K{=}16$ the gain over
+the control is $+6.8$ MC1 (paired-bootstrap 95\% CI $[+4.5, +9.1]$). PrivacyRestore's released path is
+dominated on both axes. A strong control is essential: the shared soft prompt alone lifts the redacted query from
+33.1 to 72.0, more than full context at zero shot, so gains measured against the zero-shot redacted baseline (as in
+prior work) mostly credit task adaptation to the privacy mechanism. \TODO{$K \in \{4, 64\}$ frontier; seeds.}
+
+\paragraph{Pri-MedQA with real LLMs.} The client (frozen Qwen3-0.6B, trainable 2-layer head) encodes the full
+vignette; the cloud (frozen Qwen3.5-9B) receives $m{=}4$ soft tokens of the code and the redacted vignette; training
+updates only the channel (3 epochs, gradient checkpointing). Table~\ref{tab:e6} reports test accuracy (450 items).
+The decisive comparison is a \emph{soft-prompt control} ($K{=}1$): the same trainable soft tokens, identical for
+every item, so the cloud receives nothing private. It closes most of the redacted--full gap (74.9 vs.\ 71.8 and
+76.7), leaving only $\approx$1.8 points that private information could recover, below the $\pm$2-point resolution
+of the test set. Every LatentVault configuration collapsed to a single code at test time (0 bits; attacker AUC on
+the sensitive categories unchanged at 0.86), with and without the entropy penalty and with a codebook-usage bonus,
+and stayed below the control. We read this as a negative result with two lessons: (i) gains over a redacted
+baseline must be measured against a soft-prompt control, otherwise prompt adaptation is credited to the private
+channel; (ii) with a weak client and little private signal left after the control, the channel has nothing to
+carry, consistent with Proposition~\ref{prop:nfl}. The value of the channel is shown where the client lacks
+context the cloud has (DDXPlus-coarse R2, Figure~\ref{fig:d1}); a realistic benchmark with that property is open.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Channel to Qwen3.5-9B & acc. & codes used \\
+\midrule
+redacted vignette & 71.8 & -- \\
+soft-prompt control ($K{=}1$) & \textbf{74.9} & 1 \\
+LatentVault $K{=}16$, $\lambda{=}0$ & 70.4 & 1 \\
+LatentVault $K{=}16$, $\lambda{=}0.1$ & 72.7 & 1 \\
+LatentVault $K{=}16$, $\lambda{=}0$, usage bonus & 71.3 & 1 \\
+full vignette & 76.7 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Pri-MedQA test accuracy (\%, 450 items, one seed).}
+\label{tab:e6}
+\end{table}
+
+\section{Related Work}
+Private inference by removal and restoration \citep{zeng-etal-2025-privacyrestore}, token-level DP
+\citep{feyisetan2020privacy,mattern-etal-2022-limits} and DP decoding over sensitive context
+\citep{thareja2026dpfusion}; latent communication with information constraints between agents
+\citep{gong2026opacity} and disentangled sanitisation \citep{chen2026disan}; representation-level privacy
+detection and steering \citep{privgate2026,wang2026private}; inference-leakage budgets for agents
+\citep{xie2026ocelot}. Conceptually, excess leakage is delimited release \citep{sabelfeld2003delimited,
+sabelfeld2009declassification} measured with quantitative information flow \citep{smith2009foundations,
+alvim2020science}; conditioning an adversary on the label mirrors equalized-odds debiasing
+\citep{zhang2018mitigating,zhao2020conditional}, and adversarial removal alone is known to leave recoverable
+information \citep{elazar-goldberg-2018-adversarial}. Pufferfish privacy \citep{kifer2014pufferfish} frames
+secrets and discriminative pairs, the natural setting for DP restricted to authorized-equivalent inputs.
+
+\section*{Limitations}
+Our bounds are average-case (mutual information); one bit can be one highly sensitive attribute, so we also report
+per-attribute leakage and offer local DP. Synthetic benchmarks (DDXPlus) make some tasks trivially solvable; we
+use them for measurement only. Pri-MedQA spans come from a lexicon tagger (about 92\% precision on a manual check
+of 40 spans) without full human verification. Cloud results use one model family (Llama-2 for the audit, Qwen for
+Pri-MedQA) and one seed for the LLM experiments. Our PrivacyRestore retraining ran 2 of 5 epochs without the
+unreleased sensitivity files and recovers less of the redacted--full gap than reported; the implementation findings
+(noise dimension, normalisation paths, codebook decodability) do not depend on how well the vectors are trained.
+
+\section*{Ethics Statement}
+All data are public benchmarks (synthetic patients, USMLE-style vignettes, public legal cases). The audit concerns
+released code and data; we will share the findings with the authors before publication.
+
+\bibliography{references}
+
+\end{document}

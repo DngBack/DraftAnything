@@ -15,12 +15,18 @@ VN_HOLDOUT = {
     'C3_stacked_pair_never_seen': 'ẳ',
 }
 IAM_HOLDOUT = 'jqJY'
+# Protocol v2 (plan 261126_01 §5.8, declared 27/11/2026 before any v2 training): disjoint from v1, same design.
+VN_HOLDOUT_V2 = {
+    'C1_tone_on_new_base': 'òỏõọĩ',
+    'C2_stacked_pair_seen_on_other_base': 'ẫởừ',
+    'C3_stacked_pair_never_seen': 'ặ',
+}
 
 
-def vn_stats(manifest_path, data_dir):
+def vn_stats(manifest_path, data_dir, holdout=VN_HOLDOUT):
     import h5py
     m = json.loads(Path(manifest_path).read_text())
-    held = set(''.join(VN_HOLDOUT.values()))
+    held = set(''.join(holdout.values()))
     cache, out, remain = {}, {}, Counter()
     for split, idx in m['indices'].items():
         path = Path(data_dir) / ('test.h5' if split == 'test' else 'train.h5')
@@ -72,9 +78,11 @@ def main():
     ap.add_argument('--data-dir', required=True, help='folder with train.h5/test.h5 matching repro/data_fingerprints.json')
     ap.add_argument('--groundtruth', default='Groundtruth')
     ap.add_argument('--output', required=True)
+    ap.add_argument('--version', type=int, default=1, choices=[1, 2])
     a = ap.parse_args()
-    vn, parts = vn_stats(a.manifest, a.data_dir)
-    result = {'version': 1, 'vn_holdout': VN_HOLDOUT, 'iam_holdout': IAM_HOLDOUT,
+    hold = VN_HOLDOUT if a.version == 1 else VN_HOLDOUT_V2
+    vn, parts = vn_stats(a.manifest, a.data_dir, hold)
+    result = {'version': a.version, 'vn_holdout': hold, 'iam_holdout': IAM_HOLDOUT,
               'vn': vn, 'vn_parts_in_remaining_train': parts, 'iam': iam_stats(a.groundtruth)}
     Path(a.output).write_text(json.dumps(result, ensure_ascii=False, indent=1))
     for k in ('vn', 'iam'):

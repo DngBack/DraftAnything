@@ -1,0 +1,3 @@
+model,method,policy,OR,OS,PED,PED_from_OR_OS,PED_gap
+Qwen2.5-3B,AdaSteer,Privacy-Max,23.53,17.23,34.57,29.163912631881207,5.41
+Qwen2.5-7B,AdaSteer,Privacy-Max,23.53,17.23,21.96,29.163912631881207,-7.2

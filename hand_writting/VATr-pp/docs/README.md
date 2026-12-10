@@ -22,12 +22,44 @@ Training 250k đã hoàn tất; xem report tổng hợp ngày 15/11/2026 và cá
 
 ## Report theo ngày
 
+### 25/11/2026
+
+| Số | Report |
+|---:|---|
+| 01 | [Chấm mù benchmark IN HOA bằng Claude (bộ chấm ngoài mô hình)](261125_report_01_Cham_mu_Claude_benchmark_IN_HOA.md) |
+| 02 | [Benchmark v2: từ chưa từng có trong dữ liệu train, chấm mù bằng Claude](261125_report_02_Benchmark_v2_tu_chua_thay_va_cham_mu.md) |
+| 03 | [PartScribe trên benchmark v2, so với VATr++](261125_report_03_PartScribe_tren_benchmark_v2.md) |
+| 04 | [PartScribe trước và sau PNL trên benchmark v2](261125_report_04_PartScribe_truoc_va_sau_PNL_tren_benchmark_v2.md) |
+| 05 | [Benchmark v2 với style cố định (người viết 43): VATr++ và PartScribe, trước và sau PNL](261125_report_05_Benchmark_v2_style_co_dinh_nguoi_viet_43.md) |
+| 06 | [Benchmark v2 chữ thường, style cố định người viết 43](261125_report_06_Benchmark_v2_chu_thuong_nguoi_viet_43.md) |
+
+### 24/11/2026
+
+| Số | Report |
+|---:|---|
+| 01 | [VATr++ so với SpiS-GAN và kết quả bổ sung dữ liệu cho nhóm ký tự lỗi](261124_report_01_So_sanh_VATr_pp_SpiS_GAN_va_ket_qua_bo_sung_du_lieu.md) |
+
+### 20/11/2026
+
+| Số | Report |
+|---:|---|
+| 01 | [Mô tả mô hình VATr / VATr++ (kiến trúc và thuật toán theo code)](261120_report_01_Mo_ta_mo_hinh_VATr_pp.md) |
+
 ### 18/11/2026
 
 | Số | Report |
 |---:|---|
+| 01 | [Tổng hợp ba mô hình: nét nối, sao chép bằng chứng và danh tính người viết](relation_coverage/261118_report_01_Tong_hop_ba_mo_hinh_H1_dose_selfm.md) |
+| 02 | [Nguyên nhân G sinh nhầm dấu: resolution glyph hay kiến thức của G](261118_report_02_Nguyen_nhan_nham_dau_chu_hoa_resolution_hay_kien_thuc_G.md) |
 | 03 | [Plan: Kiến trúc mới, biểu diễn thành phần nét và trộn style hai tầng](../../PartScribe/docs/261118_plan_03_Kien_truc_moi_bieu_dien_thanh_phan_va_tron_style.md) |
 | 04 | [Giai đoạn 0 PartScribe: tổng quan tài liệu và protocol giữ lại tổ hợp](../../PartScribe/docs/261118_report_04_Tong_quan_tai_lieu_va_protocol_giu_lai_to_hop.md) |
+
+### 17/11/2026
+
+| Số | Report |
+|---:|---|
+| 01 | [Kế hoạch và kết quả fine-tune ưu tiên nội dung, tắt writer và bổ sung HAT2023](acl_longtail/261117_report_01_Ke_hoach_finetune_uu_tien_noi_dung_va_bo_sung_HAT2023.md) |
+| 03 | [Plan: Glyph 128×128 và CNN glyph encoder](261117_plan_03_Glyph_128_va_CNN_glyph_encoder.md) |
 
 ### 16/11/2026
 

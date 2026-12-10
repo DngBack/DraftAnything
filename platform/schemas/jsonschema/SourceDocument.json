@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "description": "Văn bản logic ở hệ thống nguồn (một văn bản có nhiều phiên bản).",
+  "properties": {
+    "doc_id": {
+      "description": "stable_id('doc', source_system, source_ref)",
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_system": {
+      "examples": [
+        "qlvb"
+      ],
+      "title": "Source System",
+      "type": "string"
+    },
+    "source_ref": {
+      "description": "Khoá của văn bản trong hệ thống nguồn.",
+      "title": "Source Ref",
+      "type": "string"
+    },
+    "doc_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "examples": [
+        "cong_van_den"
+      ],
+      "title": "Doc Type"
+    }
+  },
+  "required": [
+    "doc_id",
+    "source_system",
+    "source_ref"
+  ],
+  "title": "SourceDocument",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:SourceDocument:0.1.0"
+}

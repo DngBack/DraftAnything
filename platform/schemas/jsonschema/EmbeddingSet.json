@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "description": "Một bộ index theo một phiên bản model. Ứng dụng truy vấn qua alias, không qua tên index.",
+  "properties": {
+    "model": {
+      "examples": [
+        "BAAI/bge-m3"
+      ],
+      "title": "Model",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "dense_dim": {
+      "title": "Dense Dim",
+      "type": "integer"
+    },
+    "has_sparse": {
+      "title": "Has Sparse",
+      "type": "boolean"
+    },
+    "index_name": {
+      "examples": [
+        "chunks__bge-m3__v1"
+      ],
+      "title": "Index Name",
+      "type": "string"
+    },
+    "alias": {
+      "examples": [
+        "chunks"
+      ],
+      "title": "Alias",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model",
+    "model_version",
+    "dense_dim",
+    "has_sparse",
+    "index_name",
+    "alias"
+  ],
+  "title": "EmbeddingSet",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:EmbeddingSet:0.1.0"
+}

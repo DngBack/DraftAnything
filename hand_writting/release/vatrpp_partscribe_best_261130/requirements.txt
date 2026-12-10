@@ -1,0 +1,10 @@
+# Tested 2026-11-30 with Python 3.13.15 on CUDA (VATr-pp/.venv-infer). CPU also works (slower).
+# Install torch/torchvision from the index that matches your CUDA, e.g.
+#   pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0
+torchvision==0.29.0
+numpy==2.5.3
+pillow==12.3.0
+# VATr-pp only: imported by the vendored models/ and util/ modules (not used for generation itself)
+opencv-python==5.0.0
+matplotlib==3.11.2
