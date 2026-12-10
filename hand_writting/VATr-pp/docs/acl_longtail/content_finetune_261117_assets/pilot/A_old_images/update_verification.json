@@ -1,0 +1,34 @@
+{
+  "before": {
+    "R": "805605802c31cd06d4557ad21be0085064121ed0cde6b11b47b058c4f736c211",
+    "G": "cad1fdab2f05f4a9e5f56419e0c63ddc8ff7e6217bcde8f4a16f91743e1808f6",
+    "D": "bbe60b8419c1c503eec8684812b8501464605eb3dfc6d79c291bd9005d02ceb9",
+    "W": "dd6876937d223dc0abec91fb31a1d62a473fc3ea6cd681856fc5b92b32a5aa02"
+  },
+  "optimizer_keys": [
+    "D",
+    "G"
+  ],
+  "first_step_updates": {
+    "G": 2,
+    "D": 2,
+    "W": 0,
+    "R": 0
+  },
+  "ocr_loss_has_gradient": true,
+  "after_first_step": {
+    "R": "805605802c31cd06d4557ad21be0085064121ed0cde6b11b47b058c4f736c211",
+    "G": "c979f7121ce0e2feb486f5d1534081cabcdabb30e232bedad998ce7fda98fb6c",
+    "D": "e8996e2b2ec5ca04b9986aa3d31ad5186d198daa01523bedc659a3aa3ea1102e",
+    "W": "dd6876937d223dc0abec91fb31a1d62a473fc3ea6cd681856fc5b92b32a5aa02"
+  },
+  "writer_gradient_absent": true,
+  "ocr_gradient_absent": true,
+  "after": {
+    "R": "805605802c31cd06d4557ad21be0085064121ed0cde6b11b47b058c4f736c211",
+    "G": "f9714d79192d393e8ce934b8413aaef5fbd45889c065faa47433958abb74a694",
+    "D": "5865454e206a78ef11e7c0576e22402aeca57b37a278e63dfc1f82e1bf3c3896",
+    "W": "dd6876937d223dc0abec91fb31a1d62a473fc3ea6cd681856fc5b92b32a5aa02"
+  },
+  "completed_steps": 1000
+}

@@ -1,0 +1,3093 @@
+{
+  "records": {
+    "A_old_images:0": {
+      "cer": 0.12690058479532162,
+      "cer_without_diacritics": 0.08654970760233918,
+      "exact": 0.65,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.4727272727272727
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.04420289855072464
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 154
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 63
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 217,
+        "base_errors": 147,
+        "shape_errors": 136,
+        "tone_errors": 197,
+        "case_errors": 116
+      },
+      "insertions": 8,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.027777777777777776
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.008333333333333333
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.16666666666666666
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 19,
+          "error_rate_excluding_insertions": 0.6333333333333333
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 17,
+          "error_rate_excluding_insertions": 0.5666666666666667
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.04,
+          "exact_transcript_rate": 0.8
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.08333333333333333,
+          "exact_transcript_rate": 0.8333333333333334
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.31666666666666665,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.4
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.1333333333333333,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "A_old_images:250": {
+      "cer": 0.13391812865497077,
+      "cer_without_diacritics": 0.09298245614035087,
+      "exact": 0.6316666666666667,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.4575757575757576
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.05652173913043478
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 151
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 78
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 229,
+        "base_errors": 159,
+        "shape_errors": 152,
+        "tone_errors": 218,
+        "case_errors": 106
+      },
+      "insertions": 5,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 13,
+          "error_rate_excluding_insertions": 0.10833333333333334
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 20,
+          "error_rate_excluding_insertions": 0.6666666666666666
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 17,
+          "error_rate_excluding_insertions": 0.5666666666666667
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.13333333333333333
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.14666666666666667,
+          "exact_transcript_rate": 0.4666666666666667
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.008333333333333333,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.3333333333333333
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.02,
+          "exact_transcript_rate": 0.9
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.0333333333333334,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "A_old_images:500": {
+      "cer": 0.14210526315789473,
+      "cer_without_diacritics": 0.1023391812865497,
+      "exact": 0.615,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.48787878787878786
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.059420289855072465
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 157
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 86
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 243,
+        "base_errors": 175,
+        "shape_errors": 160,
+        "tone_errors": 223,
+        "case_errors": 144
+      },
+      "insertions": 13,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 9,
+          "error_rate_excluding_insertions": 0.075
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.027777777777777776
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.041666666666666664
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 20,
+          "error_rate_excluding_insertions": 0.6666666666666666
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 14,
+          "error_rate_excluding_insertions": 0.4666666666666667
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.13333333333333333
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.12,
+          "exact_transcript_rate": 0.5333333333333333
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.11666666666666667,
+          "exact_transcript_rate": 0.7666666666666667
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.1,
+          "exact_transcript_rate": 0.8
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.9
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.3333333333333333
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.23333333333333334,
+          "exact_transcript_rate": 0.5333333333333333
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.013333333333333334,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.2333333333333334,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "A_old_images:750": {
+      "cer": 0.1216374269005848,
+      "cer_without_diacritics": 0.07777777777777778,
+      "exact": 0.6533333333333333,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.46060606060606063
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.04057971014492753
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 150
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 58
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 208,
+        "base_errors": 133,
+        "shape_errors": 128,
+        "tone_errors": 203,
+        "case_errors": 116
+      },
+      "insertions": 5,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 21,
+          "error_rate_excluding_insertions": 0.7
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 11,
+          "error_rate_excluding_insertions": 0.36666666666666664
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 10,
+          "error_rate_excluding_insertions": 0.3333333333333333
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.013333333333333334,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.8
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.16666666666666666,
+          "exact_transcript_rate": 0.6666666666666666
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.35,
+          "exact_transcript_rate": 0.3
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.18333333333333332,
+          "exact_transcript_rate": 0.6333333333333333
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "A_old_images:1000": {
+      "cer": 0.12923976608187135,
+      "cer_without_diacritics": 0.0824561403508772,
+      "exact": 0.6366666666666667,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.4636363636363636
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.04927536231884058
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 149
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 72
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 221,
+        "base_errors": 141,
+        "shape_errors": 142,
+        "tone_errors": 212,
+        "case_errors": 116
+      },
+      "insertions": 10,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 12,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 20,
+          "error_rate_excluding_insertions": 0.6666666666666666
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 13,
+          "error_rate_excluding_insertions": 0.43333333333333335
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.13333333333333333
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 29,
+          "error_rate_excluding_insertions": 0.9666666666666667
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.07333333333333333,
+          "exact_transcript_rate": 0.7
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.008333333333333333,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.1,
+          "exact_transcript_rate": 0.8
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.35,
+          "exact_transcript_rate": 0.3
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.23333333333333334,
+          "exact_transcript_rate": 0.5666666666666667
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.02,
+          "exact_transcript_rate": 0.9
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 0.9666666666666667,
+          "exact_transcript_rate": 0.03333333333333333
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "B_hat_images:0": {
+      "cer": 0.12690058479532162,
+      "cer_without_diacritics": 0.08654970760233918,
+      "exact": 0.65,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.4727272727272727
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.04420289855072464
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 154
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 63
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 217,
+        "base_errors": 147,
+        "shape_errors": 136,
+        "tone_errors": 197,
+        "case_errors": 116
+      },
+      "insertions": 8,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.027777777777777776
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.008333333333333333
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.16666666666666666
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 19,
+          "error_rate_excluding_insertions": 0.6333333333333333
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 17,
+          "error_rate_excluding_insertions": 0.5666666666666667
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.04,
+          "exact_transcript_rate": 0.8
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.08333333333333333,
+          "exact_transcript_rate": 0.8333333333333334
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.31666666666666665,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.4
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.1333333333333333,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "B_hat_images:250": {
+      "cer": 0.15555555555555556,
+      "cer_without_diacritics": 0.09590643274853801,
+      "exact": 0.5666666666666667,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.5484848484848485
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.06159420289855073
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 156
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 110
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 266,
+        "base_errors": 164,
+        "shape_errors": 156,
+        "tone_errors": 256,
+        "case_errors": 126
+      },
+      "insertions": 18,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.008333333333333333
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.044444444444444446
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.008333333333333333
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 19,
+          "error_rate_excluding_insertions": 0.6333333333333333
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 15,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 11,
+          "error_rate_excluding_insertions": 0.36666666666666664
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 55,
+          "error_rate_excluding_insertions": 0.9166666666666666
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 9,
+          "error_rate_excluding_insertions": 0.3
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 8,
+          "error_rate_excluding_insertions": 0.08888888888888889
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.07333333333333333,
+          "exact_transcript_rate": 0.6333333333333333
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.08333333333333333,
+          "exact_transcript_rate": 0.6666666666666666
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.18333333333333332,
+          "exact_transcript_rate": 0.6333333333333333
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.31666666666666665,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.25,
+          "exact_transcript_rate": 0.5
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.1388888888888889,
+          "exact_transcript_rate": 0.16666666666666666
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.02,
+          "exact_transcript_rate": 0.9
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.03888888888888889,
+          "exact_transcript_rate": 0.7666666666666667
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.013333333333333334,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.2,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "B_hat_images:500": {
+      "cer": 0.14912280701754385,
+      "cer_without_diacritics": 0.09415204678362574,
+      "exact": 0.595,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.47575757575757577
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.07101449275362319
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 153
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 102
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 255,
+        "base_errors": 154,
+        "shape_errors": 151,
+        "tone_errors": 218,
+        "case_errors": 134
+      },
+      "insertions": 11,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 7,
+          "error_rate_excluding_insertions": 0.23333333333333334
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.008333333333333333
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.044444444444444446
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 7,
+          "error_rate_excluding_insertions": 0.03888888888888889
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 11,
+          "error_rate_excluding_insertions": 0.12222222222222222
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 19,
+          "error_rate_excluding_insertions": 0.6333333333333333
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.016666666666666666
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 16,
+          "error_rate_excluding_insertions": 0.5333333333333333
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 10,
+          "error_rate_excluding_insertions": 0.3333333333333333
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 34,
+          "error_rate_excluding_insertions": 0.5666666666666667
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.09333333333333334,
+          "exact_transcript_rate": 0.7
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.044444444444444446,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.9
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.16666666666666666,
+          "exact_transcript_rate": 0.6666666666666666
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.31666666666666665,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.43333333333333335
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.02666666666666667,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.7
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.022222222222222223,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.1,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "B_hat_images:750": {
+      "cer": 0.13567251461988303,
+      "cer_without_diacritics": 0.09298245614035087,
+      "exact": 0.625,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.47575757575757577
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.05434782608695652
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 155
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 77
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 232,
+        "base_errors": 151,
+        "shape_errors": 148,
+        "tone_errors": 209,
+        "case_errors": 141
+      },
+      "insertions": 10,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 8,
+          "error_rate_excluding_insertions": 0.26666666666666666
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.05
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.13333333333333333
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 20,
+          "error_rate_excluding_insertions": 0.6666666666666666
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.16666666666666666
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 11,
+          "error_rate_excluding_insertions": 0.36666666666666664
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 10,
+          "error_rate_excluding_insertions": 0.3333333333333333
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 5,
+          "error_rate_excluding_insertions": 0.16666666666666666
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.08666666666666667,
+          "exact_transcript_rate": 0.6333333333333333
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.041666666666666664,
+          "exact_transcript_rate": 0.8333333333333334
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.1111111111111111,
+          "exact_transcript_rate": 0.6666666666666666
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.18333333333333332,
+          "exact_transcript_rate": 0.6333333333333333
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.3333333333333333,
+          "exact_transcript_rate": 0.3333333333333333
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.08333333333333333,
+          "exact_transcript_rate": 0.8333333333333334
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.006666666666666667,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.1666666666666667,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    },
+    "B_hat_images:1000": {
+      "cer": 0.14385964912280702,
+      "cer_without_diacritics": 0.1,
+      "exact": 0.6066666666666667,
+      "groups": {
+        "uppercase": {
+          "samples": 180,
+          "cer": 0.4696969696969697
+        },
+        "other": {
+          "samples": 420,
+          "cer": 0.06594202898550725
+        }
+      },
+      "context_groups": {
+        "single": {
+          "reference_characters": 150,
+          "character_errors": 154
+        },
+        "word": {
+          "reference_characters": 1560,
+          "character_errors": 92
+        }
+      },
+      "component_errors": {
+        "reference_characters": 1710,
+        "character_errors": 246,
+        "base_errors": 171,
+        "shape_errors": 157,
+        "tone_errors": 229,
+        "case_errors": 158
+      },
+      "insertions": 9,
+      "per_character": {
+        "G": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "N": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "T": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "U": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "V": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Y": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "a": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "c": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "g": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 7,
+          "error_rate_excluding_insertions": 0.058333333333333334
+        },
+        "h": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "i": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "m": {
+          "reference_count": 180,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.011111111111111112
+        },
+        "n": {
+          "reference_count": 120,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.025
+        },
+        "p": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "r": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "t": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.044444444444444446
+        },
+        "à": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 3,
+          "error_rate_excluding_insertions": 0.1
+        },
+        "á": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ã": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 19,
+          "error_rate_excluding_insertions": 0.6333333333333333
+        },
+        "đ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "ư": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.022222222222222223
+        },
+        "ạ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 10,
+          "error_rate_excluding_insertions": 0.3333333333333333
+        },
+        "ả": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 18,
+          "error_rate_excluding_insertions": 0.6
+        },
+        "ấ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 0,
+          "error_rate_excluding_insertions": 0.0
+        },
+        "Ắ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "ẹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ế": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 2,
+          "error_rate_excluding_insertions": 0.06666666666666667
+        },
+        "Ễ": {
+          "reference_count": 60,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 0.5
+        },
+        "ệ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 6,
+          "error_rate_excluding_insertions": 0.2
+        },
+        "ọ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 1,
+          "error_rate_excluding_insertions": 0.03333333333333333
+        },
+        "ờ": {
+          "reference_count": 90,
+          "substitutions_and_deletions": 4,
+          "error_rate_excluding_insertions": 0.044444444444444446
+        },
+        "Ỡ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ự": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        },
+        "Ỹ": {
+          "reference_count": 30,
+          "substitutions_and_deletions": 30,
+          "error_rate_excluding_insertions": 1.0
+        }
+      },
+      "per_prompt": {
+        "Tiếng": {
+          "samples": 30,
+          "cer": 0.10666666666666667,
+          "exact_transcript_rate": 0.6
+        },
+        "Việt": {
+          "samples": 30,
+          "cer": 0.06666666666666667,
+          "exact_transcript_rate": 0.7666666666666667
+        },
+        "rất": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "đẹp": {
+          "samples": 30,
+          "cer": 0.011111111111111112,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "ma": {
+          "samples": 30,
+          "cer": 0.016666666666666666,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "má": {
+          "samples": 30,
+          "cer": 0.0,
+          "exact_transcript_rate": 1.0
+        },
+        "mà": {
+          "samples": 30,
+          "cer": 0.05,
+          "exact_transcript_rate": 0.9
+        },
+        "mả": {
+          "samples": 30,
+          "cer": 0.3,
+          "exact_transcript_rate": 0.4
+        },
+        "mã": {
+          "samples": 30,
+          "cer": 0.31666666666666665,
+          "exact_transcript_rate": 0.36666666666666664
+        },
+        "mạ": {
+          "samples": 30,
+          "cer": 0.2,
+          "exact_transcript_rate": 0.6
+        },
+        "NGUYỄN": {
+          "samples": 30,
+          "cer": 0.005555555555555556,
+          "exact_transcript_rate": 0.9666666666666667
+        },
+        "Ỹ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "người": {
+          "samples": 30,
+          "cer": 0.013333333333333334,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "trường": {
+          "samples": 30,
+          "cer": 0.027777777777777776,
+          "exact_transcript_rate": 0.8666666666666667
+        },
+        "học": {
+          "samples": 30,
+          "cer": 0.03333333333333333,
+          "exact_transcript_rate": 0.9
+        },
+        "đường": {
+          "samples": 30,
+          "cer": 0.013333333333333334,
+          "exact_transcript_rate": 0.9333333333333333
+        },
+        "Ắ": {
+          "samples": 30,
+          "cer": 1.1333333333333333,
+          "exact_transcript_rate": 0.0
+        },
+        "Ễ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ỡ": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        },
+        "Ự": {
+          "samples": 30,
+          "cer": 1.0,
+          "exact_transcript_rate": 0.0
+        }
+      }
+    }
+  },
+  "gate_checks": {
+    "b_cer_better_than_a": false,
+    "b_cer_better_than_source": false,
+    "b_common_group_within_1pp": false,
+    "b_uppercase_better_than_a": false,
+    "b_uppercase_better_than_source": true
+  },
+  "gate_passed": false,
+  "note": "One seed, frozen guidance OCR proxy; no independent or causal style-quality claim."
+}

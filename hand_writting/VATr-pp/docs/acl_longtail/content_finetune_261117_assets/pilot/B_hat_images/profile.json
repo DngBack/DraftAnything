@@ -1,0 +1,10 @@
+{
+  "stage": "gan",
+  "completed_step": 1000,
+  "seconds_this_invocation": 1484.2812531259842,
+  "torch": "2.9.1+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA H200",
+  "peak_allocated_bytes": 2628623360,
+  "peak_reserved_bytes": 3005218816
+}

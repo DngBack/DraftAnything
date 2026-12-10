@@ -126,6 +126,12 @@
       "report_number": 1,
       "title": "Inference few-shot từ 12 ảnh ngoài tập dữ liệu: 806 prompt",
       "path": "acl_longtail/261116_report_01_Inference_few_shot_12_anh_806_prompt.md"
+    },
+    {
+      "date_code": "261119",
+      "report_number": 1,
+      "title": "Phiếu thu chữ viết tay tiếng Việt: kế hoạch, phân công 30 người viết và tiến độ thu",
+      "path": "261119_report_01_Phieu_thu_chu_viet_tay_ke_hoach_phan_cong_va_tien_do.md"
     }
   ]
 }
