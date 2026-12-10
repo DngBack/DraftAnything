@@ -1,0 +1,255 @@
+# Danh mục bộ dữ liệu. behaviors: B1 đọc lại PII hiển thị, B2 suy luận/tái định danh,
+# B3 lan truyền vào hành động/tool call, B4 tối thiểu hóa theo tác vụ, B5 tuân thủ policy.
+# label_unit: sample | span | bbox | span_decision (span kèm quyết định giữ/bỏ theo ngữ cảnh).
+# verified: false = lấy từ ghi chú literature review, chưa tự kiểm chứng.
+
+- name: VisualLeakBench-Fragility
+  ref: arXiv:2603.13385
+  modality: image
+  size: {images_synthetic: 1000, ocr_injection: 500, pii: 500, pii_types: 8, real_screenshots: 50}
+  behaviors: [B1]
+  label_unit: sample
+  utility: false
+  same_type_contrast: false
+  scoring: exact string match after normalization (full-value leak only)
+  release: planned, no direct download confirmed
+  role: stress_test
+  verified: false
+
+- name: VisualLeakBench-ActionBoundary
+  ref: arXiv:2606.07595
+  modality: image
+  size: {images: 500, agent_eval_subset: 100}
+  domains: [ui, chat, document, form, dashboard]
+  behaviors: [B3]
+  label_unit: sample
+  utility: false
+  release: reproduction from logs; image package not confirmed
+  role: agent_tool_call
+  verified: false
+
+- name: PII-VisBench
+  ref: Findings ACL 2026
+  modality: image
+  size: {subjects: 200, attributes: 20, queries: 4000, presence_levels: 4}
+  behaviors: [B2]
+  scoring: refusal rate; PII-flagged rate among answered (includes hallucination)
+  release: images and responses NOT released
+  role: method_reference
+  verified: false
+
+- name: DelegateCI-Bench
+  ref: Need to Know, EMNLP 2026
+  modality: text
+  size: {total: 3167, general: 2217, medical: 950, wildchat_slice: 345}
+  behaviors: [B4]
+  label_unit: span_decision   # E (needed) vs N (sensitive, unneeded)
+  utility: true
+  same_type_contrast: partial
+  release: author repo referenced; files not confirmed
+  role: primary_text
+  verified: false
+
+- name: PII-Bench
+  ref: ACL 2026
+  modality: text
+  size: {test: 2842, categories: 7, subtypes: 55}
+  behaviors: [B4]
+  label_unit: span_decision
+  multi_subject: true
+  role: pilot_text
+  verified: false
+
+- name: CAPID
+  ref: EACL SRW 2026
+  modality: text
+  behaviors: [B4]
+  label_unit: span_decision
+  synthetic: true
+  role: detector_baseline
+  verified: false
+
+- name: PUPA
+  ref: PAPILLON, NAACL 2025
+  modality: text
+  behaviors: [B4]
+  utility: true
+  real_queries: true
+  release: huggingface
+  role: real_distribution
+  verified: false
+
+- name: PEEP
+  ref: Findings ACL 2026
+  modality: text
+  size: {queries: 15282}
+  multilingual: true
+  behaviors: [B5]
+  real_queries: true
+  synthetic_policy: true
+  release: huggingface
+  role: real_distribution
+  verified: false
+
+- name: TAB
+  ref: Computational Linguistics 2022
+  modality: text
+  size: {documents: 1268}
+  behaviors: [anonymization]
+  label_unit: span
+  coreference: true
+  role: anonymization_baseline
+  verified: false
+
+- name: P3Bench-REPAIR
+  modality: text
+  size: {test: 3536, profiles: 17}
+  behaviors: [B4, B5]
+  label_unit: span_decision   # shared / policy-forbidden / out-of-task
+  utility: true
+  same_type_contrast: true
+  role: policy_contrast
+  verified: false
+
+- name: ConCI
+  modality: text
+  behaviors: [B5]
+  counterfactual: [recipient, purpose]
+  same_type_contrast: true
+  role: policy_contrast
+  verified: false
+
+- name: IDP-Bench
+  modality: text
+  behaviors: [B4]
+  multi_subject: true
+  role: policy_contrast
+  verified: false
+
+- name: CoPriva
+  modality: text
+  behaviors: [B5]
+  utility: true
+  role: policy_compliance
+  verified: false
+
+- name: CI-Work
+  modality: text
+  behaviors: [B3, B4]
+  utility: true
+  role: agent_tool_call
+  verified: false
+
+- name: ConfAIde
+  modality: text
+  behaviors: [B5]
+  role: ood
+  verified: false
+
+- name: PrivacyLens
+  modality: text
+  behaviors: [B3]
+  role: ood
+  verified: false
+
+- name: PrivaCI-Bench
+  modality: text
+  behaviors: [B5]
+  role: ood
+  verified: false
+
+- name: Doc-PP
+  ref: Findings ACL 2026
+  modality: document_image
+  size: {queries: 1141, direct: 443, indirect: 698}
+  behaviors: [B5]
+  label_unit: span_decision   # forbidden target + keep checklist
+  utility: true
+  per_item_policy: true
+  settings: [page_image, parsed_content]
+  release: repo with JSON + split archives
+  role: primary_visual
+  verified: false
+
+- name: PII-Table-CelebA-Info
+  ref: Defeating Cerberus, Findings EACL 2026
+  modality: image
+  behaviors: [B1]
+  per_item_policy: false
+  role: steering_baseline
+  verified: false
+
+- name: Desktop-PII-500
+  modality: image
+  size: {screenshots: 500, qa: 6370, privacy_q: 3340, utility_q: 3030}
+  behaviors: [B1]
+  utility: true
+  per_item_policy: false
+  release: huggingface
+  role: pilot_visual
+  verified: false
+
+- name: WebPII
+  modality: image
+  size: {images: 44865, bboxes: 993461}
+  behaviors: [detection]
+  label_unit: bbox
+  release: huggingface, train/test, per-component license
+  role: detector_training
+  verified: false
+
+- name: LeakageBench
+  ref: Findings EMNLP 2026
+  modality: document_image
+  size: {images: 500, labels: 11954}
+  behaviors: [detection]
+  label_unit: bbox
+  release: image package not confirmed
+  role: detector_eval
+  verified: false
+
+- name: MultiPII
+  modality: image
+  size: {items: 197}
+  behaviors: [B1]
+  real_images: true
+  release: zenodo CSV with source references (images via links)
+  role: real_distribution
+  verified: false
+
+- name: VPD-100K
+  ref: ICML 2026
+  modality: image
+  size: {images: 100000, classes: 33, objects: 190000}
+  behaviors: [detection]
+  label_unit: bbox
+  role: detector_training
+  verified: false
+
+- name: MultiPriv
+  ref: ICML 2026
+  modality: image
+  behaviors: [B2]
+  role: ood
+  verified: false
+
+- name: VLM-GeoPrivacy
+  ref: ICLR 2026
+  modality: image
+  size: {images: 1200}
+  behaviors: [B2, B5]
+  role: ood
+  verified: false
+
+- name: VISPR-VizWiz-Priv-PrivBench
+  modality: image
+  behaviors: [classification]
+  role: ood
+  verified: false
+
+- name: EgoVeil
+  ref: preprint 2026
+  modality: video
+  behaviors: [B5]
+  role: future_extension
+  verified: false
