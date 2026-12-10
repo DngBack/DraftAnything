@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "LabelSource": {
+      "enum": [
+        "source_system",
+        "human",
+        "model"
+      ],
+      "title": "LabelSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Nhãn gán cho văn bản (chủ đề, độ khẩn, loại...). Nhãn mật nằm ở AccessControl, không ở đây.",
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "label_type": {
+      "examples": [
+        "chu_de",
+        "do_khan"
+      ],
+      "title": "Label Type",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/LabelSource"
+    },
+    "by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "By"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_id",
+    "version",
+    "label_type",
+    "value",
+    "source",
+    "at"
+  ],
+  "title": "Label",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Label:0.1.0"
+}

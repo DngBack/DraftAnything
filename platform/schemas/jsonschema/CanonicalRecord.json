@@ -1,0 +1,215 @@
+{
+  "$defs": {
+    "AccessControl": {
+      "additionalProperties": false,
+      "description": "Phép chiếu quyền, chép xuống MỌI object ở mọi tầng. Làn quyền chỉ sửa khối này.",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "principals": {
+          "description": "Chủ thể được xem, có không gian tên: u:<id>, unit:<id>, role:<id>. Rỗng = không ai xem được.",
+          "examples": [
+            [
+              "unit:vp",
+              "role:lanh_dao"
+            ]
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Principals",
+          "type": "array"
+        },
+        "acl_version": {
+          "description": "Tăng dần theo nguồn; dùng phát hiện bản quyền cũ.",
+          "minimum": 0,
+          "title": "Acl Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "classification",
+        "principals",
+        "acl_version"
+      ],
+      "title": "AccessControl",
+      "type": "object"
+    },
+    "CanonicalField": {
+      "additionalProperties": false,
+      "description": "Một trường trích xuất (KIE), luôn kèm bằng chứng và kết quả đối chiếu nguồn.",
+      "properties": {
+        "name": {
+          "examples": [
+            "so_ky_hieu",
+            "ngay_ban_hanh",
+            "co_quan_ban_hanh",
+            "trich_yeu"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "source_element_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Element Ids",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "extractor": {
+          "title": "Extractor",
+          "type": "string"
+        },
+        "extractor_version": {
+          "title": "Extractor Version",
+          "type": "string"
+        },
+        "validated_against_source": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True khớp CSDL nguồn; False lệch -> hàng đợi rà soát, không đi tiếp; None chưa đối chiếu.",
+          "title": "Validated Against Source"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "confidence",
+        "extractor",
+        "extractor_version"
+      ],
+      "title": "CanonicalField",
+      "type": "object"
+    },
+    "Classification": {
+      "description": "Nhãn phân loại. Không có giá trị mặc định: thiếu nhãn là lỗi (fail closed).",
+      "enum": [
+        "public",
+        "internal",
+        "restricted",
+        "forbidden"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "active",
+        "tombstoned"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Bản ghi chuẩn của một phiên bản văn bản: metadata nghiệp vụ + quyền.",
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "parse_id": {
+      "title": "Parse Id",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/CanonicalField"
+      },
+      "title": "Fields",
+      "type": "array"
+    },
+    "access": {
+      "$ref": "#/$defs/AccessControl"
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "active"
+    },
+    "extra": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "description": "Metadata riêng của ứng dụng; trường duy nhất được phép tự do.",
+      "title": "Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "doc_id",
+    "version",
+    "parse_id",
+    "fields",
+    "access"
+  ],
+  "title": "CanonicalRecord",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:CanonicalRecord:0.1.0"
+}

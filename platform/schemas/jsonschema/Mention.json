@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "Lineage": {
+      "additionalProperties": false,
+      "description": "Phả hệ: object này được sinh từ đâu, bằng công cụ phiên bản nào.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "content_sha256": {
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Công cụ sinh ra object, ví dụ docling, chunker-structural, bge-m3.",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "title": "Producer Version",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID lần chạy pipeline (OpenLineage run).",
+          "title": "Run Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "version",
+        "content_sha256",
+        "producer",
+        "producer_version",
+        "created_at"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Entity xuất hiện ở đâu: nối graph về chunk/element.",
+  "properties": {
+    "mention_id": {
+      "title": "Mention Id",
+      "type": "string"
+    },
+    "entity_id": {
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "chunk_id": {
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "element_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Element Id"
+    },
+    "span": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Vị trí ký tự trong chunk.text.",
+      "title": "Span"
+    },
+    "surface": {
+      "description": "Chuỗi gốc trong văn bản.",
+      "title": "Surface",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "lineage": {
+      "$ref": "#/$defs/Lineage"
+    }
+  },
+  "required": [
+    "mention_id",
+    "entity_id",
+    "chunk_id",
+    "surface",
+    "confidence",
+    "lineage"
+  ],
+  "title": "Mention",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Mention:0.1.0"
+}

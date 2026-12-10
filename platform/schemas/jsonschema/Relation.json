@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "Lineage": {
+      "additionalProperties": false,
+      "description": "Phả hệ: object này được sinh từ đâu, bằng công cụ phiên bản nào.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "content_sha256": {
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "producer": {
+          "description": "Công cụ sinh ra object, ví dụ docling, chunker-structural, bge-m3.",
+          "title": "Producer",
+          "type": "string"
+        },
+        "producer_version": {
+          "title": "Producer Version",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID lần chạy pipeline (OpenLineage run).",
+          "title": "Run Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "version",
+        "content_sha256",
+        "producer",
+        "producer_version",
+        "created_at"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    },
+    "RelationMethod": {
+      "enum": [
+        "deterministic",
+        "llm"
+      ],
+      "title": "RelationMethod",
+      "type": "string"
+    },
+    "RelationType": {
+      "enum": [
+        "ban_hanh",
+        "gui_den",
+        "can_cu",
+        "thay_the",
+        "sua_doi",
+        "giao_xu_ly",
+        "ky",
+        "de_cap"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "active",
+        "tombstoned"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "relation_id": {
+      "description": "stable_id('rel', src, type, dst)",
+      "title": "Relation Id",
+      "type": "string"
+    },
+    "src": {
+      "title": "Src",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/RelationType"
+    },
+    "dst": {
+      "title": "Dst",
+      "type": "string"
+    },
+    "evidence_chunk_ids": {
+      "description": "Bắt buộc có bằng chứng.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Chunk Ids",
+      "type": "array"
+    },
+    "method": {
+      "$ref": "#/$defs/RelationMethod"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Thời gian hiệu lực ngoài đời (valid time).",
+      "title": "Valid From"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid To"
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "active"
+    },
+    "lineage": {
+      "$ref": "#/$defs/Lineage"
+    }
+  },
+  "required": [
+    "relation_id",
+    "src",
+    "type",
+    "dst",
+    "evidence_chunk_ids",
+    "method",
+    "confidence",
+    "lineage"
+  ],
+  "title": "Relation",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Relation:0.1.0"
+}

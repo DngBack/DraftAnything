@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Toạ độ trên trang, gốc trên-trái, đơn vị point.",
+      "properties": {
+        "x0": {
+          "title": "X0",
+          "type": "number"
+        },
+        "y0": {
+          "title": "Y0",
+          "type": "number"
+        },
+        "x1": {
+          "title": "X1",
+          "type": "number"
+        },
+        "y1": {
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "ElementType": {
+      "enum": [
+        "title",
+        "heading",
+        "paragraph",
+        "list_item",
+        "table",
+        "figure",
+        "caption",
+        "page_header",
+        "page_footer",
+        "signature",
+        "stamp"
+      ],
+      "title": "ElementType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Khối layout - đơn vị nhỏ nhất của tầng Raw. Chunk ở tầng 2 được ghép từ element.",
+  "properties": {
+    "element_id": {
+      "description": "stable_id('el', parse_id, page, reading_order)",
+      "title": "Element Id",
+      "type": "string"
+    },
+    "parse_id": {
+      "title": "Parse Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "type": {
+      "$ref": "#/$defs/ElementType"
+    },
+    "page": {
+      "minimum": 1,
+      "title": "Page",
+      "type": "integer"
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BBox"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reading_order": {
+      "minimum": 0,
+      "title": "Reading Order",
+      "type": "integer"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Element cha (heading chứa đoạn này).",
+      "title": "Parent Id"
+    },
+    "section_path": {
+      "description": "Đường mục từ gốc, ví dụ ['Điều 2', 'Khoản 1'].",
+      "items": {
+        "type": "string"
+      },
+      "title": "Section Path",
+      "type": "array"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "ocr_conf": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None nếu text lấy từ lớp text số, không OCR.",
+      "title": "Ocr Conf"
+    }
+  },
+  "required": [
+    "element_id",
+    "parse_id",
+    "doc_id",
+    "version",
+    "type",
+    "page",
+    "reading_order",
+    "text"
+  ],
+  "title": "Element",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:Element:0.1.0"
+}

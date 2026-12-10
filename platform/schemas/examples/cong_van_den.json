@@ -1,0 +1,455 @@
+{
+  "tang_1_raw": {
+    "source_document": {
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "source_system": "qlvb",
+      "source_ref": "VBD-2026-001234",
+      "doc_type": "cong_van_den"
+    },
+    "document_version": {
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "version": 1,
+      "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+      "mime_type": "application/pdf",
+      "file_uri": "s3://raw/21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03.pdf",
+      "page_count": 2,
+      "access": {
+        "classification": "internal",
+        "principals": [
+          "unit:van_phong",
+          "role:lanh_dao",
+          "u:nguyenvana"
+        ],
+        "acl_version": 3
+      },
+      "status": "active",
+      "ingested_at": "2026-11-30T09:00:00Z"
+    },
+    "parse_run": {
+      "parse_id": "parse_27b01350c9709acaf3bf7ace",
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "version": 1,
+      "parser": "docling",
+      "parser_version": "2.60.0",
+      "config_hash": "cfg-a1",
+      "docling_uri": "s3://parse/doc_46cc53d372f40ef1fee81b76/1/parse_27b01350c9709acaf3bf7ace.json",
+      "pages_ocr": 2,
+      "avg_ocr_conf": 0.93,
+      "valid_diacritic_ratio": 0.991
+    },
+    "elements": [
+      {
+        "element_id": "el_fc6e8ddb3948a20db7f282d2",
+        "parse_id": "parse_27b01350c9709acaf3bf7ace",
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "type": "paragraph",
+        "page": 1,
+        "bbox": {
+          "x0": 60.0,
+          "y0": 80.0,
+          "x1": 220.0,
+          "y1": 96.0
+        },
+        "reading_order": 0,
+        "parent_id": null,
+        "section_path": [],
+        "text": "Số: 1234/UBND-VP",
+        "ocr_conf": 0.94
+      },
+      {
+        "element_id": "el_07e68f31d05f29b105cd3ac1",
+        "parse_id": "parse_27b01350c9709acaf3bf7ace",
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "type": "title",
+        "page": 1,
+        "bbox": {
+          "x0": 60.0,
+          "y0": 110.0,
+          "x1": 400.0,
+          "y1": 128.0
+        },
+        "reading_order": 1,
+        "parent_id": null,
+        "section_path": [],
+        "text": "V/v triển khai kế hoạch chuyển đổi số năm 2027",
+        "ocr_conf": 0.94
+      },
+      {
+        "element_id": "el_622b5a001b5e928dd99d3bed",
+        "parse_id": "parse_27b01350c9709acaf3bf7ace",
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "type": "heading",
+        "page": 1,
+        "bbox": {
+          "x0": 60.0,
+          "y0": 160.0,
+          "x1": 300.0,
+          "y1": 176.0
+        },
+        "reading_order": 2,
+        "parent_id": "el_07e68f31d05f29b105cd3ac1",
+        "section_path": [],
+        "text": "1. Nhiệm vụ trọng tâm",
+        "ocr_conf": 0.94
+      },
+      {
+        "element_id": "el_f0da86d1702573cb80b44e1a",
+        "parse_id": "parse_27b01350c9709acaf3bf7ace",
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "type": "paragraph",
+        "page": 1,
+        "bbox": {
+          "x0": 60.0,
+          "y0": 180.0,
+          "x1": 540.0,
+          "y1": 230.0
+        },
+        "reading_order": 3,
+        "parent_id": "el_622b5a001b5e928dd99d3bed",
+        "section_path": [
+          "1. Nhiệm vụ trọng tâm"
+        ],
+        "text": "Sở Thông tin và Truyền thông chủ trì, phối hợp các sở, ngành triển khai nền tảng AI dùng chung, hoàn thành trước ngày 30/6/2027.",
+        "ocr_conf": 0.94
+      },
+      {
+        "element_id": "el_52953a2aaf747b0f2063430c",
+        "parse_id": "parse_27b01350c9709acaf3bf7ace",
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "type": "paragraph",
+        "page": 2,
+        "bbox": {
+          "x0": 60.0,
+          "y0": 80.0,
+          "x1": 540.0,
+          "y1": 120.0
+        },
+        "reading_order": 4,
+        "parent_id": "el_622b5a001b5e928dd99d3bed",
+        "section_path": [
+          "1. Nhiệm vụ trọng tâm"
+        ],
+        "text": "Căn cứ Quyết định số 2847/QĐ-BKHCN, các đơn vị bảo đảm dữ liệu không rời khỏi hạ tầng nội bộ.",
+        "ocr_conf": 0.94
+      }
+    ],
+    "canonical_record": {
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "version": 1,
+      "parse_id": "parse_27b01350c9709acaf3bf7ace",
+      "title": "V/v triển khai kế hoạch chuyển đổi số năm 2027",
+      "fields": [
+        {
+          "name": "so_ky_hieu",
+          "value": "1234/UBND-VP",
+          "source_element_ids": [
+            "el_fc6e8ddb3948a20db7f282d2"
+          ],
+          "confidence": 0.98,
+          "extractor": "kie-qwen-small",
+          "extractor_version": "0.3",
+          "validated_against_source": true
+        },
+        {
+          "name": "ngay_ban_hanh",
+          "value": "2026-11-25",
+          "source_element_ids": [],
+          "confidence": 1.0,
+          "extractor": "source_db",
+          "extractor_version": "-",
+          "validated_against_source": true
+        },
+        {
+          "name": "co_quan_ban_hanh",
+          "value": "UBND tỉnh",
+          "source_element_ids": [
+            "el_fc6e8ddb3948a20db7f282d2"
+          ],
+          "confidence": 0.9,
+          "extractor": "kie-qwen-small",
+          "extractor_version": "0.3",
+          "validated_against_source": true
+        },
+        {
+          "name": "trich_yeu",
+          "value": "V/v triển khai kế hoạch chuyển đổi số năm 2027",
+          "source_element_ids": [
+            "el_07e68f31d05f29b105cd3ac1"
+          ],
+          "confidence": 0.97,
+          "extractor": "kie-qwen-small",
+          "extractor_version": "0.3",
+          "validated_against_source": null
+        }
+      ],
+      "access": {
+        "classification": "internal",
+        "principals": [
+          "unit:van_phong",
+          "role:lanh_dao",
+          "u:nguyenvana"
+        ],
+        "acl_version": 3
+      },
+      "status": "active",
+      "extra": {}
+    }
+  },
+  "tang_2_semantic": {
+    "chunk": {
+      "chunk_id": "ch_1deb8ce4326272d7b5527b27",
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "version": 1,
+      "parse_id": "parse_27b01350c9709acaf3bf7ace",
+      "ordinal": 0,
+      "element_ids": [
+        "el_f0da86d1702573cb80b44e1a",
+        "el_52953a2aaf747b0f2063430c"
+      ],
+      "parent_chunk_id": null,
+      "section_path": [
+        "1. Nhiệm vụ trọng tâm"
+      ],
+      "page_span": [
+        1,
+        2
+      ],
+      "text": "Sở Thông tin và Truyền thông chủ trì, phối hợp các sở, ngành triển khai nền tảng AI dùng chung, hoàn thành trước ngày 30/6/2027.\nCăn cứ Quyết định số 2847/QĐ-BKHCN, các đơn vị bảo đảm dữ liệu không rời khỏi hạ tầng nội bộ.",
+      "text_vi_seg": "Sở Thông_tin và Truyền_thông chủ_trì , phối_hợp các sở , ngành triển_khai nền_tảng AI dùng_chung ...",
+      "context_header": "1234/UBND-VP | V/v triển khai kế hoạch chuyển đổi số năm 2027 | 1. Nhiệm vụ trọng tâm",
+      "token_count": 58,
+      "access": {
+        "classification": "internal",
+        "principals": [
+          "unit:van_phong",
+          "role:lanh_dao",
+          "u:nguyenvana"
+        ],
+        "acl_version": 3
+      },
+      "status": "active",
+      "lineage": {
+        "doc_id": "doc_46cc53d372f40ef1fee81b76",
+        "version": 1,
+        "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+        "producer": "chunker-structural",
+        "producer_version": "1.0",
+        "run_id": "run-2026-11-30-001",
+        "created_at": "2026-11-30T09:00:00Z"
+      }
+    },
+    "indexed_chunk": {
+      "chunk_id": "ch_1deb8ce4326272d7b5527b27",
+      "doc_id": "doc_46cc53d372f40ef1fee81b76",
+      "version": 1,
+      "text_vi_seg": "Sở Thông_tin và Truyền_thông chủ_trì , phối_hợp các sở , ngành triển_khai nền_tảng AI dùng_chung ...",
+      "dense": [
+        0.012,
+        -0.044,
+        0.087
+      ],
+      "sparse": {
+        "chuyển_đổi_số": 0.41,
+        "nền_tảng": 0.33
+      },
+      "principals": [
+        "unit:van_phong",
+        "role:lanh_dao",
+        "u:nguyenvana"
+      ],
+      "classification": "internal",
+      "acl_version": 3,
+      "filters": {
+        "ngay_ban_hanh": "2026-11-25",
+        "co_quan": "UBND tỉnh",
+        "loai_van_ban": "cong_van_den"
+      }
+    }
+  },
+  "tang_3_graph": {
+    "entities": [
+      {
+        "entity_id": "ent_f1154d898bef9cea58600a57",
+        "type": "van_ban",
+        "canonical_name": "Công văn 1234/UBND-VP",
+        "canonical_key": "doc_46cc53d372f40ef1fee81b76",
+        "aliases": [],
+        "external_ref": "doc_46cc53d372f40ef1fee81b76",
+        "status": "active"
+      },
+      {
+        "entity_id": "ent_0070d2c0053c21295457ac07",
+        "type": "co_quan",
+        "canonical_name": "Ủy ban nhân dân tỉnh",
+        "canonical_key": "ủy ban nhân dân tỉnh",
+        "aliases": [
+          "UBND tỉnh"
+        ],
+        "external_ref": null,
+        "status": "active"
+      },
+      {
+        "entity_id": "ent_d101ee7788423afaf5d5a9e9",
+        "type": "co_quan",
+        "canonical_name": "Sở Thông tin và Truyền thông",
+        "canonical_key": "sở thông tin và truyền thông",
+        "aliases": [
+          "Sở TT&TT"
+        ],
+        "external_ref": null,
+        "status": "active"
+      },
+      {
+        "entity_id": "ent_50a9a97de7d4f86043bc92c2",
+        "type": "van_ban",
+        "canonical_name": "Quyết định 2847/QĐ-BKHCN",
+        "canonical_key": "quyết định 2847/qđ-bkhcn",
+        "aliases": [],
+        "external_ref": null,
+        "status": "active"
+      }
+    ],
+    "mentions": [
+      {
+        "mention_id": "men_6ca7375a67e1ffa55d57d248",
+        "entity_id": "ent_d101ee7788423afaf5d5a9e9",
+        "chunk_id": "ch_1deb8ce4326272d7b5527b27",
+        "element_id": "el_f0da86d1702573cb80b44e1a",
+        "span": [
+          0,
+          28
+        ],
+        "surface": "Sở Thông tin và Truyền thông",
+        "confidence": 0.95,
+        "lineage": {
+          "doc_id": "doc_46cc53d372f40ef1fee81b76",
+          "version": 1,
+          "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+          "producer": "ner-vi",
+          "producer_version": "0.2",
+          "run_id": "run-2026-11-30-001",
+          "created_at": "2026-11-30T09:00:00Z"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "relation_id": "rel_46ffd4ab78b88f806270f570",
+        "src": "ent_0070d2c0053c21295457ac07",
+        "type": "ban_hanh",
+        "dst": "ent_f1154d898bef9cea58600a57",
+        "evidence_chunk_ids": [
+          "ch_1deb8ce4326272d7b5527b27"
+        ],
+        "method": "deterministic",
+        "confidence": 1.0,
+        "valid_from": "2026-11-25",
+        "valid_to": null,
+        "status": "active",
+        "lineage": {
+          "doc_id": "doc_46cc53d372f40ef1fee81b76",
+          "version": 1,
+          "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+          "producer": "graph-builder",
+          "producer_version": "0.1",
+          "run_id": "run-2026-11-30-001",
+          "created_at": "2026-11-30T09:00:00Z"
+        }
+      },
+      {
+        "relation_id": "rel_5e187e631774b81988e855eb",
+        "src": "ent_f1154d898bef9cea58600a57",
+        "type": "giao_xu_ly",
+        "dst": "ent_d101ee7788423afaf5d5a9e9",
+        "evidence_chunk_ids": [
+          "ch_1deb8ce4326272d7b5527b27"
+        ],
+        "method": "llm",
+        "confidence": 0.88,
+        "valid_from": null,
+        "valid_to": null,
+        "status": "active",
+        "lineage": {
+          "doc_id": "doc_46cc53d372f40ef1fee81b76",
+          "version": 1,
+          "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+          "producer": "graph-builder",
+          "producer_version": "0.1",
+          "run_id": "run-2026-11-30-001",
+          "created_at": "2026-11-30T09:00:00Z"
+        }
+      },
+      {
+        "relation_id": "rel_9dbf143eebd15459cb0424bb",
+        "src": "ent_f1154d898bef9cea58600a57",
+        "type": "can_cu",
+        "dst": "ent_50a9a97de7d4f86043bc92c2",
+        "evidence_chunk_ids": [
+          "ch_1deb8ce4326272d7b5527b27"
+        ],
+        "method": "deterministic",
+        "confidence": 0.97,
+        "valid_from": null,
+        "valid_to": null,
+        "status": "active",
+        "lineage": {
+          "doc_id": "doc_46cc53d372f40ef1fee81b76",
+          "version": 1,
+          "content_sha256": "21ad77c5159b79358e4e33e1393035c042e67baf374f85137b90b201ecc19c03",
+          "producer": "graph-builder",
+          "producer_version": "0.1",
+          "run_id": "run-2026-11-30-001",
+          "created_at": "2026-11-30T09:00:00Z"
+        }
+      }
+    ]
+  },
+  "hop_dong_ra_dify": {
+    "records": [
+      {
+        "content": "Sở Thông tin và Truyền thông chủ trì, phối hợp các sở, ngành triển khai nền tảng AI dùng chung, hoàn thành trước ngày 30/6/2027.\nCăn cứ Quyết định số 2847/QĐ-BKHCN, các đơn vị bảo đảm dữ liệu không rời khỏi hạ tầng nội bộ.",
+        "score": 0.83,
+        "title": "V/v triển khai kế hoạch chuyển đổi số năm 2027",
+        "metadata": {
+          "doc_id": "doc_46cc53d372f40ef1fee81b76",
+          "version": 1,
+          "chunk_id": "ch_1deb8ce4326272d7b5527b27",
+          "page_span": [
+            1,
+            2
+          ],
+          "bboxes": [
+            [
+              1,
+              {
+                "x0": 60.0,
+                "y0": 180.0,
+                "x1": 540.0,
+                "y1": 230.0
+              }
+            ],
+            [
+              2,
+              {
+                "x0": 60.0,
+                "y0": 80.0,
+                "x1": 540.0,
+                "y1": 120.0
+              }
+            ]
+          ],
+          "section_path": [
+            "1. Nhiệm vụ trọng tâm"
+          ],
+          "so_ky_hieu": "1234/UBND-VP",
+          "ngay_ban_hanh": "2026-11-25"
+        }
+      }
+    ]
+  }
+}

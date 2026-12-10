@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "description": "Một lần parse một phiên bản. Đổi parser/config -> parse_id mới, phiên bản cũ vẫn giữ.",
+  "properties": {
+    "parse_id": {
+      "description": "stable_id('parse', doc_id, version, parser, parser_version, config_hash)",
+      "title": "Parse Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "integer"
+    },
+    "parser": {
+      "examples": [
+        "docling"
+      ],
+      "title": "Parser",
+      "type": "string"
+    },
+    "parser_version": {
+      "title": "Parser Version",
+      "type": "string"
+    },
+    "config_hash": {
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "docling_uri": {
+      "description": "DoclingDocument JSON đầy đủ trên object store.",
+      "title": "Docling Uri",
+      "type": "string"
+    },
+    "pages_ocr": {
+      "description": "Số trang phải OCR (ảnh quét).",
+      "minimum": 0,
+      "title": "Pages Ocr",
+      "type": "integer"
+    },
+    "avg_ocr_conf": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Avg Ocr Conf"
+    },
+    "valid_diacritic_ratio": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Tỷ lệ âm tiết tiếng Việt có dấu hợp lệ.",
+      "title": "Valid Diacritic Ratio"
+    }
+  },
+  "required": [
+    "parse_id",
+    "doc_id",
+    "version",
+    "parser",
+    "parser_version",
+    "config_hash",
+    "docling_uri",
+    "pages_ocr"
+  ],
+  "title": "ParseRun",
+  "type": "object",
+  "$id": "urn:aiplatform:schema:ParseRun:0.1.0"
+}
