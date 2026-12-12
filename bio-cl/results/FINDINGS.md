@@ -301,3 +301,17 @@ Phụ lục mới gồm các mục:
 - **E. Giấy phép.**
 
 Phần thân paper vẫn 6 trang; tổng cộng 7 trang tính cả tài liệu tham khảo và phụ lục.
+
+## Gán nhãn bằng LLM (Claude Opus 5.5), blind — KHÔNG phải human validation (2026-12-12)
+
+File: `annotation/llm_claude_labels.xlsx` (200 dòng Task A + 100 dòng Task B), gán nhãn mù (không mở key_A/key_B), theo `annotation/HUONG_DAN.md`.
+Chấm bằng `python code/score_annotation.py annotation/llm_claude_labels.xlsx`:
+
+| So sánh | Agreement | κ |
+|---|---|---|
+| A vs judge Qwen3-32B (n=200) | 0.850 | 0.746 |
+| A vs judge Mistral-24B (n=100) | 0.920 | 0.866 |
+| B vs support judge (n=100) | 0.790 | 0.579 |
+
+Độ chính xác theo phương pháp trên mẫu (Claude / judge, %): closed 38/40, both 45/50, CAD 52/50, route 60/58, RCD 70/62 → thứ hạng RCD cao nhất được giữ nguyên.
+Support judge chỉ đạt κ vừa phải → subset "answerable" là xấp xỉ; đã ghi vào Limitations. Vẫn cần clinician gán nhãn (TBD giữ trong paper).
