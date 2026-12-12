@@ -315,3 +315,6 @@ Chấm bằng `python code/score_annotation.py annotation/llm_claude_labels.xlsx
 
 Độ chính xác theo phương pháp trên mẫu (Claude / judge, %): closed 38/40, both 45/50, CAD 52/50, route 60/58, RCD 70/62 → thứ hạng RCD cao nhất được giữ nguyên.
 Support judge chỉ đạt κ vừa phải → subset "answerable" là xấp xỉ; đã ghi vào Limitations. Vẫn cần clinician gán nhãn (TBD giữ trong paper).
+
+## Quyết định: không làm human validation (2026-12-12)
+Người dùng chọn hướng 2. Đã bỏ hết \TBD trong paper; độ tin cậy của judge dựa trên đồng thuận giữa 3 LLM khác họ (Qwen, Mistral, Claude), ghi rõ trong Limitations là chưa có chuyên gia y khoa kiểm tra và các judge có thể có sai số chung. Paper hứa công bố mẫu, hướng dẫn và toàn bộ nhãn.
