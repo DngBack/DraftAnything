@@ -1,0 +1,40 @@
+Detected NVIDIA Hopper (sm90) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 161/435 [00:00<00:00, 1554.70it/s]Loading weights:  86%|████████▌ | 373/435 [00:00<00:00, 1868.51it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 1853.79it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+repeat 0 EM=0.78 logp=-0.34
+repeat 128 EM=1.00 logp=-0.04
+repeat 256 EM=0.97 logp=-0.05
+repeat 512 EM=0.97 logp=-0.05
+repeat 1024 EM=1.00 logp=-0.08
+repeat 2048 EM=0.95 logp=-0.09
+repeat 4096 EM=0.97 logp=-0.09
+wiki 0 EM=0.75 logp=-0.36
+wiki 128 EM=0.93 logp=-0.09
+wiki 256 EM=0.85 logp=-0.19
+wiki 512 EM=0.75 logp=-0.23
+wiki 1024 EM=0.78 logp=-0.30
+wiki 2048 EM=0.45 logp=-0.51
+wiki 4096 EM=0.25 logp=-0.82
+kv 0 EM=0.78 logp=-0.32
+kv 128 EM=0.93 logp=-0.28
+kv 256 EM=0.88 logp=-0.40
+kv 512 EM=0.62 logp=-0.75
+kv 1024 EM=0.30 logp=-1.13
+kv 2048 EM=0.07 logp=-1.54
+kv 4096 EM=0.00 logp=-1.73
+randwords 0 EM=0.88 logp=-0.31
+randwords 128 EM=1.00 logp=-0.09
+randwords 256 EM=0.95 logp=-0.11
+randwords 512 EM=1.00 logp=-0.14
+randwords 1024 EM=1.00 logp=-0.14
+randwords 2048 EM=0.95 logp=-0.21
+randwords 4096 EM=0.95 logp=-0.22
