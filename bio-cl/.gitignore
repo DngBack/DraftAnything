@@ -1,0 +1,16 @@
+# Third-party data (PMC full text, research-use-only DriftMed, nested TempoMed repo); rebuild with code/fetch_*.py and code/build_*.py
+data/
+# ACL style files (separate git clone)
+paper/acl-style/
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+# Run logs and job markers
+results/*.log
+results/*.out
+results/*.done
+results/*.queue
+__pycache__/
