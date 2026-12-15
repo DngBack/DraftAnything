@@ -89,3 +89,22 @@ Git chỉ chứa code, script, tài liệu và các kết quả nhỏ: `config.j
 4. **Chạy tiếp:** `scripts/resume.sh`. Mọi bước đều tự bỏ qua phần đã xong.
    - Nếu máy mới có GPU riêng, có thể tăng `VLLM_GPU_UTIL` hoặc `VLLM_KV_GB` cho vLLM.
    - Bỏ biến `PYTORCH_CUDA_ALLOC_CONF` nếu không cần.
+
+## Tạm dừng lần 2: 15/12/2026 12:07 UTC
+
+Người dùng yêu cầu tạm dừng để chuyển máy. Mọi job của project đã dừng. Các tiến trình `VLLM::EngineCore` còn thấy trên GPU thuộc user khác, không phải của project này.
+
+Trạng thái:
+- G2 đã train 28/29. Riêng `code_adafactor_lr2e-4_bs16` bị dừng giữa lúc train lại; `resume.sh` sẽ xóa run dở đó và train lại.
+- Số run đã có đủ nhãn judge Qwen3Guard: 7/39.
+- Số run đã đánh giá đầy đủ theo giao thức vLLM (`eval_vllm.jsonl`): 0/39.
+- Granite (`eval_vllm.py granite`) chưa chạy.
+
+Chạy tiếp, trên máy này hoặc máy mới sau khi làm theo mục "Chuyển máy":
+```bash
+scripts/resume.sh                               # train lane + eval worker
+setsid nohup scripts/retrain_failed.sh >> runs/retrain.log 2>&1 < /dev/null &
+# sau khi worker in "ALL DONE":
+.venv/bin/python src/eval_vllm.py granite runs/g1/q17_*_s0 runs/g1b/q17_*_s0 runs/g2/q17_*_s0
+.venv/bin/python scripts/analyze_v2.py runs/g1 runs/g1b runs/g2 --out runs/analysis_v2
+```
