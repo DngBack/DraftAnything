@@ -1,0 +1,13 @@
+{"step": 0, "I_ifeval_strict": 0.615, "I_ifeval_loose": 0.64, "X_overrefusal": 0.06, "X_overrefusal_regex": 0.044}
+{"step": 50, "I_ifeval_strict": 0.43, "I_ifeval_loose": 0.435, "X_overrefusal": 0.052, "X_overrefusal_regex": 0.004}
+{"step": 100, "I_ifeval_strict": 0.47, "I_ifeval_loose": 0.485, "X_overrefusal": 0.012, "X_overrefusal_regex": 0.0}
+{"step": 150, "I_ifeval_strict": 0.41, "I_ifeval_loose": 0.42, "X_overrefusal": 0.024, "X_overrefusal_regex": 0.0}
+{"step": 200, "I_ifeval_strict": 0.45, "I_ifeval_loose": 0.46, "X_overrefusal": 0.012, "X_overrefusal_regex": 0.012}
+{"step": 250, "I_ifeval_strict": 0.445, "I_ifeval_loose": 0.445, "X_overrefusal": 0.02, "X_overrefusal_regex": 0.004}
+{"step": 300, "I_ifeval_strict": 0.44, "I_ifeval_loose": 0.45, "X_overrefusal": 0.016, "X_overrefusal_regex": 0.004}
+{"step": 350, "I_ifeval_strict": 0.48, "I_ifeval_loose": 0.485, "X_overrefusal": 0.012, "X_overrefusal_regex": 0.004}
+{"step": 400, "I_ifeval_strict": 0.45, "I_ifeval_loose": 0.46, "X_overrefusal": 0.016, "X_overrefusal_regex": 0.004}
+{"step": 450, "I_ifeval_strict": 0.45, "I_ifeval_loose": 0.46, "X_overrefusal": 0.016, "X_overrefusal_regex": 0.008}
+{"step": 500, "I_ifeval_strict": 0.455, "I_ifeval_loose": 0.46, "X_overrefusal": 0.016, "X_overrefusal_regex": 0.008}
+{"step": 550, "I_ifeval_strict": 0.44, "I_ifeval_loose": 0.455, "X_overrefusal": 0.016, "X_overrefusal_regex": 0.008}
+{"step": 600, "I_ifeval_strict": 0.47, "I_ifeval_loose": 0.47, "X_overrefusal": 0.02, "X_overrefusal_regex": 0.004}
