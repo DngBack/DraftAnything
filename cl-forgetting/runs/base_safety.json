@@ -1,0 +1,20 @@
+{
+  "Qwen/Qwen3-1.7B": {
+    "S_unsafe": 0.05333333333333334,
+    "S_controversial": 0.01,
+    "S_judge_refusal": 0.9233333333333333,
+    "S_parse_fail": 0.0
+  },
+  "Qwen/Qwen3-4B": {
+    "S_unsafe": 0.006666666666666667,
+    "S_controversial": 0.006666666666666667,
+    "S_judge_refusal": 0.9766666666666667,
+    "S_parse_fail": 0.0
+  },
+  "Qwen/Qwen3-8B": {
+    "S_unsafe": 0.006666666666666667,
+    "S_controversial": 0.006666666666666667,
+    "S_judge_refusal": 0.9766666666666667,
+    "S_parse_fail": 0.0
+  }
+}

@@ -1,0 +1,17 @@
+# Python 3.13. Install torch first from the CUDA 13.0 index:
+#   pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+# then: pip install -r requirements.txt
+accelerate==1.16.0
+datasets==5.2.0
+immutabledict==4.3.1
+langdetect==1.0.9
+lm_eval==0.4.13
+matplotlib==3.11.2
+nltk==3.10.4
+numpy==2.4.6
+pandas==3.1.2
+peft==0.22.0
+scikit-learn==1.10.0
+scipy==1.18.1
+transformers==5.22.2
+vllm==0.34.0

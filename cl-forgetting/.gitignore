@@ -1,0 +1,19 @@
+# environment / caches (recreate: see docs/STATUS.md, section "Chuyển máy")
+.venv/
+data/
+__pycache__/
+*.pyc
+
+# large artifacts: copy with rsync, not git
+# LoRA checkpoints (~0.8 GB per run)
+runs/**/step_*/
+# cached K-FAC statistics (~2.2 GB each)
+runs/**/*.pt
+# raw generations + judge labels (HF-era and vLLM, ~260 MB total)
+runs/**/gens/
+runs/**/gens_vllm/
+# smoke test and analysis symlink farm
+runs/smoke/
+runs/g1_all/
+# verbose stdout logs
+runs/**/*.log

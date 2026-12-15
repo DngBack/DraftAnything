@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "task": "code",
+  "optim": "sgdm",
+  "lr": 0.05,
+  "steps": 300,
+  "bs": 16,
+  "max_len": 512,
+  "micro_bs": 4,
+  "rank": 16,
+  "targets": "all-linear",
+  "save_every": 50,
+  "dense_early": "5,10,20,30,80",
+  "warmup": 0.06,
+  "seed": 0,
+  "out": "runs/g2/q17_code_sgdm_lr5e-2_bs16_s0"
+}

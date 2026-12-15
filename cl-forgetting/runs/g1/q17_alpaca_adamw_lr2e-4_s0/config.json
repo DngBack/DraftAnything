@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "task": "alpaca",
+  "optim": "adamw",
+  "lr": 0.0002,
+  "steps": 600,
+  "bs": 16,
+  "max_len": 512,
+  "rank": 16,
+  "targets": "all-linear",
+  "save_every": 50,
+  "warmup": 0.06,
+  "seed": 0,
+  "out": "runs/g1/q17_alpaca_adamw_lr2e-4_s0"
+}
