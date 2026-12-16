@@ -1,0 +1,13 @@
+# training logs/results and data are kept out of git
+data/
+results/
+*.log
+*.pt
+code/queue.txt
+code/queue.lock
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/acl-style/

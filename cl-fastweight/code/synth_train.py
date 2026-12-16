@@ -177,7 +177,7 @@ def main():
     ap.add_argument("--n_q", type=int, default=48)
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--bs", type=int, default=128)
-    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--mode", default="sar", choices=["sar", "span"])
     ap.add_argument("--head_dim", type=int, default=0)
@@ -192,7 +192,7 @@ def main():
     task = Task()
     model = Model(a.kind, task.vocab, a.d, a.H, a.layers).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.1, betas=(0.9, 0.98))
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.steps, pct_start=0.05)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.steps, pct_start=0.1)
     cfg = dict(n_pair=a.n_pair, n_q=a.n_q, eval_lams=[0.0, 0.25, 0.5, 0.75], eval_segs=[2, 4, 8])
     t0 = time.time(); log = []
     for step in range(1, a.steps + 1):

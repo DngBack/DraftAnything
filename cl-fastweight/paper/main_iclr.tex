@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref,url,xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\snr}{\mathrm{SNR}}
+
+\title{Fast Weights Forget Like Continual Learners:\\ An Exact Theory of In-Context Forgetting in Delta-Rule Sequence Models}
+\author{Anonymous authors\\Paper under double-blind review}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear-attention and delta-rule layers (DeltaNet, Gated DeltaNet, KDA) now power production hybrid language models, yet we lack a quantitative account of \emph{what they forget, and why}. We observe that the recurrent state of these layers is itself a continual learner: an online linear regressor that is trained, token by token, on a non-stationary stream of key--value ``tasks''. Importing the theory of continual linear regression, we derive closed-form laws for in-context forgetting. (i) For random keys, the retrieval signal-to-noise ratio of an association written $m$ steps ago is $\snr(m)=1/(e^{2m/d}-1)$ for DeltaNet, versus a lag-independent $d/(N-1)$ for linear attention; with write strength $\beta$ and decay $\alpha$ we obtain the full stability--plasticity trade-off, in which forgetting is governed by cumulative \emph{write mass} and \emph{decay mass}, not token count. (ii) For two segments whose key subspaces have principal-angle cosines $c$ and whose targets correlate with $\rho$, forgetting is $c^2+c^4(1-2\rho)$, so that \emph{intermediate} similarity is the most harmful, mirroring catastrophic forgetting in weight space. (iii) An exact second-moment recursion yields a phase map showing that scalar decay helps only for short, conflicting segments and otherwise hurts both stability and plasticity. All predictions match Monte-Carlo simulation to within 2\%. Empirically, a pretrained 1.3B Gated DeltaNet forgets the oldest of eight facts after 4k tokens of same-template facts (0\% recall) but not after 4k tokens of repetitive or random text (95--97\%), and its long-memory heads learn near-unit decay with small write strengths, as the theory prescribes for long horizons. Guided by the theory, we propose \emph{Subspace-Aligned Decay} (SAD), which restricts forgetting to the channels occupied by recent keys. \todo{SAD results summary.}
+\end{abstract}
+
+\section{Introduction}
+Catastrophic forgetting---the loss of earlier knowledge when a learner is trained on new data---has been studied for decades as a property of \emph{slow} weights \citep{mccloskey1989catastrophic,french1999catastrophic,kirkpatrick2017overcoming}. A different kind of learner has meanwhile become central to sequence modelling: the \emph{fast-weight} state of linear attention and its delta-rule descendants \citep{schlag2021linear,yang2024deltanet,yang2025gated,kimi2025linear}. These layers maintain a matrix memory $S_t$ that is updated online by an error-correcting rule,
+\begin{equation}
+S_t=\alpha_t S_{t-1}\left(I-\beta_t k_tk_t^\top\right)+\beta_t v_tk_t^\top,\qquad \hat y_t=S_tq_t,
+\label{eq:gdn}
+\end{equation}
+which is one step of stochastic gradient descent (Widrow--Hoff/NLMS, \citealp{widrow1960adaptive}) on $\tfrac12\|Sk_t-v_t\|^2$ with weight decay $1-\alpha_t$ \citep{liu2024longhorn,wang2025testtime,behrouz2025miras}. Every context is therefore a sequence of regression tasks presented to a learner with a fixed capacity, a learning rate and a forgetting gate: exactly the continual-learning setting, played out within a single forward pass.
+
+This paper takes that analogy literally. We import the analytic theory of continual linear regression \citep{evron2022catastrophic,goldfarb2024joint,lin2023theory} into the recurrent state of delta-rule layers and obtain closed-form, simulation-exact laws for \emph{in-context forgetting}. Our contributions are:
+\begin{enumerate}
+\item \textbf{A forgetting law for fast weights} (Thm.~\ref{thm:snr}). We compute signal and crosstalk of a retrieved association as a function of lag, key dimension, write strength and decay, for linear attention, DeltaNet and Gated DeltaNet. The law separates two forgetting channels---overwriting/decay of the signal and accumulation of crosstalk---and shows that the relevant clock is cumulative write and decay mass (Prop.~\ref{prop:clock}).
+\item \textbf{Segment-level forgetting} (Thm.~\ref{thm:seg}). For two in-context ``tasks'' with overlapping key subspaces and partially conflicting targets we obtain $F_\infty=\frac1r\sum_i[c_i^2+c_i^4(1-2\rho)]$, implying that intermediate similarity is worst, and an exact finite-length recursion that yields a \emph{decay phase map}.
+\item \textbf{Evidence in trained and pretrained models.} In a pretrained 1.3B Gated DeltaNet, forgetting depends on the content of intervening text rather than its length; trained models select write strengths and decays consistent with the theory's stability--plasticity trade-off.
+\item \textbf{Subspace-Aligned Decay (SAD)}, a drop-in, kernel-compatible forgetting gate derived from Thm.~\ref{thm:seg}. \todo{results}
+\end{enumerate}
+
+\section{Related work}
+\textbf{Fast weights and delta-rule sequence models.} The delta rule was introduced to linear transformers by \citet{schlag2021linear}, parallelised by \citet{yang2024deltanet} and gated by \citet{yang2025gated}; KDA adds channel-wise decay \citep{kimi2025linear}, and RWKV-7, DeltaProduct and Gated DeltaNet-2 generalise the transition \citep{peng2025rwkv7,siems2025deltaproduct,gdn2_2026}. Online-learning views motivate step sizes and objectives \citep{liu2024longhorn,wang2025testtime,behrouz2025titans,behrouz2025miras,sun2024learning}; MesaNet solves the in-context least-squares problem exactly \citep{vonoswald2025mesanet}. Most related, Kaczmarz Linear Attention \citep{zou2026kaczmarz} interprets a single GDN write as a Kaczmarz projection, and FALCON \citep{zhang2026falcon} designs fast-weight updates from a continual-learning perspective. Neither derives multi-step or multi-segment forgetting, the role of subspace overlap, or the decay trade-off.
+
+\textbf{Capacity, recency and interference in recurrent models.} Recall capacity is tied to state size \citep{arora2023zoology,chen2024stuffed}; SSMs and linear attention exhibit recency bias \citep{wang2025recency}; LLMs suffer proactive interference from streams of key--value updates \citep{wang2025pi}. Classical palimpsest models of Hopfield networks show exponential forgetting with bounded synapses \citep{nadal1986networks,parisi1986memory,amit1994learning}, and adaptive-filter theory analyses LMS tracking \citep{haykin2002adaptive}. Our results connect these lines to the continual-learning literature and to modern gated delta rules.
+
+\textbf{Theory of continual learning.} \citet{evron2022catastrophic} show that sequential least squares with rank-one tasks is the Kaczmarz method and bound forgetting through principal angles; \citet{goldfarb2024joint} and \citet{lin2023theory} establish non-monotone dependence on task similarity; \citet{ramasesh2021anatomy} observe that intermediate similarity is worst empirically. In-context continual learning has been analysed for linear self-attention trained to do in-context learning \citep{li2026incontext}; \citet{irie2025automating,bonnet2026palimpsa} discuss in-context catastrophic forgetting. We study the recurrent state itself, including finite step sizes and decay gates that the slow-weight theory does not cover.
+
+\section{Theory}
+\label{sec:theory}
+\paragraph{Setup.} Consider Eq.~\eqref{eq:gdn} with $\|k_t\|=1$, and write $A_t=\alpha_t(I-\beta_tk_tk_t^\top)$, $\Phi_{t\to T}=A_{t+1}\cdots A_T$. Unrolling, $S_T=\sum_t\beta_tv_tk_t^\top\Phi_{t\to T}$, so reading a stored key $k_\tau$ returns $S_Tk_\tau=\sum_t\beta_tv_tc_t$ with $c_t=k_t^\top\Phi_{t\to T}k_\tau$. The $t=\tau$ term is the \emph{signal}; all other terms are \emph{crosstalk}. Unless stated otherwise keys are i.i.d.\ uniform on $S^{d-1}$ and values are i.i.d., zero-mean, independent of keys; errors are normalised by $\E\|v\|^2$.
+
+\begin{lemma}[isotropic moments]\label{lem:iso}
+For $k$ uniform on the unit sphere of an $r$-dimensional subspace with projector $P$: $\E[kk^\top]=P/r$ and $\E[kk^\top Xkk^\top]=\frac{PXP+PX^\top P+\mathrm{tr}(PX)P}{r(r+2)}$. In particular $\E[(I-\beta kk^\top)^2]=I-\frac{\beta(2-\beta)}{r}P$.
+\end{lemma}
+
+\begin{theorem}[forgetting law]\label{thm:snr}
+With constant gates and a stationary past, the signal coefficient and crosstalk of an item read $m$ writes after it was stored are
+\begin{align*}
+a(m)&=\beta p^m,\qquad p=\alpha\!\left(1-\tfrac{\beta}{d}\right),\qquad q=\alpha^2\!\left(1-\tfrac{\beta(2-\beta)}{d}\right),\\
+n(m)&=\frac{\beta^2}{d(1-q)}\Big[1-q^m+\alpha^2\big((1-\beta)^2p^{2m}+q^m-p^{2m}\big)\Big],\qquad \snr(m)=a(m)^2/n(m).
+\end{align*}
+The mean is exact; the second moment is exact to leading order in $1/d$.
+\end{theorem}
+
+\begin{corollary}\label{cor:special}
+(a) DeltaNet ($\alpha=1$): $\snr(m)\approx\frac{\beta(2-\beta)}{e^{2\beta m/d}-\beta(2-\beta)}$, and $\snr(m)=1/(e^{2m/d}-1)$ at $\beta=1$; the span at which $\snr=1$ is $\frac{d}{2\beta}\ln(1+\beta(2-\beta))$. (b) Linear attention: $\snr=d/(N-1)$ for $N$ stored items, independent of lag. (c) The SNR depends on the key dimension only, not on the value dimension. (d) $\snr(0)$ increases with $\beta$ while the signal decays at rate $2\beta/d$: small write strengths trade plasticity for span. (e) Decay lowers the stationary crosstalk ($1-q\approx 2(1-\alpha)+\beta(2-\beta)/d$) but multiplies the signal by $\alpha^{2m}$; unlike the delta term it erases directions no new key touches.
+\end{corollary}
+
+\begin{proposition}[forgetting clock]\label{prop:clock}
+With token-dependent gates, $p^m$ and $q^m$ are replaced by $\prod_{t}\alpha_t(1-\beta_t/d)$ and $\prod_t\alpha_t^2(1-\beta_t(2-\beta_t)/d)$. To first order the log-signal decreases by $\sum_t[-\log\alpha_t+\beta_t/d]$: forgetting is driven by the \emph{write mass} $\sum_t\beta_t(2-\beta_t)/d$ and \emph{decay mass} $\sum_t-2\log\alpha_t$ of intervening tokens, not by their number.
+\end{proposition}
+
+\begin{theorem}[two segments]\label{thm:seg}
+Let segment $i\in\{1,2\}$ have keys uniform on an $r$-dimensional subspace $U_i$ and targets $v=W_ik$, with Gaussian $W_i$ of correlation $\rho$, and let $c_1,\dots,c_r$ be the cosines of the principal angles between $U_1$ and $U_2$. Running the delta rule ($\alpha=1$, any $\beta\in(0,2)$) to convergence on segment 1 and then on segment 2 gives normalised forgetting of segment 1
+\[F_\infty=\frac1r\sum_{i=1}^r\left[c_i^2+c_i^4(1-2\rho)\right].\]
+If a single similarity $\lambda$ controls both overlap and agreement ($c_i^2=\rho=\lambda$), then $F_\infty=\lambda+\lambda^2-2\lambda^3$, maximised at $\lambda^\star=(1+\sqrt7)/6\approx0.61$.
+\end{theorem}
+For finite segment lengths and decay, the block structure induced by principal angles reduces the second-moment dynamics to $2\times2$ matrices per angle; the resulting recursion (App.~\ref{app:proofs}) is exact up to the fourth-moment closure of Lemma~\ref{lem:iso}.
+
+\paragraph{Validation.} Fig.~\ref{fig:theory} compares the theory with Monte-Carlo simulation ($d=64$, 4000 trials for Thm.~\ref{thm:snr}; $d=64$, $r=16$, 512 trials for Thm.~\ref{thm:seg}). Thm.~\ref{thm:snr} matches within 1--2\% for all $(\alpha,\beta)$ tested and linear attention within 0.1\%; $F_\infty$ and the finite-length recursion match to $<0.003$ absolute.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.36\linewidth]{figs/snr_law.pdf}\hfill
+\includegraphics[width=0.62\linewidth]{figs/segment.pdf}
+\caption{\textbf{Theory vs.\ simulation.} Left: SNR vs.\ lag (dots: simulation; lines: Thm.~\ref{thm:snr}). Middle: forgetting of segment 1 vs.\ coupled similarity $\lambda$ (Thm.~\ref{thm:seg}); intermediate similarity is worst. Right: decay phase map from the exact recursion ($r=16$, $c^2=0.5$, $\rho=0$, $\beta=1$): for each new-segment length $L_2$, decay buys plasticity on short segments only at the price of more forgetting, and is dominated for long segments.}
+\label{fig:theory}
+\end{figure}
+
+\section{What pretrained and trained delta-rule models forget}
+\label{sec:empirical}
+\paragraph{A pretrained Gated DeltaNet.} We probe the 1.3B pure Gated DeltaNet of \citet{yang2025gated} (no attention layers). The prompt states eight facts (``The secret number of \textit{name} is \textit{dddd}.''), then $L$ distractor tokens of one of four types, then asks for the \emph{oldest} fact. Fig.~\ref{fig:probe} shows that the length of the distractor is a poor predictor of forgetting: after 4096 tokens recall is 97\% for a repeated sentence and 95\% for random words, but 25\% for Wikipedia and 0\% for other facts of the same template. Measuring the exact retention $q^\top\Phi_{t_0\to T}q$ of the query direction in every head from the model's own keys and gates, recall is carried by a few long-memory heads in the upper layers whose retention remains $0.6$--$0.9$ even after 4k tokens; the median head forgets within a few hundred tokens (decay mass $\gg$ write mass). For Wikipedia distractors the long-memory retention falls in step with recall (0.80$\to$0.37 as EM drops 0.92$\to$0.25), as Prop.~\ref{prop:clock} predicts. For same-template facts, the single-layer retention stays high while recall collapses; decoded answers are either values of distractor facts or numbers not present in context, the signature of crosstalk in a superposed readout. Per-layer crosstalk measured along the query direction underestimates this effect, indicating that template interference acts through the formation of the query in lower layers---a limitation of a single-layer theory.
+
+\paragraph{Training-free interventions do not help.} Reducing decay in the upper layers (scaling $\log\alpha$ by $0.5$ or $0.25$) leaves Wikipedia recall unchanged and \emph{lowers} same-template recall at 512 tokens ($0.60\to0.47$), consistent with Cor.~\ref{cor:special}(e): decay also clears crosstalk. Mean-centering keys at inference, motivated by reducing template overlap, breaks the model, because it shifts the key distribution the readout was trained on.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.40\linewidth]{figs/probe.pdf}\hspace{4mm}
+\includegraphics[width=0.40\linewidth]{figs/span.pdf}
+\caption{Left: recall of the oldest of eight facts in a pretrained 1.3B Gated DeltaNet after $L$ distractor tokens of four types. Right: recall accuracy with 512 stored pairs for 2-layer models trained on associative recall, vs.\ key dimension (mean$\pm$sd over seeds; diverged runs excluded).}
+\label{fig:probe}
+\end{figure}
+
+\paragraph{Trained models.} We train 2-layer DeltaNet and Gated DeltaNet models ($d_\text{model}=128$, two heads) on associative recall with $P\in[16,256]$ pairs. Capacity grows steeply with key dimension (Fig.~\ref{fig:probe}, right): with 512 pairs, DeltaNet reaches $0.01/0.10\text{--}0.26/0.61\text{--}0.68/0.84\text{--}0.91$ accuracy at $d_k=16/32/64/128$, and Gated DeltaNet is uniformly worse ($0.01/0.04\text{--}0.09/0.28\text{--}0.60/0.73\text{--}0.78$), as Cor.~\ref{cor:special}(e) predicts for a pure-recall task. The retrieval layer of every model learns $\alpha\approx1$ and small write strengths ($\beta\in[0.08,0.45]$), while the first layer---which binds keys to adjacent values---uses larger $\beta$ and, in Gated DeltaNet, strong decay. Small $\beta$ flattens the lag profile (Cor.~\ref{cor:special}(d)), which is what we observe: accuracy declines with lag only when the model is near capacity ($d_k=32$: $0.40\to0.22$ from lag 0 to 256). \todo{3-seed span2 numbers; key/value allocation result.}
+
+\section{Subspace-Aligned Decay}
+\label{sec:sad}
+Thm.~\ref{thm:seg} and the decay phase map suggest that the ideal forgetting operator when a new segment begins is a projection onto the \emph{new} key subspace $U_2$: conflicting content there must be cleared quickly, while content in directions orthogonal to $U_2$ should be kept. Scalar decay ($\alpha_tI$) erases everything; the delta term erases only along the current key, one direction at a time. SAD approximates $P_{U_2}$ by the diagonal of an exponential moving average of recent key energies and applies channel-wise decay along it:
+\[ e_t=(1-\rho_h)e_{t-1}+\rho_h\,(k_t\odot k_t),\qquad \log\alpha_{t,i}=g_t\cdot d\,\frac{e_{t,i}}{\sum_je_{t,j}},\]
+where $g_t\le0$ is the standard Gated DeltaNet log-decay and $\rho_h$ is a learned per-head rate. In the isotropic case SAD reduces to Gated DeltaNet; when segments occupy different channels it decays only the active ones. SAD uses the KDA chunked kernel unchanged, adds $H$ parameters per layer and one elementwise scan.
+
+\paragraph{Results.} \todo{SAR results table: SAD vs GDN vs KDA vs DeltaNet (same implementation), retention of old non-overwritten keys by age, plasticity on newest segment, update accuracy on overwritten keys; 3 seeds.}
+\todo{Language-model experiment at 125M--350M scale: perplexity, MQAR/RULER-style recall.}
+
+\section{Discussion and limitations}
+Our theory assumes random isotropic keys; trained models learn structured keys and small write strengths, so the theory predicts trained-model behaviour qualitatively (capacity scaling, the cost of decay, the role of small $\beta$) rather than per-query. Single-layer analysis does not capture interference that is mediated by query formation across layers, which dominates the same-template failure in the pretrained model. \todo{Discussion of SAD results; consolidation into slow weights as future work.}
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{refs}
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+\paragraph{Lemma~\ref{lem:iso}.} Write $k=Uz$ with $z$ uniform on $S^{r-1}$; use $\E z_iz_j=\delta_{ij}/r$ and $\E z_iz_jz_kz_l=(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/(r(r+2))$.
+
+\paragraph{Theorem~\ref{thm:snr}.} The signal follows from independence of $k_\tau$ and later keys: $\E c_\tau=k_\tau^\top\E[\Phi]k_\tau=p^m$. For $t>\tau$, $\E c_t^2=\frac1d\E\|\Phi_{t\to T}k_\tau\|^2=q^{T-t}/d$ since $\E[A^\top XA]=qX$ for $X\propto I$ (Lemma~\ref{lem:iso}). For $t<\tau$ the factor $A_\tau$ maps the surviving vector $w=\Phi_{\tau\to T}k_\tau=sk_\tau+w_\perp$ to $\alpha((1-\beta)sk_\tau+w_\perp)$, after which contraction is isotropic. Summing geometric series gives $n(m)$.
+
+\paragraph{Theorem~\ref{thm:seg}.} The delta rule leaves $S(I-P_2)$ unchanged and drives $SP_2\to W_2P_2$, so $S_\infty=W_2P_2+W_1P_1(I-P_2)$. Then $(S_\infty-W_1)P_1=(W_2-W_1P_1)P_2P_1$; using $\mathrm{tr}(P_1P_2P_1)=\sum c_i^2$, $\mathrm{tr}(P_1P_2P_1P_2P_1)=\sum c_i^4$ and $\E[W_1^\top W_2]=\rho I$ gives the claim. Maximising $\lambda+\lambda^2-2\lambda^3$ gives $1+2\lambda-6\lambda^2=0$.
+
+\paragraph{Finite-length recursion.} Track $Q=\E[S^\top S]$ and $C_j=\E[W_j^\top S]$ restricted to each $2\times2$ principal-angle block; each step applies Lemma~\ref{lem:iso} with the trace scaled by $r$. Code: \texttt{segment\_theory.py}.
+\end{document}

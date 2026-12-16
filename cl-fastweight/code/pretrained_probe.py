@@ -144,6 +144,14 @@ def main():
         install_capture_fla()
     else:
         install_capture_hf_qwen()
+    if "transformer" in args.model:  # fla Attention needs flash-attn; substitute causal SDPA (no padding used)
+        import fla.layers.attn as A
+        def _sdpa(q, k, v, causal=True, window_size=(-1, -1), **kw):
+            q, k, v = (t.transpose(1, 2) for t in (q, k, v))
+            if k.shape[1] != q.shape[1]:
+                k = k.repeat_interleave(q.shape[1] // k.shape[1], 1); v = v.repeat_interleave(q.shape[1] // v.shape[1], 1)
+            return F.scaled_dot_product_attention(q, k, v, is_causal=causal and q.shape[2] > 1).transpose(1, 2)
+        A.flash_attn_func = _sdpa
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.bfloat16).cuda().eval()
     if args.kind == "qwen":
@@ -153,7 +161,11 @@ def main():
     wiki = " ".join(load_dataset("Salesforce/wikitext", "wikitext-103-raw-v1", split="validation")["text"])
     words = load_words()
     rng = random.Random(0)
-    rows = []
+    torch.set_grad_enabled(False)
+    import inspect
+    keep_ok = "logits_to_keep" in inspect.signature(model.forward).parameters
+    rows = json.load(open(args.out))["rows"] if os.path.exists(args.out) else []  # resume
+    done = {(r["type"], r["L"], r["sample"]) for r in rows}
     for kind in args.types.split(","):
         for L in map(int, args.lengths.split(",")):
             for s in range(args.samples):
@@ -167,11 +179,18 @@ def main():
                 qtxt = tok(f" The secret number of {names[0]} is", add_special_tokens=False).input_ids
                 ans = tok(f" {vals[0]}", add_special_tokens=False).input_ids
                 ids = pre + dis + qtxt + ans
+                if (kind, L, s) in done:
+                    continue
                 x = torch.tensor([ids]).cuda()
                 CAP.clear()
-                logits = model(x).logits[0].float()
                 a0 = len(pre) + len(dis) + len(qtxt)
-                lp = torch.log_softmax(logits[a0 - 1:a0 - 1 + len(ans)], -1)
+                if keep_ok and args.no_mech:
+                    logits = model(x, logits_to_keep=len(ans) + 1).logits[0].float()
+                    lp = torch.log_softmax(logits[:len(ans)], -1)
+                else:
+                    logits = model(x).logits[0].float()
+                    lp = torch.log_softmax(logits[a0 - 1:a0 - 1 + len(ans)], -1)
+                del logits
                 tgt = torch.tensor(ans).cuda()
                 logp = lp.gather(1, tgt[:, None]).mean().item()
                 em = bool((lp.argmax(-1) == tgt).all().item())
@@ -189,6 +208,8 @@ def main():
             sel = [r for r in rows if r["type"] == kind and r["L"] == L]
             print(kind, L, "EM=%.2f logp=%.2f" % (sum(r["em"] for r in sel) / len(sel),
                                                     sum(r["logp"] for r in sel) / len(sel)), flush=True)
+            json.dump(dict(model=args.model, rows=rows), open(args.out, "w"))
+            torch.cuda.empty_cache()
     json.dump(dict(model=args.model, rows=rows), open(args.out, "w"))
 
 
