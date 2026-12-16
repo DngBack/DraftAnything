@@ -1,0 +1,20 @@
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccc}
+\toprule
+& RAG & Latest & \multicolumn{4}{c}{VRAG (version-aware)} \\
+\cmidrule(lr){4-7}
+Model & all & first & all & Route & CAD & RCD \\
+\midrule
+Qwen3-4B & 47.5 & 47.7 & 45.6 & 54.7 & 54.7 & \textbf{59.7}$^{**}$ \\
+Qwen3-8B & 51.1 & 50.5 & 47.4 & 57.0 & 57.1 & \textbf{58.9}$^{*}$ \\
+Qwen3-14B & 52.6 & 51.9 & 51.7 & 58.7 & 59.9 & \textbf{62.8}$^{**}$ \\
+Qwen3-32B & 53.6 & 52.6 & 51.3 & 57.6 & 58.0 & \textbf{60.9}$^{**}$ \\
+OLMo-2-13B & 46.6 & 46.8 & 44.0 & 51.8 & 52.3 & \textbf{57.2}$^{***}$ \\
+Mistral-24B & 51.2 & 51.4 & 49.6 & 55.7 & 55.7 & \textbf{58.7}$^{**}$ \\
+Phi-4 & 52.2 & 50.9 & 51.3 & 56.0 & 57.2 & \textbf{60.4}$^{*}$ \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\caption{Realistic retrieval without benchmark version labels: mean of current- and historical-query accuracy (\%) on the test split. RAG: pooled BM25 top-5; Latest first: same passages ordered newest first. VRAG groups passages using only publication years and the year in the question. Stars: McNemar test of RCD against both Route and CAD (larger $p$ shown).}
+\label{tab:vrag}
+\end{table}

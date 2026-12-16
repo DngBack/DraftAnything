@@ -1,0 +1,20 @@
+Detected NVIDIA Hopper (sm90) with Triton 3.8.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+gdn step 1000 loss 6.898 143s
+gdn step 2000 loss 5.915 176s
+gdn step 3000 loss 3.924 210s
+gdn step 4000 loss 5.015 245s
+gdn step 5000 loss 2.167 279s
+gdn step 6000 loss 1.598 314s
+gdn step 7000 loss 3.632 347s
+gdn step 8000 loss 1.236 380s
+gdn step 9000 loss 0.033 413s
+gdn step 10000 loss 1.821 446s
+gdn step 11000 loss 0.367 482s
+gdn step 12000 loss 3.565 518s
+gdn step 13000 loss 1.788 553s
+gdn step 14000 loss 0.126 587s
+gdn step 15000 loss 1.467 622s
+64 [0,8):0.97 [8,16):0.97 [16,32):0.96 [32,64):0.94
+128 [0,8):0.74 [8,16):0.75 [16,32):0.71 [32,64):0.67 [64,128):0.57
+256 [0,8):0.39 [8,16):0.40 [16,32):0.40 [32,64):0.37 [64,128):0.27 [128,256):0.19
+512 [0,8):0.22 [8,16):0.20 [16,32):0.18 [32,64):0.21 [64,128):0.15 [128,256):0.10 [256,512):0.05
