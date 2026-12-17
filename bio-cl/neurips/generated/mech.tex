@@ -1,0 +1,14 @@
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Layers & Peak AUC & Peak layer & Answer layer & Final AUC & Newer preferred (hist./cur., \%) \\
+\midrule
+Qwen3-4B & 36 & 0.95 & 20 (56\%) & 24 (67\%) & 0.63 & 71 / 78 \\
+Qwen3-8B & 36 & 0.94 & 21 (58\%) & 24 (67\%) & 0.72 & 66 / 78 \\
+Qwen3-14B & 40 & 0.86 & 23 (58\%) & 28 (70\%) & 0.66 & 67 / 81 \\
+OLMo-2-7B & 32 & 0.95 & 15 (47\%) & 18 (56\%) & 0.66 & 69 / 74 \\
+Llama-3.1-8B & 32 & 0.97 & 14 (44\%) & 17 (53\%) & 0.75 & 71 / 82 \\
+\bottomrule\end{tabular}
+\caption{Decodability of the requested version at the answer position (AUC of the projection on the historical-minus-current direction, 544 TempoMed test pairs) and the first layer at which the logit lens shows a clear preference between the older and newer option (fewer than 40\% of current queries prefer the older option). Last column: share of pairs whose final-layer logit lens prefers the newer option.}
+\label{tab:mech}\end{table}

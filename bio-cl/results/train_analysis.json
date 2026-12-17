@@ -1,0 +1,418 @@
+{
+ "base": {
+  "tempo": {
+   "paired": 0.11948529411764706,
+   "newnew": 0.5992647058823529,
+   "route_historical": 0.4375,
+   "route_current": 0.8161764705882353,
+   "closed_current_acc": 0.6709558823529411,
+   "options_only_current_acc": 0.5735294117647058
+  },
+  "vc": {
+   "current|original": 0.85,
+   "current|swapped": 0.785,
+   "historical|original": 0.2925,
+   "historical|swapped": 0.295
+  },
+  "asof": {
+   "medicine|original|paired": 0.26582278481012656,
+   "medicine|original|hist": 0.45569620253164556,
+   "medicine|original|cur": 0.7436708860759493,
+   "medicine|swapped|paired": 0.08544303797468354,
+   "medicine|swapped|hist": 0.3291139240506329,
+   "medicine|swapped|cur": 0.6740506329113924,
+   "medicine|n": 316,
+   "software|original|paired": 0.7962962962962963,
+   "software|original|hist": 0.8425925925925926,
+   "software|original|cur": 0.9537037037037037,
+   "software|swapped|paired": 0.5277777777777778,
+   "software|swapped|hist": 0.6018518518518519,
+   "software|swapped|cur": 0.9166666666666666,
+   "software|n": 108
+  }
+ },
+ "no-swap": {
+  "tempo": {
+   "paired": 0.6341911764705882,
+   "newnew": 0.10845588235294118,
+   "route_historical": 0.6341911764705882,
+   "route_current": 0.8143382352941176,
+   "closed_current_acc": 0.6470588235294118,
+   "options_only_current_acc": 0.6102941176470589
+  },
+  "vc": {
+   "current|original": 0.93,
+   "current|swapped": 0.7375,
+   "historical|original": 0.89,
+   "historical|swapped": 0.6625
+  },
+  "asof": {
+   "medicine|original|paired": 0.6582278481012658,
+   "medicine|original|hist": 0.7531645569620253,
+   "medicine|original|cur": 0.8132911392405063,
+   "medicine|swapped|paired": 0.3670886075949367,
+   "medicine|swapped|hist": 0.5126582278481012,
+   "medicine|swapped|cur": 0.6265822784810127,
+   "medicine|n": 316,
+   "software|original|paired": 0.9722222222222222,
+   "software|original|hist": 0.9814814814814815,
+   "software|original|cur": 0.9907407407407407,
+   "software|swapped|paired": 0.8240740740740741,
+   "software|swapped|hist": 0.8333333333333334,
+   "software|swapped|cur": 0.9629629629629629,
+   "software|n": 108
+  }
+ },
+ "source-swap": {
+  "tempo": {
+   "paired": 0.5275735294117647,
+   "newnew": 0.14522058823529413,
+   "route_historical": 0.625,
+   "route_current": 0.7867647058823529,
+   "closed_current_acc": 0.6176470588235294,
+   "options_only_current_acc": 0.5643382352941176
+  },
+  "vc": {
+   "current|original": 0.895,
+   "current|swapped": 0.8875,
+   "historical|original": 0.88,
+   "historical|swapped": 0.9
+  },
+  "asof": {
+   "medicine|original|paired": 0.5949367088607594,
+   "medicine|original|hist": 0.7373417721518988,
+   "medicine|original|cur": 0.7943037974683544,
+   "medicine|swapped|paired": 0.5949367088607594,
+   "medicine|swapped|hist": 0.7341772151898734,
+   "medicine|swapped|cur": 0.7879746835443038,
+   "medicine|n": 316,
+   "software|original|paired": 0.9629629629629629,
+   "software|original|hist": 0.9722222222222222,
+   "software|original|cur": 0.9907407407407407,
+   "software|swapped|paired": 0.9537037037037037,
+   "software|swapped|hist": 0.9722222222222222,
+   "software|swapped|cur": 0.9722222222222222,
+   "software|n": 108
+  }
+ },
+ "no-swap s1": {
+  "tempo": {
+   "paired": 0.6102941176470589,
+   "newnew": 0.12683823529411764,
+   "route_historical": 0.6286764705882353,
+   "route_current": 0.8216911764705882,
+   "closed_current_acc": 0.6599264705882353,
+   "options_only_current_acc": 0.6341911764705882
+  },
+  "vc": {
+   "current|original": 0.9325,
+   "current|swapped": 0.76,
+   "historical|original": 0.875,
+   "historical|swapped": 0.695
+  },
+  "asof": {
+   "medicine|original|paired": 0.629746835443038,
+   "medicine|original|hist": 0.7436708860759493,
+   "medicine|original|cur": 0.8069620253164557,
+   "medicine|swapped|paired": 0.379746835443038,
+   "medicine|swapped|hist": 0.5632911392405063,
+   "medicine|swapped|cur": 0.6487341772151899,
+   "medicine|n": 316,
+   "software|original|paired": 0.9722222222222222,
+   "software|original|hist": 0.9907407407407407,
+   "software|original|cur": 0.9814814814814815,
+   "software|swapped|paired": 0.8240740740740741,
+   "software|swapped|hist": 0.8703703703703703,
+   "software|swapped|cur": 0.9444444444444444,
+   "software|n": 108
+  }
+ },
+ "source-swap s1": {
+  "tempo": {
+   "paired": 0.5422794117647058,
+   "newnew": 0.13970588235294118,
+   "route_historical": 0.6213235294117647,
+   "route_current": 0.7794117647058824,
+   "closed_current_acc": 0.6121323529411765,
+   "options_only_current_acc": 0.59375
+  },
+  "vc": {
+   "current|original": 0.915,
+   "current|swapped": 0.905,
+   "historical|original": 0.8725,
+   "historical|swapped": 0.855
+  },
+  "asof": {
+   "medicine|original|paired": 0.6044303797468354,
+   "medicine|original|hist": 0.7341772151898734,
+   "medicine|original|cur": 0.7943037974683544,
+   "medicine|swapped|paired": 0.5886075949367089,
+   "medicine|swapped|hist": 0.7215189873417721,
+   "medicine|swapped|cur": 0.7911392405063291,
+   "medicine|n": 316,
+   "software|original|paired": 0.9814814814814815,
+   "software|original|hist": 0.9814814814814815,
+   "software|original|cur": 1.0,
+   "software|swapped|paired": 0.9629629629629629,
+   "software|swapped|hist": 0.9722222222222222,
+   "software|swapped|cur": 0.9814814814814815,
+   "software|n": 108
+  }
+ },
+ "llama base": {
+  "tempo": {
+   "paired": 0.13051470588235295,
+   "newnew": 0.6158088235294118,
+   "route_historical": 0.4007352941176471,
+   "route_current": 0.7977941176470589,
+   "closed_current_acc": 0.6397058823529411,
+   "options_only_current_acc": 0.6047794117647058
+  },
+  "vc": {
+   "current|original": 0.865,
+   "current|swapped": 0.8125,
+   "historical|original": 0.3375,
+   "historical|swapped": 0.3175
+  },
+  "asof": {
+   "medicine|original|paired": 0.310126582278481,
+   "medicine|original|hist": 0.5,
+   "medicine|original|cur": 0.7215189873417721,
+   "medicine|swapped|paired": 0.18354430379746836,
+   "medicine|swapped|hist": 0.3987341772151899,
+   "medicine|swapped|cur": 0.6835443037974683,
+   "medicine|n": 316,
+   "software|original|paired": 0.5185185185185185,
+   "software|original|hist": 0.6481481481481481,
+   "software|original|cur": 0.8703703703703703,
+   "software|swapped|paired": 0.3148148148148148,
+   "software|swapped|hist": 0.48148148148148145,
+   "software|swapped|cur": 0.8240740740740741,
+   "software|n": 108
+  }
+ },
+ "llama no-swap": {
+  "tempo": {
+   "paired": 0.6011029411764706,
+   "newnew": 0.10294117647058823,
+   "route_historical": 0.6268382352941176,
+   "route_current": 0.7720588235294118,
+   "closed_current_acc": 0.6066176470588235,
+   "options_only_current_acc": 0.6102941176470589
+  },
+  "vc": {
+   "current|original": 0.94,
+   "current|swapped": 0.73,
+   "historical|original": 0.8725,
+   "historical|swapped": 0.655
+  },
+  "asof": {
+   "medicine|original|paired": 0.6265822784810127,
+   "medicine|original|hist": 0.7373417721518988,
+   "medicine|original|cur": 0.7784810126582279,
+   "medicine|swapped|paired": 0.33544303797468356,
+   "medicine|swapped|hist": 0.5284810126582279,
+   "medicine|swapped|cur": 0.5284810126582279,
+   "medicine|n": 316,
+   "software|original|paired": 0.8611111111111112,
+   "software|original|hist": 0.8981481481481481,
+   "software|original|cur": 0.9444444444444444,
+   "software|swapped|paired": 0.6388888888888888,
+   "software|swapped|hist": 0.6574074074074074,
+   "software|swapped|cur": 0.9074074074074074,
+   "software|n": 108
+  }
+ },
+ "llama source-swap": {
+  "tempo": {
+   "paired": 0.5606617647058824,
+   "newnew": 0.10110294117647059,
+   "route_historical": 0.5863970588235294,
+   "route_current": 0.7904411764705882,
+   "closed_current_acc": 0.6213235294117647,
+   "options_only_current_acc": 0.5863970588235294
+  },
+  "vc": {
+   "current|original": 0.9325,
+   "current|swapped": 0.9275,
+   "historical|original": 0.88,
+   "historical|swapped": 0.8575
+  },
+  "asof": {
+   "medicine|original|paired": 0.6360759493670886,
+   "medicine|original|hist": 0.7563291139240507,
+   "medicine|original|cur": 0.7911392405063291,
+   "medicine|swapped|paired": 0.6044303797468354,
+   "medicine|swapped|hist": 0.7436708860759493,
+   "medicine|swapped|cur": 0.7689873417721519,
+   "medicine|n": 316,
+   "software|original|paired": 0.9444444444444444,
+   "software|original|hist": 0.9722222222222222,
+   "software|original|cur": 0.9629629629629629,
+   "software|swapped|paired": 0.8796296296296297,
+   "software|swapped|hist": 0.8981481481481481,
+   "software|swapped|cur": 0.9444444444444444,
+   "software|n": 108
+  }
+ },
+ "llama no-swap s1": {
+  "tempo": {
+   "paired": 0.5735294117647058,
+   "newnew": 0.1636029411764706,
+   "route_historical": 0.6268382352941176,
+   "route_current": 0.7977941176470589,
+   "closed_current_acc": 0.6268382352941176,
+   "options_only_current_acc": 0.6084558823529411
+  },
+  "vc": {
+   "current|original": 0.9425,
+   "current|swapped": 0.7225,
+   "historical|original": 0.8625,
+   "historical|swapped": 0.635
+  },
+  "asof": {
+   "medicine|original|paired": 0.6170886075949367,
+   "medicine|original|hist": 0.7278481012658228,
+   "medicine|original|cur": 0.7943037974683544,
+   "medicine|swapped|paired": 0.33544303797468356,
+   "medicine|swapped|hist": 0.5284810126582279,
+   "medicine|swapped|cur": 0.5316455696202531,
+   "medicine|n": 316,
+   "software|original|paired": 0.8148148148148148,
+   "software|original|hist": 0.8703703703703703,
+   "software|original|cur": 0.9351851851851852,
+   "software|swapped|paired": 0.6018518518518519,
+   "software|swapped|hist": 0.6481481481481481,
+   "software|swapped|cur": 0.8796296296296297,
+   "software|n": 108
+  }
+ },
+ "llama source-swap s1": {
+  "tempo": {
+   "paired": 0.5202205882352942,
+   "newnew": 0.1488970588235294,
+   "route_historical": 0.5845588235294118,
+   "route_current": 0.7738970588235294,
+   "closed_current_acc": 0.6102941176470589,
+   "options_only_current_acc": 0.5680147058823529
+  },
+  "vc": {
+   "current|original": 0.94,
+   "current|swapped": 0.9175,
+   "historical|original": 0.8625,
+   "historical|swapped": 0.84
+  },
+  "asof": {
+   "medicine|original|paired": 0.5822784810126582,
+   "medicine|original|hist": 0.7088607594936709,
+   "medicine|original|cur": 0.7753164556962026,
+   "medicine|swapped|paired": 0.5474683544303798,
+   "medicine|swapped|hist": 0.6930379746835443,
+   "medicine|swapped|cur": 0.7626582278481012,
+   "medicine|n": 316,
+   "software|original|paired": 0.9259259259259259,
+   "software|original|hist": 0.9629629629629629,
+   "software|original|cur": 0.9351851851851852,
+   "software|swapped|paired": 0.8796296296296297,
+   "software|swapped|hist": 0.9074074074074074,
+   "software|swapped|cur": 0.9351851851851852,
+   "software|n": 108
+  }
+ },
+ "qwen3_14b base": {
+  "tempo": {
+   "paired": 0.14522058823529413,
+   "newnew": 0.6433823529411765,
+   "route_historical": 0.4338235294117647,
+   "route_current": 0.8400735294117647,
+   "closed_current_acc": 0.6911764705882353,
+   "options_only_current_acc": 0.6176470588235294
+  },
+  "vc": {
+   "current|original": 0.8575,
+   "current|swapped": 0.8175,
+   "historical|original": 0.345,
+   "historical|swapped": 0.295
+  },
+  "asof": {
+   "medicine|original|paired": 0.3512658227848101,
+   "medicine|original|hist": 0.5506329113924051,
+   "medicine|original|cur": 0.7563291139240507,
+   "medicine|swapped|paired": 0.16455696202531644,
+   "medicine|swapped|hist": 0.3924050632911392,
+   "medicine|swapped|cur": 0.7088607594936709,
+   "medicine|n": 316,
+   "software|original|paired": 0.8240740740740741,
+   "software|original|hist": 0.8888888888888888,
+   "software|original|cur": 0.9351851851851852,
+   "software|swapped|paired": 0.5092592592592593,
+   "software|swapped|hist": 0.5833333333333334,
+   "software|swapped|cur": 0.9166666666666666,
+   "software|n": 108
+  }
+ },
+ "qwen3_14b no-swap": {
+  "tempo": {
+   "paired": 0.6691176470588235,
+   "newnew": 0.058823529411764705,
+   "route_historical": 0.6268382352941176,
+   "route_current": 0.8051470588235294,
+   "closed_current_acc": 0.6966911764705882,
+   "options_only_current_acc": 0.6654411764705882
+  },
+  "vc": {
+   "current|original": 0.955,
+   "current|swapped": 0.7725,
+   "historical|original": 0.9175,
+   "historical|swapped": 0.715
+  },
+  "asof": {
+   "medicine|original|paired": 0.6930379746835443,
+   "medicine|original|hist": 0.7658227848101266,
+   "medicine|original|cur": 0.8544303797468354,
+   "medicine|swapped|paired": 0.4272151898734177,
+   "medicine|swapped|hist": 0.5348101265822784,
+   "medicine|swapped|cur": 0.6075949367088608,
+   "medicine|n": 316,
+   "software|original|paired": 0.9629629629629629,
+   "software|original|hist": 0.9907407407407407,
+   "software|original|cur": 0.9722222222222222,
+   "software|swapped|paired": 0.8888888888888888,
+   "software|swapped|hist": 0.9074074074074074,
+   "software|swapped|cur": 0.9629629629629629,
+   "software|n": 108
+  }
+ },
+ "qwen3_14b source-swap": {
+  "tempo": {
+   "paired": 0.625,
+   "newnew": 0.10845588235294118,
+   "route_historical": 0.65625,
+   "route_current": 0.7886029411764706,
+   "closed_current_acc": 0.6452205882352942,
+   "options_only_current_acc": 0.6029411764705882
+  },
+  "vc": {
+   "current|original": 0.9175,
+   "current|swapped": 0.9225,
+   "historical|original": 0.9225,
+   "historical|swapped": 0.9225
+  },
+  "asof": {
+   "medicine|original|paired": 0.6740506329113924,
+   "medicine|original|hist": 0.7848101265822784,
+   "medicine|original|cur": 0.810126582278481,
+   "medicine|swapped|paired": 0.6234177215189873,
+   "medicine|swapped|hist": 0.7563291139240507,
+   "medicine|swapped|cur": 0.7784810126582279,
+   "medicine|n": 316,
+   "software|original|paired": 0.9814814814814815,
+   "software|original|hist": 0.9907407407407407,
+   "software|original|cur": 0.9907407407407407,
+   "software|swapped|paired": 0.9537037037037037,
+   "software|swapped|hist": 0.9814814814814815,
+   "software|swapped|cur": 0.9722222222222222,
+   "software|n": 108
+  }
+ }
+}

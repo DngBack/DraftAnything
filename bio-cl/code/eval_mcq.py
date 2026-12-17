@@ -25,7 +25,8 @@ PREFER_NEW = (" When the provided evidence contains guidelines from different ye
 def render_evidence(ev):
     if not ev:
         return ""
-    blocks = [f"[Guideline excerpt {i + 1}, published {e.get('year') or 'unknown year'}]\n{e['text']}" for i, e in enumerate(ev)]
+    blocks = [f"[Excerpt {i + 1}, {e['label']}]\n{e['text']}" if e.get('label') else
+              f"[Guideline excerpt {i + 1}, published {e.get('year') or 'unknown year'}]\n{e['text']}" for i, e in enumerate(ev)]
     return "Evidence:\n" + "\n\n".join(blocks) + "\n\n"
 
 
@@ -50,6 +51,7 @@ def main():
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--quant", default=None)
+    ap.add_argument("--lora", default=None, help="path to a LoRA adapter")
     args = ap.parse_args()
 
     recs = [json.loads(l) for l in open(args.data)]
@@ -60,7 +62,8 @@ def main():
 
     llm = LLM(model=args.model, gpu_memory_utilization=args.gpu_util, max_model_len=args.max_len,
               tensor_parallel_size=args.tp, enable_prefix_caching=True, trust_remote_code=True,
-              quantization=args.quant, logprobs_mode="processed_logprobs")
+              quantization=args.quant, logprobs_mode="processed_logprobs",
+              **({"enable_lora": True, "max_lora_rank": 64} if args.lora else {}))
     tokzr = llm.get_tokenizer()
     letter_ids = {}
     for L in LETTERS:
@@ -80,7 +83,11 @@ def main():
             sps.append(SamplingParams(max_tokens=1, temperature=0.0, logprobs=len(keys),
                                       allowed_token_ids=[letter_ids[k] for k in keys]))
 
-    outs = llm.generate(prompts, sps)
+    if args.lora:
+        from vllm.lora.request import LoRARequest
+        outs = llm.generate(prompts, sps, lora_request=LoRARequest("adapter", 1, args.lora))
+    else:
+        outs = llm.generate(prompts, sps)
 
     with open(args.out, "w") as f:
         for (r, c), o in zip(meta, outs):
@@ -91,11 +98,11 @@ def main():
             prob = {L: math.exp(v - m) / z for L, v in raw.items()}
             pred = max(prob, key=prob.get)
             f.write(json.dumps({
-                "idx": r["idx"], "variant": r["variant"], "condition": c, "model": args.model,
+                "idx": r["idx"], "variant": r["variant"], "condition": c, "model": args.model + (f"+{args.lora}" if args.lora else ""),
                 "prompt": args.prompt, "pred": pred, "pred_role": r["role"][pred], "gold": r["gold"],
                 "correct": pred == r["gold"], "p_cur": prob[r["cur_letter"]], "p_prior": prob[r["prior_letter"]],
                 "p_idk": prob.get("E", 0.0), "prob": prob,
-                "rag_has_cur": r["rag_has_cur"], "rag_has_prior": r["rag_has_prior"],
+                "rag_has_cur": r.get("rag_has_cur"), "rag_has_prior": r.get("rag_has_prior"),
                 "year_current": r["year_current"], "year_prior": r["year_prior"],
             }) + "\n")
     print("wrote", len(meta))

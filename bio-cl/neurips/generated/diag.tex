@@ -1,0 +1,19 @@
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrr}
+\toprule
+ & Historical & \multicolumn{2}{c}{Change (pp)} & \multicolumn{2}{c}{Dating probe (\%)} & RCD $-$ \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & newer (\%) & dates swapped & newer first & excerpts & 2025+ & unrelated (pp) \\
+\midrule
+Qwen3-4B & 68.8 & -4.0 & -3.5 & 64.9 & 64.8 & +11.2 \\
+Qwen3-8B & 69.6 & -0.8 & +1.8 & 68.3 & 76.8 & +13.3 \\
+Qwen3-14B & 68.0 & +5.0 & -2.5 & 67.6 & 77.6 & +7.7 \\
+Qwen3-32B & 66.4 & +2.8 & +1.2 & 72.6 & 82.4 & +15.1 \\
+OLMo-2-7B & 65.1 & -3.2 & -7.2 & 57.5 & 64.8 & -- \\
+OLMo-2-13B & 65.9 & -3.2 & -0.8 & 67.1 & 71.2 & +7.6 \\
+Mistral-24B & 67.9 & +3.8 & +1.2 & 78.9 & 84.8 & +13.1 \\
+Phi-4 & 64.1 & +1.8 & +2.8 & 72.9 & 79.2 & +7.6 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{TempoMed diagnostics. Historical newer: share of historical answers that choose the newer content on 200 evidence-supported pairs, pooled over date mappings and orders. Changes when the dates of the two versions are swapped and when the newer passages come first. Dating probe: order-debiased accuracy at identifying the more recent of two authentic excerpts with years masked, overall and for revisions from 2025 or later. Last column: paired accuracy of \textsc{RCD} minus the same contrast with unrelated text (all 95\% component bootstrap intervals exclude zero).}
+\label{tab:diag}\end{table}

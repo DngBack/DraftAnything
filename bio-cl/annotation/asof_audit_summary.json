@@ -1,0 +1,5 @@
+{"auditor": "LLM (Claude), not a domain expert; not blinded to reference answers",
+ "medicine": {"n": 20, "sound": 17, "scenario_favours_newer": 2, "scenario_favours_older": 1},
+ "software": {"n": 20, "sound": 13, "scenario_favours_newer": 3, "documentation_meta_question": 2, "possibly_wrong_or_uncertain_answer": 2},
+ "law": {"n": 20, "sound_substantive": 13, "editorial_change_only": 7, "scenario_favours_either": 0},
+ "sampling": "random seeds 2027/7 (first 10 med/software), 99 (next 10), 11 (law); verified items only"}

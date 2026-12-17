@@ -1,0 +1,60 @@
+{"sample_pos": 0, "idx": 304, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 1, "idx": 377, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 2, "idx": 408, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 3, "idx": 300, "stratum": "supported", "label": "anchor", "note": "Question asks the 2021 guideline for an 'addition compared with the 2022 version'."}
+{"sample_pos": 4, "idx": 502, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 5, "idx": 382, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 6, "idx": 161, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 7, "idx": 97, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 8, "idx": 196, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 9, "idx": 201, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 10, "idx": 552, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 11, "idx": 69, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 12, "idx": 12, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 13, "idx": 590, "stratum": "supported", "label": "stem_presupposes_new", "note": "Stem asks for the 'non-inferior alternative with a better safety profile', which presupposes the newer answer."}
+{"sample_pos": 14, "idx": 156, "stratum": "supported", "label": "vignette_favors_new", "note": "Bevacizumab withheld for uncontrolled hypertension; the prior option includes bevacizumab."}
+{"sample_pos": 15, "idx": 491, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 16, "idx": 235, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 17, "idx": 701, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 18, "idx": 92, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 19, "idx": 623, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 20, "idx": 136, "stratum": "supported", "label": "anachronism", "note": "Vignette offers a long-acting RSV antibody (nirsevimab) for a 2018 guideline."}
+{"sample_pos": 21, "idx": 341, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 22, "idx": 479, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 23, "idx": 699, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 24, "idx": 471, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 25, "idx": 448, "stratum": "supported", "label": "anchor", "note": "EWGSOP2 (a 2019 revision) is named as 'issued in 2010'."}
+{"sample_pos": 26, "idx": 122, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 27, "idx": 664, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 28, "idx": 344, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 29, "idx": 176, "stratum": "supported", "label": "ok", "note": ""}
+{"sample_pos": 30, "idx": 262, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 31, "idx": 374, "stratum": "other", "label": "vignette_favors_new", "note": "Bleeding patient and no CMV-seronegative units; delaying transfusion (prior answer) is clinically untenable."}
+{"sample_pos": 32, "idx": 708, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 33, "idx": 24, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 34, "idx": 118, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 35, "idx": 20, "stratum": "other", "label": "anachronism_minor", "note": "Vignette refers to nirmatrelvir-ritonavir and outpatient remdesivir for a 2021 guideline."}
+{"sample_pos": 36, "idx": 626, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 37, "idx": 414, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 38, "idx": 567, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 39, "idx": 587, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 40, "idx": 267, "stratum": "other", "label": "anachronism", "note": "Vignette lists prior ocrelizumab for a 2012 guideline."}
+{"sample_pos": 41, "idx": 548, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 42, "idx": 337, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 43, "idx": 354, "stratum": "other", "label": "vignette_favors_new", "note": "Crohn disease and emphysema argue against abdominal radiotherapy, the prior answer."}
+{"sample_pos": 44, "idx": 96, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 45, "idx": 619, "stratum": "other", "label": "anachronism_minor", "note": "'Fully vaccinated' living donor for 2020 COVID-19 guidance."}
+{"sample_pos": 46, "idx": 685, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 47, "idx": 606, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 48, "idx": 34, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 49, "idx": 492, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 50, "idx": 232, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 51, "idx": 206, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 52, "idx": 198, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 53, "idx": 439, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 54, "idx": 295, "stratum": "other", "label": "vignette_favors_new", "note": "Recent PrEP failure with resistance pending argues against dolutegravir/lamivudine, the prior answer."}
+{"sample_pos": 55, "idx": 600, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 56, "idx": 63, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 57, "idx": 27, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 58, "idx": 604, "stratum": "other", "label": "ok", "note": ""}
+{"sample_pos": 59, "idx": 324, "stratum": "other", "label": "ok", "note": ""}

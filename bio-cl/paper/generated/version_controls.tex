@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Qwen3-4B} & \multicolumn{2}{c}{Qwen3-8B$^\dagger$} & \multicolumn{2}{c}{OLMo-2-7B$^\dagger$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Year labels & Newer text & Cur. & Hist. & Cur. & Hist. & Cur. & Hist. \\
+\midrule
+Original & last & 82 & 70 & 88 & 68 & 75 & 68 \\
+Original & first & 82 & 72 & 83 & 73 & 68 & 60 \\
+Swapped & last & 78 & 71 & 80 & 70 & 72 & 67 \\
+Swapped & first & 76 & 62 & 78 & 70 & 67 & 60 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Percentage of answers selecting the \emph{content} of the newer recommendation, on 200 judge-supported test pairs with both versions shown. Swapped labels give each version the other's publication year and change the requested year accordingly, so the correct content is unchanged; a model that followed dates would choose the newer content for current (Cur.) and the older content for historical (Hist.) questions in every row. $^\dagger$FP8 weights.}
+\label{tab:controls}\end{table}

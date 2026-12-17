@@ -1,0 +1,25 @@
+\begin{table*}[t]\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Medicine ($n=409$)} & \multicolumn{4}{c}{Software ($n=108$)} & \multicolumn{4}{c}{Law ($n=126$)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Model & New/New & Old/Old & Hist.\ newer: orig.$\to$swap & Asym. & New/New & Old/Old & Hist.\ newer: orig.$\to$swap & Asym. & New/New & Old/Old & Hist.\ newer: orig.$\to$swap & Asym. \\
+\midrule
+Qwen3-4B & 48 & 28 & 50$\to$59 & +17 & 28 & 8 & 28$\to$45 & +24 & 20 & 8 & 21$\to$28 & +6 \\
+Qwen3-8B & 43 & 20 & 44$\to$59 & +17 & 16 & 6 & 16$\to$39 & +16 & 11 & 10 & 11$\to$23 & +0 \\
+Qwen3-14B & 37 & 20 & 39$\to$57 & +20 & 11 & 6 & 11$\to$42 & +11 & 10 & 9 & 10$\to$30 & -1 \\
+Qwen3-32B & 32 & 22 & 32$\to$50 & +6 & 5 & 4 & 5$\to$15 & +15 & 8 & 5 & 8$\to$17 & +2 \\
+Qwen2.5-72B & 30 & 20 & 31$\to$50 & +9 & 3 & 4 & 3$\to$9 & +11 & 3 & 5 & 3$\to$10 & +1 \\
+OLMo-2-7B & 48 & 29 & 50$\to$54 & +1 & 44 & 13 & 44$\to$55 & +20 & 33 & 24 & 33$\to$37 & -3 \\
+OLMo-2-13B & 47 & 31 & 48$\to$53 & +8 & 39 & 7 & 39$\to$55 & +29 & 29 & 25 & 29$\to$29 & -4 \\
+OLMo-2-32B & 43 & 22 & 44$\to$52 & +9 & 25 & 5 & 25$\to$48 & +13 & 21 & 5 & 21$\to$29 & +2 \\
+Mistral-24B & 32 & 22 & 33$\to$50 & +4 & 4 & 5 & 4$\to$28 & +17 & 10 & 5 & 10$\to$33 & -4 \\
+Phi-4 & 31 & 17 & 31$\to$50 & +9 & 5 & 4 & 5$\to$30 & +18 & 6 & 4 & 6$\to$13 & -5 \\
+Llama-3.1-8B & 40 & 19 & 42$\to$55 & +12 & 35 & 9 & 35$\to$50 & +4 & 20 & 9 & 20$\to$33 & -2 \\
+Llama-3.3-70B & 26 & 21 & 26$\to$46 & +9 & 1 & 4 & 1$\to$7 & +9 & 2 & 3 & 2$\to$9 & +1 \\
+Gemma-3-12B & 27 & 19 & 29$\to$54 & +2 & 7 & 6 & 7$\to$39 & +2 & 10 & 7 & 10$\to$21 & +0 \\
+Granite-3.3-8B & 33 & 21 & 36$\to$54 & +6 & 18 & 9 & 18$\to$43 & +16 & 12 & 7 & 13$\to$29 & -6 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Symmetric testbed. New/New and Old/Old: share of pairs (\%) for which the newer or older answer is chosen for both dates with both versions shown. Hist.\ newer: share of historical queries answered with the newer content, with original and with swapped dates (in the swapped condition the requested date is the later one, but it labels the older text). Asym.: evidence-following gap (points) between newer-than-belief and older-than-belief evidence, matched on the strength of the closed-book belief.}
+\label{tab:asof}\end{table*}

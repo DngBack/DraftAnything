@@ -1,0 +1,1926 @@
+{
+  "split_scheme": "pmid",
+  "resamples": 20000,
+  "seed": 2027,
+  "split_audit": {
+    "pmid": {
+      "items": {
+        "dev": 258,
+        "test": 463
+      },
+      "shared_current_pmids": 0,
+      "shared_any_pmids": 16,
+      "shared_components": 15
+    },
+    "legacy-evidence": {
+      "items": {
+        "dev": 256,
+        "test": 465
+      },
+      "shared_current_pmids": 88,
+      "shared_any_pmids": 178,
+      "shared_components": 87
+    },
+    "component": {
+      "items": {
+        "dev": 159,
+        "test": 562
+      },
+      "shared_current_pmids": 0,
+      "shared_any_pmids": 0,
+      "shared_components": 0
+    }
+  },
+  "comparisons": [
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-4B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 12.0,
+      "baseline_alpha": 0,
+      "delta": 0.16319953332304846,
+      "ci": [
+        0.12271684928536881,
+        0.20387256271823953
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.17317304262528982,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.16319953332304846,
+        "ci": [
+          0.12399336627115927,
+          0.20234109132597922
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.1690730255516841,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-4B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 12.0,
+      "baseline_alpha": 0,
+      "delta": 0.07546378432582537,
+      "ci": [
+        0.045337495560784445,
+        0.10666002967790496
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.07819132334581771,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.07546378432582537,
+        "ci": [
+          0.04512823400703798,
+          0.10620981960293766
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.07454631242740999,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-4B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 12.0,
+      "baseline_alpha": 6.0,
+      "delta": 0.03880939524838013,
+      "ci": [
+        0.013635774054486063,
+        0.06500700562530459
+      ],
+      "p": 0.0034998250087495625,
+      "macro_delta": 0.041818262885678616,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.03880939524838013,
+        "ci": [
+          0.012966319297086524,
+          0.06559895400418556
+        ],
+        "p": 0.003949802509874506,
+        "macro_delta": 0.044080284552845524,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.023698815059247036
+      },
+      "p_holm": 0.020998950052497377
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-8B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.18076259256402347,
+      "ci": [
+        0.14882885255035788,
+        0.21315856452508303
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.16359907258783662,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.18076259256402347,
+        "ci": [
+          0.14886108259180442,
+          0.21216511480401182
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.15302700348432055,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-8B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.07934954489355137,
+      "ci": [
+        0.05232328157622236,
+        0.10695699191126463
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.07287207954342785,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.07934954489355137,
+        "ci": [
+          0.05064824389667003,
+          0.10751623624605951
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.06286778939217963,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-8B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 4.0,
+      "delta": 0.051623727244677564,
+      "ci": [
+        0.030792856228044844,
+        0.07324524702114808
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.04693463527733191,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.051623727244677564,
+        "ci": [
+          0.030306589779490755,
+          0.07339241135699397
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.0414380081300813,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-14B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.16143262110459733,
+      "ci": [
+        0.13199687967607668,
+        0.19113506719317777
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.17300026752273942,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.16143262110459733,
+        "ci": [
+          0.1321727612556339,
+          0.1914300462994253
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.18033415602013161,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-14B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.07402229250231411,
+      "ci": [
+        0.05111056225294074,
+        0.09712992609190707
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.07357655609060104,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.07402229250231411,
+        "ci": [
+          0.050727033896055845,
+          0.09766706334283773
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.07603924699961286,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-14B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0.25,
+      "delta": 0.06826114625115705,
+      "ci": [
+        0.046714201530187266,
+        0.09000084407688488
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.07266586409844837,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.06826114625115705,
+        "ci": [
+          0.04656874164832317,
+          0.09096740226874547
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.0757585656213705,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-32B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.17892818574514038,
+      "ci": [
+        0.1459527693370716,
+        0.21320620828494016
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.18962123238808634,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.17892818574514038,
+        "ci": [
+          0.14439251264576813,
+          0.21459907931305924
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.18495209059233447,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-32B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.08485758639308855,
+      "ci": [
+        0.060503532161274826,
+        0.11037822245320983
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.0932740324594257,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.08485758639308855,
+        "ci": [
+          0.06041288569909558,
+          0.11092216906692921
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.08919860627177702,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Qwen3-32B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0.25,
+      "delta": 0.06815267278617711,
+      "ci": [
+        0.04381536008570775,
+        0.09286828319123708
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.06958043517032281,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.06815267278617711,
+        "ci": [
+          0.043817244284944164,
+          0.09288148254562627
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.06591415021293069,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "OLMo-2-13B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.17021174020364085,
+      "ci": [
+        0.14009151654236052,
+        0.2021125911260345
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.18982967718922775,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.17021174020364085,
+        "ci": [
+          0.13963389282754,
+          0.20248822045257686
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.20024801587301588,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "OLMo-2-13B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.0666027074976859,
+      "ci": [
+        0.04247401678845476,
+        0.09181327225441124
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.0789336989477439,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.0666027074976859,
+        "ci": [
+          0.042150571672346315,
+          0.09340096754928304
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.08398543360433605,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "OLMo-2-13B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 1.0,
+      "delta": 0.05634111771058316,
+      "ci": [
+        0.0349680520575365,
+        0.07866902390054716
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.06639134118066702,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.05634111771058316,
+        "ci": [
+          0.03467704256360079,
+          0.08006975967686701
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.07015340689121177,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Mistral-24B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 0,
+      "delta": 0.152359418389386,
+      "ci": [
+        0.11740763420357223,
+        0.18929090781678695
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.17020242553950418,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.152359418389386,
+        "ci": [
+          0.11624731310823347,
+          0.1894635098955845
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.16916739256678281,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Mistral-24B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 0,
+      "delta": 0.0441414686825054,
+      "ci": [
+        0.011610563876644744,
+        0.0785968271026547
+      ],
+      "p": 0.008049597520123995,
+      "macro_delta": 0.05361601569466738,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.0441414686825054,
+        "ci": [
+          0.01086709077430072,
+          0.0793607832527169
+        ],
+        "p": 0.011549422528873556,
+        "macro_delta": 0.0497108497870693,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.057747112644367785
+      },
+      "p_holm": 0.04024798760061997
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Mistral-24B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 0.0,
+      "delta": 0.0441414686825054,
+      "ci": [
+        0.011610563876644744,
+        0.0785968271026547
+      ],
+      "p": 0.008049597520123995,
+      "macro_delta": 0.05361601569466738,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.0441414686825054,
+        "ci": [
+          0.01086709077430072,
+          0.0793607832527169
+        ],
+        "p": 0.011549422528873556,
+        "macro_delta": 0.0497108497870693,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.057747112644367785
+      },
+      "p_holm": 0.04024798760061997
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Phi-4",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.13461074899722308,
+      "ci": [
+        0.09955245133531984,
+        0.17014544234136345
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.13981407169609417,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.13461074899722308,
+        "ci": [
+          0.09995417603439359,
+          0.17060137686639304
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.14195460704607046,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Phi-4",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.05436690064794816,
+      "ci": [
+        0.02566486783645946,
+        0.08462096065754153
+      ],
+      "p": 0.000199990000499975,
+      "macro_delta": 0.051674246477617265,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.05436690064794816,
+        "ci": [
+          0.02500581137609497,
+          0.08575307344556707
+        ],
+        "p": 0.000199990000499975,
+        "macro_delta": 0.05053595625241966,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed",
+      "model": "Phi-4",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 1.0,
+      "delta": 0.02271916460968837,
+      "ci": [
+        -0.0018127099802841375,
+        0.04680424509334335
+      ],
+      "p": 0.0648467576621169,
+      "macro_delta": 0.007233146067415731,
+      "clusters": 178,
+      "queries": 911,
+      "component_sensitivity": {
+        "delta": 0.02271916460968837,
+        "ci": [
+          -0.0014498726588124697,
+          0.046480100045208216
+        ],
+        "p": 0.06334683265836707,
+        "macro_delta": 0.007487659698025554,
+        "clusters": 164,
+        "queries": 911,
+        "p_holm": 0.07869606519674016
+      },
+      "p_holm": 0.07869606519674016
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-4B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.30557660730074526,
+      "ci": [
+        0.2601604803031265,
+        0.3498289613082048
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.29269688644688646,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.30557660730074526,
+        "ci": [
+          0.2606572740587274,
+          0.3501707849596422
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.2917410714285714,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-4B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.1290577238853101,
+      "ci": [
+        0.09414268683408504,
+        0.1644613437459349
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.12396978021978024,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.1290577238853101,
+        "ci": [
+          0.09363786392764184,
+          0.16463414634146342
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.12527281746031746,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-4B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 3.0,
+      "delta": 0.06246052797776935,
+      "ci": [
+        0.03506456868058381,
+        0.09199610243350687
+      ],
+      "p": 0.00014999250037498125,
+      "macro_delta": 0.06559065934065934,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.06246052797776935,
+        "ci": [
+          0.03444466324234922,
+          0.09276027273819533
+        ],
+        "p": 0.00014999250037498125,
+        "macro_delta": 0.06636904761904762,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-8B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.28795629657698624,
+      "ci": [
+        0.2478605380087468,
+        0.3289315764796533
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.28714514652014655,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.28795629657698624,
+        "ci": [
+          0.24828384069192128,
+          0.32803813034791296
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.2843377976190476,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-8B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 0,
+      "delta": 0.10869016041429835,
+      "ci": [
+        0.07814282380372088,
+        0.14140230379184193
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.11458333333333333,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.10869016041429835,
+        "ci": [
+          0.07808472651575013,
+          0.1405640730640341
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.10989583333333335,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-8B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 2.0,
+      "baseline_alpha": 3.0,
+      "delta": 0.050966275104206135,
+      "ci": [
+        0.024636586594091403,
+        0.07800810803001605
+      ],
+      "p": 0.0010999450027498626,
+      "macro_delta": 0.04836309523809524,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.050966275104206135,
+        "ci": [
+          0.023315433980813195,
+          0.07891745095768958
+        ],
+        "p": 0.0009499525023748813,
+        "macro_delta": 0.04249751984126984,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.00759962001899905
+      },
+      "p_holm": 0.0087995600219989
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-14B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 1.5,
+      "baseline_alpha": 0,
+      "delta": 0.2601048376910446,
+      "ci": [
+        0.21993066283618795,
+        0.2992350389147957
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.24616529304029303,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.2601048376910446,
+        "ci": [
+          0.22093243539215865,
+          0.30108126205146585
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.25973462301587297,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-14B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 1.5,
+      "baseline_alpha": 0,
+      "delta": 0.10019578123026399,
+      "ci": [
+        0.06909256371257674,
+        0.1332846953296936
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.09632554945054944,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.10019578123026399,
+        "ci": [
+          0.06839302727530848,
+          0.13396326612869539
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.09975198412698412,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-14B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 1.5,
+      "baseline_alpha": 1.5,
+      "delta": 0.048092711885815334,
+      "ci": [
+        0.02302627064379229,
+        0.07506759663103617
+      ],
+      "p": 0.0005499725013749313,
+      "macro_delta": 0.05048076923076923,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.048092711885815334,
+        "ci": [
+          0.022471878179937073,
+          0.07554073094468257
+        ],
+        "p": 0.0005499725013749313,
+        "macro_delta": 0.0546875,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.005499725013749313
+      },
+      "p_holm": 0.005499725013749313
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-32B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.2942086648983201,
+      "ci": [
+        0.24285684515540032,
+        0.3442065465228448
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.2796474358974359,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.2942086648983201,
+        "ci": [
+          0.24400092703131684,
+          0.34341472188006034
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.2769097222222222,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-32B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.14329922950612606,
+      "ci": [
+        0.09845661533822472,
+        0.18933900911772092
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.13782051282051283,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.14329922950612606,
+        "ci": [
+          0.09903184082616867,
+          0.18972093884270963
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.13107638888888887,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Qwen3-32B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 8.0,
+      "baseline_alpha": 6.0,
+      "delta": 0.06495515978274599,
+      "ci": [
+        0.033232711947828224,
+        0.09670085407783957
+      ],
+      "p": 0.00044997750112494374,
+      "macro_delta": 0.05637591575091575,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.06495515978274599,
+        "ci": [
+          0.03381724264291352,
+          0.09554958534956896
+        ],
+        "p": 0.000199990000499975,
+        "macro_delta": 0.04605654761904762,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.004949752512374381
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "OLMo-2-13B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.2759568018188708,
+      "ci": [
+        0.23243603042953406,
+        0.3191081644892617
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.2767857142857143,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.2759568018188708,
+        "ci": [
+          0.22964943381130073,
+          0.3216731561444859
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.2865699404761905,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "OLMo-2-13B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.09719590754073514,
+      "ci": [
+        0.06296925036918431,
+        0.13338639308352387
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.1040521978021978,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.09719590754073514,
+        "ci": [
+          0.06126806901236317,
+          0.13586525546037928
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.10812251984126982,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "OLMo-2-13B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 1.5,
+      "delta": 0.05671340154098775,
+      "ci": [
+        0.026431171264401164,
+        0.08933823529411765
+      ],
+      "p": 0.0007499625018749063,
+      "macro_delta": 0.07011217948717949,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.05671340154098775,
+        "ci": [
+          0.025006087662337664,
+          0.09218989977413886
+        ],
+        "p": 0.0006999650017499125,
+        "macro_delta": 0.07118055555555557,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.006299685015749212
+      },
+      "p_holm": 0.006749662516874156
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Mistral-24B",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 0,
+      "delta": 0.28846153846153844,
+      "ci": [
+        0.2406129526095409,
+        0.3345286081695882
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.2832532051282051,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.28846153846153844,
+        "ci": [
+          0.2411047623565077,
+          0.3369618035272291
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.2899305555555556,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Mistral-24B",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 0,
+      "delta": 0.12056334470127573,
+      "ci": [
+        0.08014944977677274,
+        0.1627778752043371
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.1157852564102564,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.12056334470127573,
+        "ci": [
+          0.08020731144727225,
+          0.16409193989712553
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.11970486111111112,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Mistral-24B",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 4.0,
+      "baseline_alpha": 1.0,
+      "delta": 0.0770809650119995,
+      "ci": [
+        0.04918703068158795,
+        0.10666307167373339
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.08213141025641026,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.0770809650119995,
+        "ci": [
+          0.04883731763896197,
+          0.10748374122424537
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.08480902777777777,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Phi-4",
+      "baseline": "both",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.23948465327775673,
+      "ci": [
+        0.1901303743441393,
+        0.28915671650029323
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.23975503663003664,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.23948465327775673,
+        "ci": [
+          0.1908813576377417,
+          0.29190602877547867
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.24931795634920637,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Phi-4",
+      "baseline": "route",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 0,
+      "delta": 0.10281672350637869,
+      "ci": [
+        0.07144511785055227,
+        0.13523840329562092
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.10033195970695971,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.10281672350637869,
+        "ci": [
+          0.07156522960216433,
+          0.13561273805094198
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.10105406746031746,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "TempoMed answerable",
+      "model": "Phi-4",
+      "baseline": "cad",
+      "positive": "rcd",
+      "alpha": 3.0,
+      "baseline_alpha": 6.0,
+      "delta": 0.0585764809902741,
+      "ci": [
+        0.0234920802366794,
+        0.09256654703469605
+      ],
+      "p": 0.0021498925053747312,
+      "macro_delta": 0.05866529304029304,
+      "clusters": 104,
+      "queries": 356,
+      "component_sensitivity": {
+        "delta": 0.0585764809902741,
+        "ci": [
+          0.022748585237898623,
+          0.0949438510927275
+        ],
+        "p": 0.0022998850057497125,
+        "macro_delta": 0.06060267857142857,
+        "clusters": 96,
+        "queries": 356,
+        "p_holm": 0.01609919504024799
+      },
+      "p_holm": 0.015049247537623118
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-4B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.05980945659844743,
+      "ci": [
+        0.044385757090746665,
+        0.07588652482269503
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.06052996314624222,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.05980945659844743,
+        "ci": [
+          0.044385757090746665,
+          0.07588652482269503
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.06052996314624222,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-4B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.1413196894848271,
+      "ci": [
+        0.12053539449447401,
+        0.16206676877541473
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.14169150455487664,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.1413196894848271,
+        "ci": [
+          0.12053539449447401,
+          0.16206676877541473
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.14169150455487664,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-4B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 32.0,
+      "delta": 0.07992237120677488,
+      "ci": [
+        0.0597092276040069,
+        0.10014205811005637
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.08037705457763597,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.07992237120677488,
+        "ci": [
+          0.0597092276040069,
+          0.10014205811005637
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.08037705457763597,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-8B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.0995059985885674,
+      "ci": [
+        0.0864767318353956,
+        0.11306980056980057
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.09924344604577162,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.0995059985885674,
+        "ci": [
+          0.0864767318353956,
+          0.11306980056980057
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.09924344604577162,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-8B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.11556104446012704,
+      "ci": [
+        0.09446012695814074,
+        0.13655647252209938
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.11502982106179781,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.11556104446012704,
+        "ci": [
+          0.09446012695814074,
+          0.13655647252209938
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.11502982106179781,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-8B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 24.0,
+      "delta": 0.021877205363443897,
+      "ci": [
+        0.001746817440948439,
+        0.042223964757333594
+      ],
+      "p": 0.03934803259837008,
+      "macro_delta": 0.022733535306209723,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.021877205363443897,
+        "ci": [
+          0.001746817440948439,
+          0.042223964757333594
+        ],
+        "p": 0.03934803259837008,
+        "macro_delta": 0.022733535306209723,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.07869606519674016
+      },
+      "p_holm": 0.07869606519674016
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-14B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.017290049400141144,
+      "ci": [
+        0.008626760563380282,
+        0.026269408848162555
+      ],
+      "p": 0.00014999250037498125,
+      "macro_delta": 0.01732397393734603,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.017290049400141144,
+        "ci": [
+          0.008626760563380282,
+          0.026269408848162555
+        ],
+        "p": 0.00014999250037498125,
+        "macro_delta": 0.01732397393734603,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-14B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.08503881439661257,
+      "ci": [
+        0.06436170212765957,
+        0.10673964024327388
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.08492612308019284,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.08503881439661257,
+        "ci": [
+          0.06436170212765957,
+          0.10673964024327388
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.08492612308019284,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-14B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 16.0,
+      "delta": 0.06316160903316867,
+      "ci": [
+        0.043524037544181646,
+        0.08357077751357071
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.06326121660423986,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.06316160903316867,
+        "ci": [
+          0.043524037544181646,
+          0.08357077751357071
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.06326121660423986,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-32B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.02487649964714185,
+      "ci": [
+        0.017667532590684955,
+        0.03233830845771144
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.024638440263440264,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.02487649964714185,
+        "ci": [
+          0.017667532590684955,
+          0.03233830845771144
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.024638440263440264,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-32B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.12755822159491886,
+      "ci": [
+        0.10371408549404346,
+        0.1520515099656439
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.1274429193760589,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.12755822159491886,
+        "ci": [
+          0.10371408549404346,
+          0.1520515099656439
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.1274429193760589,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Qwen3-32B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 24.0,
+      "delta": 0.09068454481298518,
+      "ci": [
+        0.0687096822733668,
+        0.11342950294171042
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.0910528398173747,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.09068454481298518,
+        "ci": [
+          0.0687096822733668,
+          0.11342950294171042
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.0910528398173747,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "OLMo-2-13B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.22230063514467185,
+      "ci": [
+        0.20689594718769647,
+        0.23767611921529175
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.22339061670457017,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.22230063514467185,
+        "ci": [
+          0.20689594718769647,
+          0.23767611921529175
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.22339061670457017,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "OLMo-2-13B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 0,
+      "delta": 0.22353563867325335,
+      "ci": [
+        0.20470591197787225,
+        0.24147151800563238
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.22368506009494382,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.22353563867325335,
+        "ci": [
+          0.20470591197787225,
+          0.24147151800563238
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.22368506009494382,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "OLMo-2-13B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 32.0,
+      "baseline_alpha": 1.0,
+      "delta": 0.19954128440366975,
+      "ci": [
+        0.17665673645072055,
+        0.2218508677283308
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.20025198208337744,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.19954128440366975,
+        "ci": [
+          0.17665673645072055,
+          0.2218508677283308
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.20025198208337744,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Mistral-24B",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 16.0,
+      "baseline_alpha": 0,
+      "delta": 0.015525758645024701,
+      "ci": [
+        0.008954154727793696,
+        0.022614840989399296
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.015843031322682485,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.015525758645024701,
+        "ci": [
+          0.008954154727793696,
+          0.022614840989399296
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.015843031322682485,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Mistral-24B",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 16.0,
+      "baseline_alpha": 0,
+      "delta": 0.09544812985179958,
+      "ci": [
+        0.07443422913719944,
+        0.11720421275142096
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.09681703954959768,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.09544812985179958,
+        "ci": [
+          0.07443422913719944,
+          0.11720421275142096
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.09681703954959768,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Mistral-24B",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 16.0,
+      "baseline_alpha": 24.0,
+      "delta": 0.05822159491884263,
+      "ci": [
+        0.03932564722072357,
+        0.07801418439716312
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.05935939867625914,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.05822159491884263,
+        "ci": [
+          0.03932564722072357,
+          0.07801418439716312
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.05935939867625914,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Phi-4",
+      "baseline": "both",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.015702187720536345,
+      "ci": [
+        0.008274647887323943,
+        0.023448660009443
+      ],
+      "p": 0.00014999250037498125,
+      "macro_delta": 0.01622186760268156,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.015702187720536345,
+        "ci": [
+          0.008274647887323943,
+          0.023448660009443
+        ],
+        "p": 0.00014999250037498125,
+        "macro_delta": 0.01622186760268156,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Phi-4",
+      "baseline": "route",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 0,
+      "delta": 0.07286520818630911,
+      "ci": [
+        0.05470963172804533,
+        0.09211457176823673
+      ],
+      "p": 4.999750012499375e-05,
+      "macro_delta": 0.07347904840637398,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.07286520818630911,
+        "ci": [
+          0.05470963172804533,
+          0.09211457176823673
+        ],
+        "p": 4.999750012499375e-05,
+        "macro_delta": 0.07347904840637398,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.003149842507874606
+      },
+      "p_holm": 0.003149842507874606
+    },
+    {
+      "dataset": "DriftMed-Versioned",
+      "model": "Phi-4",
+      "baseline": "cad",
+      "positive": "rcd_both",
+      "alpha": 8.0,
+      "baseline_alpha": 32.0,
+      "delta": 0.01958362738179252,
+      "ci": [
+        0.0040835897483651185,
+        0.03581671551779676
+      ],
+      "p": 0.01574921253937303,
+      "macro_delta": 0.020102241105148085,
+      "clusters": 129,
+      "queries": 5668,
+      "component_sensitivity": {
+        "delta": 0.01958362738179252,
+        "ci": [
+          0.0040835897483651185,
+          0.03581671551779676
+        ],
+        "p": 0.01574921253937303,
+        "macro_delta": 0.020102241105148085,
+        "clusters": 129,
+        "queries": 5668,
+        "p_holm": 0.057747112644367785
+      },
+      "p_holm": 0.04724763761811909
+    }
+  ]
+}

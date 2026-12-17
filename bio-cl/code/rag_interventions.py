@@ -1,6 +1,6 @@
-"""Interventions in the realistic RAG setting (no oracle version labels).
+"""Interventions in the pooled RAG and query-type-assisted VRAG settings.
 
-Evidence comes from pooled BM25 retrieval; version groups use only passage publication years and the
+Evidence comes from pooled BM25 retrieval; VRAG uses benchmark query type as well as publication years and the
 year stated in the question (see add_rag_split.py).
   rag        : all retrieved passages
   rag_latest : all retrieved passages, newest first
@@ -60,7 +60,7 @@ def main(cond_path, paths, prefix="rag"):
         alpha = {m: 0.0 if m in ("rag", "rag_latest", "rag_route") else max(ALPHAS, key=lambda a: score(preds(m, a, "dev"))[0])
                  for m in METHODS}
         test = {m: preds(m, alpha[m], "test") for m in METHODS}
-        print(f"\n=== {model} | realistic {prefix} (rag = all {prefix} passages)")
+        print(f"\n=== {model} | pooled {prefix} (rag = all {prefix} passages)")
         for m in METHODS:
             mean, (c, h) = score(test[m])
             print(f"{m:10s} a={alpha[m]:4.1f} | cur {100*c:5.1f} | hist {100*h:5.1f} | mean {100*mean:5.1f}")
