@@ -3,7 +3,6 @@
 Usage: python code/make_tables.py
 Writes paper/generated/{conditions,interventions,mechanism,driftmed}.tex
 """
-import hashlib
 import json
 import math
 import os
@@ -36,8 +35,8 @@ def load_meta(path):
     return {(r["idx"], r["variant"]): r for r in map(json.loads, open(path))}
 
 
-def split_of(pmid):
-    return "dev" if int(hashlib.md5(pmid.encode()).hexdigest(), 16) % 3 == 0 else "test"
+from splits import split_of
+
 
 
 def load_results(path, meta):
@@ -142,7 +141,7 @@ def main():
         L += interventions_rows(DM, dmeta, lambda i: True, "dm")
     L += ["\\bottomrule", "\\end{tabular}\\end{adjustbox}",
           "\\caption{Accuracy (\\%) on current-version queries / historical-version queries / their mean, on the held-out "
-          "test split (grouped by guideline). $\\alpha$ for CAD and RCD is tuned on the dev split. Stars: exact McNemar "
+          "test split (original current PMID or recommendation pair). $\\alpha$ for CAD and RCD is tuned on the dev split. Stars: unadjusted exact McNemar "
           "test of RCD against the strongest baseline in the row. RCD's positive context (target version only, or both versions; $^{\\dagger}$) is selected on the dev split ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}",
           "\\label{tab:interventions}", "\\end{table*}"]
     open(f"{OUT}/interventions.tex", "w").write("\n".join(L) + "\n")
@@ -188,7 +187,7 @@ def main():
           "predicting that the model still picks it when given only current-version evidence; persistence rates (\\%, n) "
           "split at $p_{\\text{prior}}=.5$.}", "\\label{tab:mechanism}", "\\end{table}"]
     open(f"{OUT}/mechanism.tex", "w").write("\n".join(L) + "\n")
-    # Table: realistic retrieval (plain pooled RAG vs version-aware VRAG)
+    # Table: pooled retrieval (plain pooled RAG vs version-aware VRAG)
     import contextlib, io
     from rag_interventions import main as rag_main
     names = {"results/qwen3_4b": "Qwen3-4B", "results/qwen3_8b": "Qwen3-8B", "results/qwen3_14b": "Qwen3-14B",
@@ -209,9 +208,9 @@ def main():
         L.append(f"{name} & {sc(r1,'rag'):.1f} & {sc(r1,'rag_latest'):.1f} & {sc(r2,'rag'):.1f} & {sc(r2,'rag_route'):.1f} & "
                  f"{sc(r2,'rag_cad'):.1f} & \\textbf{{{sc(r2,'rag_rcd'):.1f}}}{star} \\\\")
     L += ["\\bottomrule", "\\end{tabular}\\end{adjustbox}",
-          "\\caption{Realistic retrieval without benchmark version labels: mean of current- and historical-query accuracy "
-          "(\\%) on the test split. RAG: pooled BM25 top-5; Latest first: same passages ordered newest first. VRAG groups "
-          "passages using only publication years and the year in the question. Stars: McNemar test of RCD against both "
+          "\\caption{Mean current and historical accuracy "
+          "(\\%) on the test split. RAG: pooled BM25 top-5; Latest first: same passages ordered newest first. VRAG selects "
+          "contrast passages using the benchmark query type and years. Stars: unadjusted McNemar test of RCD against both "
           "Route and CAD (larger $p$ shown).}", "\\label{tab:vrag}", "\\end{table}"]
     open(f"{OUT}/vrag.tex", "w").write("\n".join(L) + "\n")
     print("tables written to", OUT)

@@ -14,3 +14,33 @@ results/*.out
 results/*.done
 results/*.queue
 __pycache__/
+# Reproducible artifacts (regenerate with the scripts in code/)
+# LoRA adapters and adapter predictions: code/train/*
+results/train/
+# Per-item model predictions: code/asof/run_asof_eval.sh, code/run_diagnostics.sh, code/eval_mcq.py
+results/asof_v1/
+results/asof_law/
+results/asof_unch/
+results/asof_ff/
+results/diag/
+results/vc_*.jsonl
+results/neg_*.jsonl
+results/progress*.jsonl
+# Hidden-state analyses: code/mech_steer.py, code/mech_logitlens.py
+results/mech/
+# Job logs and markers
+results/**/*.log
+results/**/*.out
+results/**/*.done
+results/dl/*.txt
+results/dl/*.bak-*
+# Supplementary archive: code/make_supplement.py
+neurips/supplement/
+neurips/supplement.zip
+# NeurIPS template download and LaTeX build artifacts
+neurips/style/
+neurips/*.aux
+neurips/*.log
+neurips/*.out
+neurips/*.blg
+neurips/*.bbl

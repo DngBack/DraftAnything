@@ -17,8 +17,9 @@ Usage: python freeform_generate.py --model Qwen/Qwen3-8B --data conditions.jsonl
           --methods closed,route,both,cad,rcd --alpha 1.0 --beta 0.1 [--limit N] [--split test]
 """
 import argparse
-import hashlib
 import json
+
+from splits import record_split, guideline_components
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessor, LogitsProcessorList
@@ -58,11 +59,6 @@ class PairContrast(LogitsProcessor):
         return out
 
 
-def split_of(rec):
-    key = rec["evidence"]["current"][0]["text"][:200] if rec["evidence"]["current"] else str(rec["idx"])
-    return "dev" if int(hashlib.md5(key.encode()).hexdigest(), 16) % 3 == 0 else "test"
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -74,7 +70,9 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--max-new", type=int, default=160)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--split", default="all")
+    ap.add_argument("--split", default="all", choices=["all", "dev", "test"])
+    ap.add_argument("--split-scheme", default="pmid", choices=["pmid", "component", "legacy-evidence"],
+                    help="legacy-evidence only reproduces the original exploratory free-form split")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -85,8 +83,11 @@ def main():
     model.eval()
 
     recs = [json.loads(l) for l in open(args.data)]
+    if args.split_scheme == "component":
+        components = guideline_components(recs)
+        recs = [r | {"component": components[r["idx"]]} for r in recs]
     if args.split != "all":
-        recs = [r for r in recs if split_of(r) == args.split]
+        recs = [r for r in recs if record_split(r, args.split_scheme) == args.split]
     if args.limit:
         keep = set(sorted({r["idx"] for r in recs})[: args.limit])
         recs = [r for r in recs if r["idx"] in keep]
@@ -129,6 +130,7 @@ def main():
             for j, (r, _) in enumerate(chunk):
                 out.write(json.dumps({"idx": r["idx"], "variant": r["variant"], "method": method,
                                       "alpha": args.alpha if contrastive else 0.0, "model": args.model,
+                                      "split_scheme": args.split_scheme, "split": record_split(r, args.split_scheme),
                                       "answer": dec[j * step].strip()}) + "\n")
             out.flush()
         print(method, "done", len(pairs))

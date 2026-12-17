@@ -31,6 +31,6 @@ Mistral-24B$^{\dagger}$ & 94.4 / 91.7 / 93.0 & 88.4 / 81.7 / 85.0 & 90.5 / 87.0 
 Phi-4$^{\dagger}$ & 92.2 / 87.4 / 89.8 & 86.9 / 81.3 / 84.1 & 90.5 / 88.3 / 89.4 & \textbf{95.6 / 87.2 / 91.4}$^{***}$ \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{Accuracy (\%) on current-version queries / historical-version queries / their mean, on the held-out test split (grouped by guideline). $\alpha$ for CAD and RCD is tuned on the dev split. Stars: exact McNemar test of RCD against the strongest baseline in the row. RCD's positive context (target version only, or both versions; $^{\dagger}$) is selected on the dev split ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
+\caption{Accuracy (\%) on current-version queries / historical-version queries / their mean, on the held-out test split (original current PMID or recommendation pair). $\alpha$ for CAD and RCD is tuned on the dev split. Stars: unadjusted exact McNemar test of RCD against the strongest baseline in the row. RCD's positive context (target version only, or both versions; $^{\dagger}$) is selected on the dev split ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
 \label{tab:interventions}
 \end{table*}

@@ -13,7 +13,6 @@ held-out test split, with bootstrap CIs and an exact McNemar test of RCD vs each
 
 Usage: python interventions.py <conditions.jsonl> [--support support.jsonl] <results.jsonl> [...]
 """
-import hashlib
 import json
 import math
 import random
@@ -25,8 +24,8 @@ L = "ABCDE"
 METHODS = ("both", "route", "cad", "rcd", "rcd_both", "rcd_dev")
 
 
-def split_of(pmid):
-    return "dev" if int(hashlib.md5(pmid.encode()).hexdigest(), 16) % 3 == 0 else "test"
+from splits import split_of
+
 
 
 def combine(p_pos, p_neg, a):

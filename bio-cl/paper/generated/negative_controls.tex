@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrl}
+\toprule
+ & & & \multicolumn{2}{c}{RCD negative} & \\
+\cmidrule(lr){4-5}
+Model & Route & CAD & Unrelated & Other version & $\Delta$ [95\% CI] \\
+\midrule
+Qwen3-4B & 27.1 & 33.7 & 35.5 & 46.8 & +11.2 [7.5, 14.9] \\
+Qwen3-8B$^\dagger$ & 32.4 & 40.5 & 37.6 & 52.7 & +15.1 [11.5, 18.8] \\
+OLMo-2-7B$^\dagger$ & 21.7 & 25.6 & 26.9 & 39.0 & +12.2 [8.6, 15.7] \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Paired accuracy (\%) on the component test split when the RCD negative is the other version of the same guideline or length- and year-matched excerpts from an unrelated guideline. Each method's $\alpha$ is selected on development data. $\Delta$: other version minus unrelated, component bootstrap. $^\dagger$FP8 weights, all conditions rescored.}
+\label{tab:negctrl}\end{table}

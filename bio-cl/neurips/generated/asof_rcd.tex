@@ -1,0 +1,25 @@
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Medicine} & \multicolumn{3}{c}{Software} & \multicolumn{3}{c}{Law} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & CAD & Unrel. & \textsc{RCD} & CAD & Unrel. & \textsc{RCD} & CAD & Unrel. & \textsc{RCD} \\
+\midrule
+Qwen3-4B & 42.7 & 45.5 & 58.4 & 75.0 & 77.9 & 89.7 & 91.0 & 91.0 & 91.0 \\
+Qwen3-8B & 48.6 & 48.3 & 60.8 & 77.9 & 80.9 & 91.2 & 92.3 & 92.3 & 92.3 \\
+Qwen3-14B & 49.0 & 50.7 & 58.7 & 91.2 & 89.7 & 88.2 & 93.6 & 93.6 & 93.6 \\
+Qwen3-32B & 51.0 & 49.0 & 61.5 & 88.2 & 88.2 & 97.1 & 91.0 & 91.0 & 92.3 \\
+Qwen2.5-72B & 53.8 & 52.8 & 62.6 & 97.1 & 91.2 & 98.5 & 92.3 & 92.3 & 92.3 \\
+OLMo-2-7B & 29.4 & 29.4 & 47.2 & 66.2 & 58.8 & 72.1 & 85.9 & 87.2 & 89.7 \\
+OLMo-2-13B & 38.1 & 40.2 & 49.3 & 79.4 & 75.0 & 86.8 & 89.7 & 89.7 & 92.3 \\
+OLMo-2-32B & 45.5 & 46.9 & 61.5 & 85.3 & 85.3 & 92.6 & 91.0 & 91.0 & 92.3 \\
+Mistral-24B & 47.9 & 52.8 & 58.4 & 91.2 & 88.2 & 95.6 & 93.6 & 93.6 & 93.6 \\
+Phi-4 & 47.2 & 51.7 & 58.7 & 85.3 & 88.2 & 88.2 & 89.7 & 89.7 & 91.0 \\
+Llama-3.1-8B & 40.9 & 42.0 & 47.6 & 69.1 & 64.7 & 70.6 & 85.9 & 88.5 & 92.3 \\
+Llama-3.3-70B & 49.3 & 54.5 & 60.8 & 94.1 & 86.8 & 94.1 & 93.6 & 93.6 & 93.6 \\
+Gemma-3-12B & 47.9 & 47.9 & 54.9 & 92.6 & 88.2 & 94.1 & 92.3 & 92.3 & 92.3 \\
+Granite-3.3-8B & 38.8 & 38.8 & 47.6 & 72.1 & 69.1 & 77.9 & 87.2 & 91.0 & 91.0 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Paired accuracy (\%) on held-out groups of the symmetric testbed: context-aware decoding, the version contrast with unrelated text as negative, and \textsc{RCD}. Contrast weights are selected on development groups.}
+\label{tab:asof_rcd}\end{table}

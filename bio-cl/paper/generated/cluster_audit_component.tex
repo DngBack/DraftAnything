@@ -1,0 +1,31 @@
+\begin{table*}[t]\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Testbed & Model & Gain (pp) & 95\% cluster CI & Holm $p$ & Component Holm $p$ \\
+\midrule
+TempoMed & Qwen3-4B & 3.17 & [1.02, 5.34] & 0.0114 & 0.016 \\
+TempoMed & Qwen3-8B & 6.16 & [3.69, 8.67] & 0.00315 & 0.00315 \\
+TempoMed & Qwen3-14B & 3.35 & [1.81, 4.97] & 0.00315 & 0.00315 \\
+TempoMed & Qwen3-32B & 5.71 & [3.45, 7.84] & 0.00315 & 0.00315 \\
+TempoMed & OLMo-2-13B & 7.97 & [5.92, 10.08] & 0.00315 & 0.00315 \\
+TempoMed & Mistral-24B & 4.34 & [2.06, 6.83] & 0.00315 & 0.00315 \\
+TempoMed & Phi-4 & 2.74 & [1.06, 4.48] & 0.006 & 0.0062 \\
+TempoMed answerable & Qwen3-4B & 5.67 & [2.96, 8.53] & 0.00315 & 0.00315 \\
+TempoMed answerable & Qwen3-8B & 4.47 & [2.20, 6.84] & 0.00315 & 0.00315 \\
+TempoMed answerable & Qwen3-14B & 6.27 & [3.07, 9.54] & 0.00315 & 0.00315 \\
+TempoMed answerable & Qwen3-32B & 7.63 & [4.65, 10.73] & 0.00315 & 0.00315 \\
+TempoMed answerable & OLMo-2-13B & 7.11 & [3.86, 10.51] & 0.00315 & 0.00315 \\
+TempoMed answerable & Mistral-24B & 9.15 & [6.27, 12.19] & 0.00315 & 0.00315 \\
+TempoMed answerable & Phi-4 & 6.02 & [2.93, 9.27] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & Qwen3-4B & 7.99 & [5.97, 10.01] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & Qwen3-8B & 2.19 & [0.17, 4.22] & 0.0393 & 0.0393 \\
+DriftMed-Versioned & Qwen3-14B & 6.32 & [4.35, 8.36] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & Qwen3-32B & 9.07 & [6.87, 11.34] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & OLMo-2-13B & 19.95 & [17.67, 22.19] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & Mistral-24B & 5.82 & [3.93, 7.80] & 0.00315 & 0.00315 \\
+DriftMed-Versioned & Phi-4 & 1.96 & [0.41, 3.58] & 0.0315 & 0.0315 \\
+\bottomrule
+\end{tabular}
+\caption{Retrospective cluster analysis of RCD versus CAD with component dev/test membership. Gains use dev-selected hyperparameters. Intervals use 20000 guideline bootstrap samples. Two-sided paired randomization tests swap methods within guidelines. Holm adjustment covers all 63 RCD comparisons against both-version prompting, routing and CAD. Component sensitivity groups connected current/prior guideline chains. The answerable subset overlaps the full test set.}
+\label{tab:cluster_component}
+\end{table*}

@@ -1,4 +1,4 @@
-"""Version-aware retrieval (VRAG) using only publication years and the year stated in the question.
+"""Version-aware retrieval (VRAG) with known current/historical query type.
 
 For each query with stated year qy (newest corpus year if none):
   eligible  = pooled passages from documents published <= qy
@@ -8,7 +8,7 @@ For each query with stated year qy (newest corpus year if none):
   vrag_oth  = top-3 BM25 passages from a different version: for current queries, eligible passages
               published before ty; for historical queries, passages published after qy (newer versions)
   vrag_all  = vrag_oth + vrag_tgt (each labelled with its year)
-No benchmark version labels are used. Adds fields in place.
+The contrast direction uses the benchmark current/historical label. Adds fields in place.
 
 Usage: python add_vrag.py <conditions.jsonl> <pubmed.json> <pmc.json>
 """
